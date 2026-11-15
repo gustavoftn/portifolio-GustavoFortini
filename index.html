@@ -12,100 +12,195 @@
 <body>
 <header class="top"><nav aria-label="Principal">
   <b>Gustavo Fortini</b>
-  <ul><li><a href="#home">Início</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#skills">Skills</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#contato">Contato</a></li></ul>
+  <ul>
+    <li><a href="#home">Início</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#trajetoria">Trajetória</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="theme-btn" id="theme-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+    <span class="icon-sun" aria-hidden="true">☀</span>
+    <span class="icon-moon" aria-hidden="true">☾</span>
+  </button>
 </nav></header>
 
 <main>
 <div class="wrap hero" id="home">
-  <div>
-    <p class="hello">Olá, eu sou</p>
-    <h1>Gustavo <span class="grad">Fortini</span></h1>
-    <p class="role">Estudante de Sistemas de Informação · Suporte técnico</p>
-    <p class="desc">Tecnologia, curiosidade e vontade de construir coisas que fazem a diferença. Desenvolvimento web, projetos reais e experiência em suporte, hardware e redes.</p>
-    <div class="btns">
+  <div class="hero-text">
+    <p class="hello reveal">Olá, eu sou</p>
+    <h1 class="reveal">Gustavo <span class="grad">Fortini</span></h1>
+    <p class="role"><span id="typed-role"></span><span class="cursor" aria-hidden="true">|</span></p>
+    <p class="desc reveal">Tecnologia, curiosidade e vontade de construir coisas que fazem a diferença. Desenvolvimento web, projetos reais e experiência em suporte, hardware e redes.</p>
+    <div class="btns reveal">
       <a class="btn main" href="#contato">Falar comigo</a>
       <a class="btn" href="#projetos">Ver projetos</a>
-      <a class="btn" href="https://github.com/gustavoftn target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://github.com/gustavoftn" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
   <div class="lan" id="lan" aria-label="Crachá do Gustavo. Arraste para balançar.">
     <div class="swing" id="swing">
       <div class="strap"></div><div class="clip"></div>
-      <div class="card-id"><div class="ph">G</div><h3>Gustavo Fortini</h3><p>Técnico de Informatica</p></div>
+      <div class="card-id">
+        <div class="ph">G</div>
+        <h3>Gustavo Fortini</h3>
+        <p>Técnico de Informatica</p>
+        
+      </div>
     </div>
   </div>
 </div>
 
-<section id="sobre"><div class="wrap">
-  <span class="eyebrow">Conheça melhor</span><h2>Um pouco sobre mim</h2>
-  <br><br>
-  <div class="about">
-    <div>
-      <p>Sou estudante de Sistemas de Informação na PUC Minas, com interesse em desenvolvimento de software, aplicações web e soluções tecnológicas. Tenho perfil curioso, gosto de aprender na prática e encaro cada projeto como uma oportunidade de evoluir.</p>
-      <p>Também possuo experiência com suporte técnico, manutenção de computadores e redes. Essa vivência fortaleceu minha capacidade de analisar problemas, investigar causas e buscar soluções com responsabilidade.</p>
-      <p>Meu objetivo é crescer na área de tecnologia, participar de projetos reais e contribuir com equipes que valorizam aprendizado e inovação.</p>
+<section id="sobre" class="reveal-section">
+  <div class="wrap">
+    <span class="eyebrow">Conheça melhor</span>
+    <h2>Um pouco sobre mim</h2>
+    <div class="about">
+      <div class="about-text">
+        <p class="reveal">Sou estudante de Sistemas de Informação na PUC Minas, com interesse em desenvolvimento de software, aplicações web e soluções tecnológicas. Tenho perfil curioso, gosto de aprender na prática e encaro cada projeto como uma oportunidade de evoluir.</p>
+        <p class="reveal">Também possuo experiência com suporte técnico, manutenção de computadores e redes. Essa vivência fortaleceu minha capacidade de analisar problemas, investigar causas e buscar soluções com responsabilidade.</p>
+        <p class="reveal">Meu objetivo é crescer na área de tecnologia, participar de projetos reais e contribuir com equipes que valorizam aprendizado e inovação.</p>
+      </div>
+      <div class="int">
+        <h3>Em poucas palavras</h3>
+        <div class="panel reveal"><b>Formação</b>Sistemas de Informação</div>
+        <div class="panel reveal"><b>Instituição</b>PUC Minas</div>
+        <div class="panel reveal"><b>Localização</b>Vespasiano, MG</div>
+        <div class="panel reveal"><b>Interesses</b>Suporte Técnico · Dev · Software · Redes · Hardware</div>
+      </div>
     </div>
-    <div class="int"><h3>Em poucas palavras</h3>
-      <div class="panel"><b>Formação</b>Sistemas de Informação</div>
-      <div class="panel"><b>Instituição</b>PUC Minas</div>
-      <div class="panel"><b>Localização</b>Vespasiano, MG</div>
-      <div class="panel"><b>Interesses</b>Suporte Tecnico · Dev · Software · Redes · Hardware   </div>
-    </div>
   </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
-  <span class="eyebrow">Ferramentas</span><h2>Habilidades &amp; Tecnologias</h2>
-  <p class="lead">Conhecimentos que venho desenvolvendo na faculdade, nos estudos e em projetos pessoais.</p>
-  <div class="tabs" id="tabs">
-    <button aria-pressed="true" data-c="all">Todas</button><button aria-pressed="false" data-c="web">Web</button><button aria-pressed="false" data-c="dados">Dados</button><button aria-pressed="false" data-c="ferr">Ferramentas</button><button aria-pressed="false" data-c="infra">Redes e suporte</button>
-  </div>
-  <div class="grid" id="skills">
-
-    <div class="panel skill" data-c="web"><b>JavaScript</b><small>Interatividade e lógica</small></div>
-    <div class="panel skill" data-c="dados"><b>Python</b><small>Dados e aplicações</small></div>
-    <div class="panel skill" data-c="dados"><b>SQL</b><small>Banco de dados</small></div>
-    <div class="panel skill" data-c="ferr"><b>Git &amp; GitHub</b><small>Versionamento de código</small></div>
-    <div class="panel skill" data-c="ferr"><b>Firebase</b><small>Serviços e persistência</small></div>
-    <div class="panel skill" data-c="infra"><b>Redes</b><small>Diagnóstico e conectividade</small></div>
-    <div class="panel skill" data-c="web"><b>HTML &amp; CSS</b><small>Estrutura e interfaces web</small></div>
-    <div class="panel skill" data-c="infra"><b>Suporte técnico</b><small>Hardware e software</small></div>
-  </div>
-</div></section>
-
-<section id="projetos"><div class="wrap">
-  <span class="eyebrow">Meu trabalho</span><h2>Projetos em destaque</h2>
-  <p class="lead">Projetos acadêmicos e pessoais que representam minha jornada de aprendizado.</p>
-  <div class="proj">
-    <article class="panel"><span class="n">01 — DADOS &amp; VISUALIZAÇÃO</span><h3>Dashboard Brasileirão</h3><p>Painel interativo para acompanhar classificação, estatísticas, partidas e comparação de clubes do Campeonato Brasileiro.</p><div class="chips"><span>Python</span><span>Streamlit</span><span>API</span></div><a class="lnk" href="https://brasileirao-analytics.onrender.com/" target="_blank" rel="noopener">Visualizar ↗</a></article>
-    <article class="panel"><span class="n">02    — EM DESENVOLVIMENTO</span><h3>FutFrame</h3><p>Registre seus momentos com o seu time do coração. Fotos, celebrações e memórias — tudo em um unico espaço...</p><div class="chips"><span>JavaScript</span><span>Firebase</span><span>Firestore</span></div><a class="lnk" href="https://github.com/gustavoftn" target="_blank" rel="noopener">Acompanhar projetos ↗</a></article>
-  </div>
-</div></section>
-
-<section id="trajetoria">
-    <div class="wrap">
-        <span class="eyebrow">Caminho profissional</span><h2>Experiências</h2>
-        <p class="lead">Minha trajetória até aqui.</p>
-        <ol class="time">
-            <li><small>MAI 2025 — ATUAL</small><h3>VS Digitação</h3><p>Suporte em demandas de hardware, software e redes, manutenção e resolução de problemas computacionais.</p></li>
-            <li><small>JUN 2023 — FEV 2025</small><h3>INETVIP Telecom</h3><p>Atuação com análise e diagnóstico de sistemas de rede, validação de problemas na rede interna e resolução de conflitos técnicos.</p></li>
-        </ol>
-    </div>
 </section>
 
-<section id="contato"><div class="wrap contact">
-  <span class="eyebrow">Vamos conversar</span><h2>Contato</h2>
- <br>
-  <div class="btns">
-    <a id="btn-git" class="btn main" href="https://github.com/gustavoftn" target="_blank" rel="noopener">GitHub</a>
-    <a id="btn-whats" class="btn" href="https://wa.me/5531988695607">WhatsApp</a>
-    <a id="btn-linkedin" class="btn" href="https://www.linkedin.com/in/gustavo-fortini-9637a044a">Linkedin</a>
-    <a id="btn-email" class="btn" href="mailto:gustavofortini013@gmail.com">E-mail</a></div>
-</div></section>
+<section id="skills" class="reveal-section">
+  <div class="wrap">
+    <span class="eyebrow">Ferramentas</span>
+    <h2>Habilidades &amp; Tecnologias</h2>
+    <p class="lead">Conhecimentos que venho desenvolvendo na faculdade, nos estudos e em projetos pessoais.</p>
+    <div class="tabs" id="tabs">
+      <button aria-pressed="true" data-c="all">Todas</button>
+      <button aria-pressed="false" data-c="web">Web</button>
+      <button aria-pressed="false" data-c="dados">Dados</button>
+      <button aria-pressed="false" data-c="ferr">Ferramentas</button>
+      <button aria-pressed="false" data-c="infra">Redes e suporte</button>
+    </div>
+    <div class="grid" id="skills">
+      <div class="panel skill" data-c="web" data-level="85">
+        <b>JavaScript</b>
+        <small>Interatividade e lógica</small>
+        <div class="bar"><span style="--p:85%"></span></div>
+      </div>
+      <div class="panel skill" data-c="dados" data-level="80">
+        <b>Python</b>
+        <small>Dados e aplicações</small>
+        <div class="bar"><span style="--p:80%"></span></div>
+      </div>
+      <div class="panel skill" data-c="dados" data-level="75">
+        <b>SQL</b>
+        <small>Banco de dados</small>
+        <div class="bar"><span style="--p:75%"></span></div>
+      </div>
+      <div class="panel skill" data-c="ferr" data-level="90">
+        <b>Git &amp; GitHub</b>
+        <small>Versionamento de código</small>
+        <div class="bar"><span style="--p:90%"></span></div>
+      </div>
+      <div class="panel skill" data-c="ferr" data-level="70">
+        <b>Firebase</b>
+        <small>Serviços e persistência</small>
+        <div class="bar"><span style="--p:70%"></span></div>
+      </div>
+      <div class="panel skill" data-c="infra" data-level="85">
+        <b>Redes</b>
+        <small>Diagnóstico e conectividade</small>
+        <div class="bar"><span style="--p:85%"></span></div>
+      </div>
+      <div class="panel skill" data-c="web" data-level="90">
+        <b>HTML &amp; CSS</b>
+        <small>Estrutura e interfaces web</small>
+        <div class="bar"><span style="--p:90%"></span></div>
+      </div>
+      <div class="panel skill" data-c="infra" data-level="88">
+        <b>Suporte técnico</b>
+        <small>Hardware e software</small>
+        <div class="bar"><span style="--p:88%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" class="reveal-section">
+  <div class="wrap">
+    <span class="eyebrow">Meu trabalho</span>
+    <h2>Projetos em destaque</h2>
+    <p class="lead">Projetos acadêmicos e pessoais que representam minha jornada de aprendizado.</p>
+    <div class="proj">
+      <article class="panel project-card">
+        <span class="n">01 — DADOS &amp; VISUALIZAÇÃO</span>
+        <h3>Dashboard Brasileirão</h3>
+        <p>Painel interativo para acompanhar classificação, estatísticas, partidas e comparação de clubes do Campeonato Brasileiro.</p>
+        <div class="chips"><span>Python</span><span>Streamlit</span><span>API</span></div>
+        <a class="lnk" href="https://brasileirao-analytics.onrender.com/" target="_blank" rel="noopener">Visualizar ↗</a>
+      </article>
+      <article class="panel project-card">
+        <span class="n">02 — EM DESENVOLVIMENTO</span>
+        <h3>FutFrame</h3>
+        <p>Registre seus momentos com o seu time do coração. Fotos, celebrações e memórias — tudo em um único espaço...</p>
+        <div class="chips"><span>JavaScript</span><span>Firebase</span><span>Firestore</span></div>
+        <a class="lnk" href="https://github.com/gustavoftn" target="_blank" rel="noopener">Acompanhar projetos ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="trajetoria" class="reveal-section">
+  <div class="wrap">
+    <span class="eyebrow">Caminho profissional</span>
+    <h2>Experiências</h2>
+    <p class="lead">Minha trajetória até aqui.</p>
+    <ol class="time">
+      <li class="reveal">
+        <small>MAI 2025 — ATUAL</small>
+        <h3>VS Digitação</h3>
+        <p>Suporte em demandas de hardware, software e redes, manutenção e resolução de problemas computacionais.</p>
+      </li>
+      <li class="reveal">
+        <small>JUN 2023 — FEV 2025</small>
+        <h3>INETVIP Telecom</h3>
+        <p>Atuação com análise e diagnóstico de sistemas de rede, validação de problemas na rede interna e resolução de conflitos técnicos.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="contato" class="reveal-section">
+  <div class="wrap contact">
+    <span class="eyebrow">Vamos conversar</span>
+    <h2>Contato</h2>
+    <p class="lead contact-lead">Escolha o canal que preferir. Respondo o mais rápido possível.</p>
+    <div class="btns contact-btns">
+      <a id="btn-git" class="btn main" href="https://github.com/gustavoftn" target="_blank" rel="noopener">
+        <span class="btn-icon">⌘</span> GitHub
+      </a>
+      <a id="btn-whats" class="btn" href="https://wa.me/5531988695607" target="_blank" rel="noopener">
+        <span class="btn-icon">💬</span> WhatsApp
+      </a>
+      <a id="btn-linkedin" class="btn" href="https://www.linkedin.com/in/gustavo-fortini-9637a044a" target="_blank" rel="noopener">
+        <span class="btn-icon">in</span> LinkedIn
+      </a>
+      <a id="btn-email" class="btn" href="mailto:gustavofortini013@gmail.com">
+        <span class="btn-icon">✉</span> E-mail
+      </a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>© 2026 Gustavo Fortini. Todos os direitos reservados.</footer>
 
- <script src="app.js"></script>
+<button id="back-top" class="back-top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
+<script src="app.js"></script>
 </body>
 </html>
