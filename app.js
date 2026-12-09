@@ -119,6 +119,138 @@
   onScroll();
   backTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
 
+
+  // --- Detalhes dos projetos (modal com galeria) ---
+  var PROJECTS = {
+    brasileirao: {
+      kicker: 'Dados e visualização',
+      title: 'Dashboard Brasileirão',
+      desc: 'Painel de análise do Campeonato Brasileiro Série A. Consome uma API pública de futebol e transforma os resultados em classificação, estatísticas e gráficos que se atualizam sozinhos ao longo da temporada.',
+      points: [
+        'Classificação calculada a partir dos resultados, com os critérios de desempate da CBF e filtros de mandante e visitante.',
+        'Gráficos de gols por rodada, média de gols e corrida pelo título.',
+        'Comparador entre dois clubes e evolução de posição rodada a rodada, com até três times ao mesmo tempo.',
+        'Detalhe de cada partida com gols, cartões e estatísticas, além de tema claro e escuro.'
+      ],
+      tech: ['JavaScript', 'API REST', 'Gráficos', 'HTML', 'CSS', 'Vercel'],
+      links: [{ label: 'Abrir site', href: 'https://brstats.vercel.app/#visao-geral', primary: true }],
+      images: [
+        ['brasileirao/visao-geral.webp', 'Visão geral da temporada'],
+        ['brasileirao/classificacao.webp', 'Classificação com zonas de Libertadores e rebaixamento'],
+        ['brasileirao/estatisticas.webp', 'Estatísticas e destaques dos clubes'],
+        ['brasileirao/comparador.webp', 'Comparador de times'],
+        ['brasileirao/desempenho.webp', 'Desempenho rodada a rodada'],
+        ['brasileirao/partida.webp', 'Detalhe de uma partida']
+      ]
+    },
+    galoday: {
+      kicker: 'Calendário e dados',
+      title: 'Galoday',
+      desc: 'Agenda completa do Atlético-MG: todos os jogos da temporada em um calendário mensal, com resultados, escalações e desempenho em cada competição.',
+      points: [
+        'Calendário mensal com os jogos de todas as competições e filtros por campeonato e situação.',
+        'Detalhe de cada jogo com placar, local e escalação desenhada no campo.',
+        'Aproveitamento por competição, calculado só com partidas finalizadas.',
+        'Lista cronológica de jogos e classificação do Brasileirão com o Galo em destaque.'
+      ],
+      tech: ['JavaScript', 'API REST', 'Banco de dados', 'HTML', 'CSS', 'Vercel'],
+      links: [{ label: 'Abrir site', href: 'https://galoday.vercel.app/', primary: true }],
+      images: [
+        ['galoday/calendario.webp', 'Calendário mensal de jogos'],
+        ['galoday/escalacao.webp', 'Detalhe do jogo com escalação'],
+        ['galoday/aproveitamento.webp', 'Aproveitamento por competição'],
+        ['galoday/lista.webp', 'Lista de jogos em ordem cronológica'],
+        ['galoday/classificacao.webp', 'Classificação do Brasileirão']
+      ]
+    }
+  };
+
+  var modal = document.getElementById('project-modal');
+  if (modal && typeof modal.showModal === 'function') {
+    var $ = function(id){ return document.getElementById(id); };
+    var showImage = function(p, i){
+      var img = p.images[i];
+      $('modal-img').src = 'assets/projetos/' + img[0];
+      $('modal-img').alt = img[1];
+      $('modal-cap').textContent = img[1];
+      $('modal-thumbs').querySelectorAll('button').forEach(function(b, j){ b.setAttribute('aria-current', j === i); });
+    };
+    var openProject = function(key){
+      var p = PROJECTS[key]; if (!p) return;
+      $('modal-kicker').textContent = p.kicker;
+      $('modal-title').textContent = p.title;
+      $('modal-desc').textContent = p.desc;
+      $('modal-points').innerHTML = '';
+      p.points.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; $('modal-points').appendChild(li); });
+      $('modal-tech').innerHTML = '';
+      p.tech.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; $('modal-tech').appendChild(li); });
+      $('modal-links').innerHTML = '';
+      p.links.forEach(function(l){
+        var a = document.createElement('a');
+        a.className = 'btn' + (l.primary ? ' primary' : '');
+        a.href = l.href; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = l.label + ' ↗';
+        $('modal-links').appendChild(a);
+      });
+      $('modal-thumbs').innerHTML = '';
+      p.images.forEach(function(img, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Imagem ' + (i + 1) + ': ' + img[1]);
+        b.innerHTML = '<img loading="lazy" alt="" src="assets/projetos/' + img[0] + '">';
+        b.addEventListener('click', function(){ showImage(p, i); });
+        $('modal-thumbs').appendChild(b);
+      });
+      showImage(p, 0);
+      modal.showModal();
+      document.body.classList.add('modal-open');
+      modal.scrollTop = 0;
+    };
+    document.querySelectorAll('[data-open]').forEach(function(el){
+      el.addEventListener('click', function(){ openProject(el.getAttribute('data-open')); });
+    });
+    modal.querySelector('[data-close]').addEventListener('click', function(){ modal.close(); });
+    modal.addEventListener('click', function(e){ if (e.target === modal) modal.close(); });
+    modal.addEventListener('close', function(){ document.body.classList.remove('modal-open'); });
+  }
+
+  // --- Repositórios públicos do GitHub ---
+  var reposEl = document.getElementById('repos');
+  if (reposEl && window.fetch) {
+    var USER = 'gustavoftn', HIDE = ['portifolio-GustavoFortini'];
+    var renderRepos = function(list){
+      list = list.filter(function(r){ return !r.fork && HIDE.indexOf(r.name) === -1; }).slice(0, 6);
+      if (!list.length) { reposEl.innerHTML = '<p class="repos-empty">Nenhum repositório público por enquanto.</p>'; return; }
+      reposEl.innerHTML = '';
+      list.forEach(function(r){
+        var a = document.createElement('a');
+        a.className = 'repo'; a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
+        var b = document.createElement('b'); b.textContent = r.name;
+        var p = document.createElement('p'); p.textContent = r.description || 'Sem descrição.';
+        var meta = document.createElement('div'); meta.className = 'repo-meta';
+        if (r.language) { var l = document.createElement('span'); l.className = 'lang'; l.textContent = r.language; meta.appendChild(l); }
+        var d = document.createElement('span');
+        d.textContent = 'Atualizado em ' + new Date(r.pushed_at).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+        meta.appendChild(d);
+        a.appendChild(b); a.appendChild(p); a.appendChild(meta);
+        reposEl.appendChild(a);
+      });
+    };
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('gh-repos') || 'null'); } catch(e){}
+    if (cached) renderRepos(cached);
+    else fetch('https://api.github.com/users/' + USER + '/repos?sort=pushed&per_page=30')
+      .then(function(r){ if (!r.ok) throw r; return r.json(); })
+      .then(function(data){
+        var slim = data.map(function(r){ return { name: r.name, fork: r.fork, html_url: r.html_url, description: r.description, language: r.language, pushed_at: r.pushed_at }; });
+        try { sessionStorage.setItem('gh-repos', JSON.stringify(slim)); } catch(e){}
+        renderRepos(slim);
+      })
+      .catch(function(){
+        reposEl.innerHTML = '<p class="repos-empty">Não foi possível carregar agora. <a class="lnk" href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">Ver no GitHub ↗</a></p>';
+      });
+  }
+
   // --- Ano no rodapé ---
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

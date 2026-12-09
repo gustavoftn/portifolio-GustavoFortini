@@ -138,27 +138,50 @@
       <h2>Projetos em destaque</h2>
     </header>
     <div class="proj">
-      <article class="project reveal">
+      <article class="project reveal" data-project="brasileirao">
+        <button class="thumb" type="button" data-open="brasileirao" aria-label="Ver detalhes do Dashboard Brasileirão">
+          <img src="assets/projetos/brasileirao/visao-geral.webp" alt="Tela de visão geral do Dashboard Brasileirão" loading="lazy" width="1400" height="788">
+        </button>
         <div class="project-meta"><span>Dados e visualização</span><span class="tag live">No ar</span></div>
         <h3>Dashboard Brasileirão</h3>
-        <p>Painel interativo com classificação, estatísticas, partidas e comparação entre clubes do Campeonato Brasileiro, alimentado por API.</p>
-        <ul class="chips"><li>JavaScript</li><li>API</li><li>Visualização de dados</li></ul>
-        <a class="lnk" href="https://brstats.vercel.app/#visao-geral" target="_blank" rel="noopener">Abrir projeto <span aria-hidden="true">↗</span></a>
+        <p>Painel com classificação, partidas, estatísticas, desempenho rodada a rodada e comparador de clubes do Campeonato Brasileiro, alimentado por API.</p>
+        <ul class="chips"><li>JavaScript</li><li>API REST</li><li>Gráficos</li></ul>
+        <div class="project-actions">
+          <button class="lnk" type="button" data-open="brasileirao">Ver detalhes</button>
+          <a class="lnk" href="https://brstats.vercel.app/#visao-geral" target="_blank" rel="noopener">Abrir site <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
-      <article class="project reveal">
+      <article class="project reveal" data-project="galoday">
+        <button class="thumb" type="button" data-open="galoday" aria-label="Ver detalhes do Galoday">
+          <img src="assets/projetos/galoday/calendario.webp" alt="Calendário de jogos do Galoday" loading="lazy" width="1400" height="788">
+        </button>
         <div class="project-meta"><span>Calendário e dados</span><span class="tag live">No ar</span></div>
         <h3>Galoday</h3>
-        <p>Calendário com todos os jogos da temporada do Galo, com classificação, aproveitamento e outras estatísticas atualizadas.</p>
-        <ul class="chips"><li>JavaScript</li><li>API</li><li>Banco de dados</li></ul>
-        <a class="lnk" href="https://galoday.vercel.app/" target="_blank" rel="noopener">Abrir projeto <span aria-hidden="true">↗</span></a>
+        <p>Calendário com todos os jogos do Atlético-MG na temporada, com escalações, classificação e aproveitamento por competição.</p>
+        <ul class="chips"><li>JavaScript</li><li>API REST</li><li>Banco de dados</li></ul>
+        <div class="project-actions">
+          <button class="lnk" type="button" data-open="galoday">Ver detalhes</button>
+          <a class="lnk" href="https://galoday.vercel.app/" target="_blank" rel="noopener">Abrir site <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
-      <article class="project reveal">
+      <article class="project reveal" data-project="futframe">
+        <div class="thumb placeholder" aria-hidden="true"><span>FutFrame</span></div>
         <div class="project-meta"><span>Rede social</span><span class="tag wip">Em desenvolvimento</span></div>
         <h3>FutFrame</h3>
         <p>Espaço para registrar momentos com o time do coração: fotos, comemorações e memórias reunidas em um só lugar.</p>
         <ul class="chips"><li>JavaScript</li><li>Firebase</li><li>Firestore</li></ul>
-        <a class="lnk" href="https://github.com/gustavoftn" target="_blank" rel="noopener">Acompanhar no GitHub <span aria-hidden="true">↗</span></a>
+        <div class="project-actions">
+          <a class="lnk" href="https://github.com/gustavoftn" target="_blank" rel="noopener">Acompanhar no GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
+    </div>
+
+    <div class="repos-head reveal">
+      <h3>Últimos repositórios no GitHub</h3>
+      <a class="lnk" href="https://github.com/gustavoftn?tab=repositories" target="_blank" rel="noopener">Ver todos <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="repos" id="repos" aria-live="polite">
+      <p class="repos-empty">Carregando repositórios…</p>
     </div>
   </div>
 </section>
@@ -235,6 +258,25 @@
     <a href="#home">Voltar ao topo ↑</a>
   </div>
 </footer>
+
+<dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+  <div class="modal-inner">
+    <button class="modal-close" type="button" data-close aria-label="Fechar">×</button>
+    <div class="gallery">
+      <figure class="gallery-main"><img id="modal-img" alt=""><figcaption id="modal-cap"></figcaption></figure>
+      <div class="gallery-thumbs" id="modal-thumbs"></div>
+    </div>
+    <div class="modal-body">
+      <span class="eyebrow" id="modal-kicker"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <h4>O que eu construí</h4>
+      <ul id="modal-points"></ul>
+      <ul class="chips" id="modal-tech"></ul>
+      <div class="btns" id="modal-links"></div>
+    </div>
+  </div>
+</dialog>
 
 <button id="back-top" class="back-top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
