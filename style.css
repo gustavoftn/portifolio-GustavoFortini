@@ -186,10 +186,25 @@ body.modal-open{overflow:hidden}
 .time ul li{margin-bottom:.2rem}
 
 /* Contact */
-.contact{text-align:center;max-width:640px;margin:0 auto}
-.contact h2{margin:0 auto}
-.contact p{color:var(--muted);font-size:1.05rem;margin:1rem auto 2rem}
-.contact .btns{justify-content:center}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-text p{color:var(--muted);font-size:1.05rem;margin:1rem 0 1.75rem}
+.channels{list-style:none;margin:0 0 1.75rem;padding:0;border-top:1px solid var(--line)}
+.channels li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.channels span{color:var(--faint)}
+.channels a{text-decoration:none;font-weight:500;text-align:right;word-break:break-all}
+.channels a:hover{color:var(--accent)}
+.contact-form{display:grid;gap:1rem;padding:1.75rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.contact-form label{display:grid;gap:.35rem;font-size:.88rem;font-weight:500}
+.contact-form small{color:var(--faint);font-weight:400}
+.contact-form input,.contact-form textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:9px;padding:.7rem .85rem;transition:border-color .2s}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent)}
+.contact-form textarea{resize:vertical;min-height:7rem}
+.contact-form .btn{justify-self:start}
+.contact-form .btn:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.form-status{font-size:.9rem;min-height:1.4em}
+.form-status.ok{color:var(--accent)}
+.form-status.err{color:#e5484d}
 
 /* Footer */
 footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--faint);font-size:.88rem}
@@ -226,7 +241,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--faint);font-s
   .card-id h3{font-size:.95rem;margin-top:.55rem}
   .card-id p{font-size:.72rem}
   .hint{display:none}
-  .about,.journey{grid-template-columns:1fr}
+  .about,.journey,.contact{grid-template-columns:1fr}
+  .contact{gap:2.5rem}
   section{padding:4.5rem 0}
 }
 @media (max-width:640px){

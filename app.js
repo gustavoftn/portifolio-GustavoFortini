@@ -251,6 +251,35 @@
       });
   }
 
+  // --- Formulário de contato (FormSubmit, sem servidor) ---
+  var form = document.getElementById('contact-form');
+  if (form && window.fetch) {
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (form._honey && form._honey.value) return;
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      status.className = 'form-status'; status.textContent = '';
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok || String(d.success) === 'false') throw d; }); })
+      .then(function(){
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = 'Mensagem enviada! Respondo o mais rápido possível.';
+      })
+      .catch(function(){
+        status.className = 'form-status err';
+        status.innerHTML = 'Não foi possível enviar agora. Tente pelo <a href="mailto:gustavofortini013@gmail.com">e-mail</a>.';
+      })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Enviar mensagem'; });
+    });
+  }
+
   // --- Ano no rodapé ---
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
