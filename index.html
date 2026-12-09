@@ -3,232 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gustavo Fortini – Técnico Informatica</title>
+<title>Gustavo Fortini · Sistemas de Informação e Suporte de TI</title>
+<meta name="description" content="Portfólio de Gustavo Fortini, estudante de Sistemas de Informação na PUC Minas e técnico de informática. Projetos web, suporte técnico, redes e infraestrutura.">
+<meta name="author" content="Gustavo Fortini">
+<meta name="theme-color" content="#0b0d0e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Gustavo Fortini · Sistemas de Informação e Suporte de TI">
+<meta property="og:description" content="Estudante de Sistemas de Informação na PUC Minas, com experiência em suporte técnico, redes e desenvolvimento web. Em busca de estágio.">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="icon.png">
+<script>
+  // Aplica o tema antes de pintar a página, evitando o "piscar" de cor
+  (function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 </head>
 <body>
-<header class="top"><nav aria-label="Principal">
-  <b>Gustavo Fortini</b>
-  <ul>
-    <li><a href="#home">Início</a></li>
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projetos">Projetos</a></li>
-    <li><a href="#trajetoria">Trajetória</a></li>
-    <li><a href="#contato">Contato</a></li>
-  </ul>
-  <button class="theme-btn" id="theme-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema">
-    <span class="icon-sun" aria-hidden="true">☀</span>
-    <span class="icon-moon" aria-hidden="true">☾</span>
-  </button>
-</nav></header>
+<a class="skip" href="#main">Pular para o conteúdo</a>
 
-<main>
+<header class="top">
+  <nav aria-label="Principal">
+    <a class="logo" href="#home" aria-label="Início">GF<span>.</span></a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#skills">Habilidades</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="theme-btn" id="theme-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
 <div class="wrap hero" id="home">
   <div class="hero-text">
-    <p class="hello reveal">Olá, eu sou</p>
-    <h1 class="reveal">Gustavo <span class="grad">Fortini</span></h1>
-    <p class="role"><span id="typed-role"></span><span class="cursor" aria-hidden="true">|</span></p>
-    <p class="desc reveal">Tecnologia, curiosidade e vontade de construir coisas que fazem a diferença. Desenvolvimento web, projetos reais e experiência em suporte, hardware e redes.</p>
+    <p class="status reveal"><span class="dot" aria-hidden="true"></span>Disponível para estágio</p>
+    <h1 class="reveal">Gustavo Fortini</h1>
+    <p class="role reveal"><span id="typed-role">Estudante de Sistemas de Informação</span><span class="cursor" aria-hidden="true">_</span></p>
+    <p class="desc reveal">Estudo Sistemas de Informação na PUC Minas e trabalho com suporte técnico, redes e manutenção de computadores. Gosto de resolver problemas de verdade, seja investigando uma falha de rede ou construindo uma aplicação web do zero.</p>
     <div class="btns reveal">
-      <a class="btn main" href="#contato">Falar comigo</a>
-      <a class="btn" href="#projetos">Ver projetos</a>
-      <a class="btn" href="https://github.com/gustavoftn" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn primary" href="#projetos">Ver projetos</a>
+      <a class="btn" href="#contato">Entrar em contato</a>
     </div>
+    <ul class="socials reveal" aria-label="Redes">
+      <li><a href="https://github.com/gustavoftn" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/gustavo-fortini-9637a044a" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a></li>
+      <li><a href="mailto:gustavofortini013@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L3.8 7h16.4L12 12.2zm0 1.8L3.5 8.6V17h17V8.6L12 14z"/></svg></a></li>
+    </ul>
   </div>
+
   <div class="lan" id="lan" aria-label="Crachá do Gustavo. Arraste para balançar.">
     <div class="swing" id="swing">
       <div class="strap"></div><div class="clip"></div>
       <div class="card-id">
-        <div class="ph">G</div>
+        <div class="card-top"><span>PUC MINAS · SI</span><span>2025</span></div>
+        <div class="ph">
+          GF
+          <!-- Para usar sua foto, salve o arquivo como foto.jpg na raiz do projeto -->
+          <img src="foto.jpg" alt="Foto de Gustavo Fortini" onerror="this.remove()">
+        </div>
         <h3>Gustavo Fortini</h3>
-        <p>Técnico de Informatica</p>
-        
+        <p>Técnico de Informática</p>
+        <span class="hint">arraste para balançar</span>
       </div>
     </div>
   </div>
 </div>
 
-<section id="sobre" class="reveal-section">
+<section id="sobre">
   <div class="wrap">
-    <span class="eyebrow">Conheça melhor</span>
-    <h2>Um pouco sobre mim</h2>
+    <header class="sec-head reveal">
+      <span class="eyebrow">01 · Sobre</span>
+      <h2>Do suporte técnico ao desenvolvimento</h2>
+    </header>
     <div class="about">
       <div class="about-text">
-        <p class="reveal">Sou estudante de Sistemas de Informação na PUC Minas, com interesse em desenvolvimento de software, aplicações web e soluções tecnológicas. Tenho perfil curioso, gosto de aprender na prática e encaro cada projeto como uma oportunidade de evoluir.</p>
-        <p class="reveal">Também possuo experiência com suporte técnico, manutenção de computadores e redes. Essa vivência fortaleceu minha capacidade de analisar problemas, investigar causas e buscar soluções com responsabilidade.</p>
-        <p class="reveal">Meu objetivo é crescer na área de tecnologia, participar de projetos reais e contribuir com equipes que valorizam aprendizado e inovação.</p>
+        <p class="reveal">Comecei na tecnologia pelo curso técnico em Informática no Cotemig e, desde 2023, trabalho na prática com infraestrutura: diagnóstico de redes, manutenção de equipamentos e atendimento a usuários. Hoje curso Sistemas de Informação na PUC Minas.</p>
+        <p class="reveal">O suporte me ensinou a investigar causas em vez de só tratar sintomas, e é com essa mentalidade que desenvolvo meus projetos web, normalmente com JavaScript, APIs e Firebase.</p>
+        <p class="reveal">Busco um estágio onde eu possa contribuir com essa base técnica e evoluir como desenvolvedor ou profissional de TI, junto de uma equipe que valorize aprendizado.</p>
       </div>
-      <div class="int">
-        <h3>Em poucas palavras</h3>
-        <div class="panel reveal"><b>Formação</b>Sistemas de Informação</div>
-        <div class="panel reveal"><b>Instituição</b>PUC Minas</div>
-        <div class="panel reveal"><b>Localização</b>Vespasiano, MG</div>
-        <div class="panel reveal"><b>Interesses</b>Suporte Técnico · Dev · Software · Redes · Hardware</div>
-      </div>
+      <dl class="facts reveal">
+        <div><dt>Formação</dt><dd>Sistemas de Informação, PUC Minas</dd></div>
+        <div><dt>Experiência</dt><dd>2+ anos em suporte e redes</dd></div>
+        <div><dt>Localização</dt><dd>Vespasiano, MG · BH e região</dd></div>
+        <div><dt>Idiomas</dt><dd>Português nativo · Inglês intermediário</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section id="skills" class="reveal-section">
+<section id="skills">
   <div class="wrap">
-    <span class="eyebrow">Ferramentas</span>
-    <h2>Habilidades &amp; Tecnologias</h2>
-    <p class="lead">Conhecimentos que venho desenvolvendo na faculdade, nos estudos e em projetos pessoais.</p>
-    <div class="tabs" id="tabs">
-      <button aria-pressed="true" data-c="all">Todas</button>
-      <button aria-pressed="false" data-c="web">Web</button>
-      <button aria-pressed="false" data-c="dados">Dados</button>
-      <button aria-pressed="false" data-c="ferr">Ferramentas</button>
-      <button aria-pressed="false" data-c="infra">Redes e suporte</button>
-    </div>
-    <div class="grid" id="skills">
-      <div class="panel skill" data-c="web" data-level="85">
-        <b>JavaScript</b>
-        <small>Interatividade e lógica</small>
-        <div class="bar"><span style="--p:85%"></span></div>
-      </div>
-      <div class="panel skill" data-c="dados" data-level="80">
-        <b>Python</b>
-        <small>Dados e aplicações</small>
-        <div class="bar"><span style="--p:80%"></span></div>
-      </div>
-      <div class="panel skill" data-c="dados" data-level="75">
-        <b>SQL</b>
-        <small>Banco de dados</small>
-        <div class="bar"><span style="--p:75%"></span></div>
-      </div>
-      <div class="panel skill" data-c="ferr" data-level="90">
-        <b>Git &amp; GitHub</b>
-        <small>Versionamento de código</small>
-        <div class="bar"><span style="--p:90%"></span></div>
-      </div>
-      <div class="panel skill" data-c="ferr" data-level="70">
-        <b>Firebase</b>
-        <small>Serviços e persistência</small>
-        <div class="bar"><span style="--p:70%"></span></div>
-      </div>
-      <div class="panel skill" data-c="infra" data-level="85">
-        <b>Redes</b>
-        <small>Diagnóstico e conectividade</small>
-        <div class="bar"><span style="--p:85%"></span></div>
-      </div>
-      <div class="panel skill" data-c="web" data-level="90">
-        <b>HTML &amp; CSS</b>
-        <small>Estrutura e interfaces web</small>
-        <div class="bar"><span style="--p:90%"></span></div>
-      </div>
-      <div class="panel skill" data-c="infra" data-level="88">
-        <b>Suporte técnico</b>
-        <small>Hardware e software</small>
-        <div class="bar"><span style="--p:88%"></span></div>
-      </div>
+    <header class="sec-head reveal">
+      <span class="eyebrow">02 · Habilidades</span>
+      <h2>Com o que eu trabalho</h2>
+    </header>
+    <div class="skill-groups">
+      <article class="group reveal">
+        <h3>Desenvolvimento web</h3>
+        <p>Interfaces, lógica no front-end e consumo de APIs.</p>
+        <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>APIs REST</li><li>Vercel</li></ul>
+      </article>
+      <article class="group reveal">
+        <h3>Dados e back-end</h3>
+        <p>Persistência, consultas e scripts.</p>
+        <ul class="chips"><li>Python</li><li>SQL</li><li>Firebase</li><li>Firestore</li></ul>
+      </article>
+      <article class="group reveal">
+        <h3>Redes e infraestrutura</h3>
+        <p>Diagnóstico, configuração e manutenção.</p>
+        <ul class="chips"><li>Redes IP</li><li>DHCP</li><li>Diagnóstico de rede</li><li>Hardware</li><li>Windows</li></ul>
+      </article>
+      <article class="group reveal">
+        <h3>Suporte e ferramentas</h3>
+        <p>Atendimento ao usuário e rotina de trabalho.</p>
+        <ul class="chips"><li>Suporte N1 e N2</li><li>Git e GitHub</li><li>Pacote Office</li><li>Manutenção de PCs</li></ul>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="projetos" class="reveal-section">
+<section id="projetos">
   <div class="wrap">
-    <span class="eyebrow">Meu trabalho</span>
-    <h2>Projetos em destaque</h2>
-    <p class="lead">Projetos acadêmicos e pessoais que representam minha jornada de aprendizado.</p>
+    <header class="sec-head reveal">
+      <span class="eyebrow">03 · Projetos</span>
+      <h2>Projetos em destaque</h2>
+    </header>
     <div class="proj">
-      <article class="panel project-card">
-        <span class="n">01 — DADOS &amp; VISUALIZAÇÃO</span>
+      <article class="project reveal">
+        <div class="project-meta"><span>Dados e visualização</span><span class="tag live">No ar</span></div>
         <h3>Dashboard Brasileirão</h3>
-        <p>Painel interativo para acompanhar classificação, estatísticas, partidas e comparação de clubes do Campeonato Brasileiro.</p>
-        <div class="chips"><span>API</span><span>JavaScript</span></div>
-        <a class="lnk" href="https://brstats.vercel.app/#visao-geral" target="_blank" rel="noopener">Visualizar ↗</a>
+        <p>Painel interativo com classificação, estatísticas, partidas e comparação entre clubes do Campeonato Brasileiro, alimentado por API.</p>
+        <ul class="chips"><li>JavaScript</li><li>API</li><li>Visualização de dados</li></ul>
+        <a class="lnk" href="https://brstats.vercel.app/#visao-geral" target="_blank" rel="noopener">Abrir projeto <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="panel project-card">
-        <span class="n">02 — CALENDÁRIO &amp; DADOS</span>
+      <article class="project reveal">
+        <div class="project-meta"><span>Calendário e dados</span><span class="tag live">No ar</span></div>
         <h3>Galoday</h3>
-        <p>Galoday é um projeto de um calendario de todos os jogos da temporada onde mostra a classificação, aproveitamento e muito mais...</p>
-        <div class="chips"><span>JavaScript</span><span>Banco de dados</span><span>Api</span></div>
-        <a class="lnk" href="https://galoday.vercel.app/" target="_blank" rel="noopener">Visualizar ↗</a>
+        <p>Calendário com todos os jogos da temporada do Galo, com classificação, aproveitamento e outras estatísticas atualizadas.</p>
+        <ul class="chips"><li>JavaScript</li><li>API</li><li>Banco de dados</li></ul>
+        <a class="lnk" href="https://galoday.vercel.app/" target="_blank" rel="noopener">Abrir projeto <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="panel project-card">
-        <span class="n">03 — EM DESENVOLVIMENTO</span>
+      <article class="project reveal">
+        <div class="project-meta"><span>Rede social</span><span class="tag wip">Em desenvolvimento</span></div>
         <h3>FutFrame</h3>
-        <p>Registre seus momentos com o seu time do coração. Fotos, celebrações e memórias — tudo em um único espaço...</p>
-        <div class="chips"><span>JavaScript</span><span>Firebase</span><span>Firestore</span></div>
-        <a class="lnk" href="https://github.com/gustavoftn" target="_blank" rel="noopener">Acompanhar projetos ↗</a>
+        <p>Espaço para registrar momentos com o time do coração: fotos, comemorações e memórias reunidas em um só lugar.</p>
+        <ul class="chips"><li>JavaScript</li><li>Firebase</li><li>Firestore</li></ul>
+        <a class="lnk" href="https://github.com/gustavoftn" target="_blank" rel="noopener">Acompanhar no GitHub <span aria-hidden="true">↗</span></a>
       </article>
     </div>
   </div>
 </section>
 
-<section id="trajetoria" class="reveal-section">
+<section id="trajetoria">
   <div class="wrap">
-    <span class="eyebrow">Caminho profissional</span>
-    <h2>Experiências</h2>
-    <p class="lead">Minha trajetória até aqui.</p>
-    <ol class="time">
-      <li class="reveal">
-        <small>MAI 2025 — ATUAL</small>
-        <h3>VS Digitação</h3>
-        <p>Suporte em demandas de hardware, software e redes, manutenção e resolução de problemas computacionais.</p>
-      </li>
-      <li class="reveal">
-        <small>JUN 2023 — FEV 2025</small>
-        <h3>INETVIP Telecom</h3>
-        <p>Atuação com análise e diagnóstico de sistemas de rede, validação de problemas na rede interna e resolução de conflitos técnicos.</p>
-      </li>
-    </ol>
+    <header class="sec-head reveal">
+      <span class="eyebrow">04 · Trajetória</span>
+      <h2>Experiência e formação</h2>
+    </header>
+    <div class="journey">
+      <div>
+        <h3 class="col-title">Experiência</h3>
+        <ol class="time">
+          <li class="reveal">
+            <small>Mar 2025 — Atual</small>
+            <h4>Técnico de Informática <span>· VS Digitação</span></h4>
+            <ul>
+              <li>Suporte em hardware, software e redes para os usuários da empresa.</li>
+              <li>Diagnóstico e resolução de problemas computacionais.</li>
+              <li>Manutenção de equipamentos e sistemas.</li>
+            </ul>
+          </li>
+          <li class="reveal">
+            <small>Jun 2023 — Fev 2025</small>
+            <h4>Gerente de Redes <span>· Inetvip Telecom</span></h4>
+            <ul>
+              <li>Análise, diagnóstico e mapeamento de redes.</li>
+              <li>Identificação e validação de problemas na rede interna.</li>
+              <li>Resolução de falhas e conflitos na infraestrutura de TI.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="col-title">Formação</h3>
+        <ol class="time">
+          <li class="reveal">
+            <small>2025 — Atual</small>
+            <h4>Sistemas de Informação <span>· PUC Minas</span></h4>
+            <p>Bacharelado, Belo Horizonte.</p>
+          </li>
+          <li class="reveal">
+            <small>2022 — 2024</small>
+            <h4>Técnico em Informática <span>· Cotemig</span></h4>
+            <p>Ensino médio técnico, Belo Horizonte.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="contato" class="reveal-section">
-  <section class="wrap contact" aria-labelledby="contact-heading">
-  <span class="eyebrow">Vamos conversar</span>
-  <h2 id="contact-heading">Contato</h2>
-  <p class="lead contact-lead">Escolha o canal que preferir. Respondo o mais rápido possível.</p>
-
-  <div class="btns contact-btns">
-    <a id="btn-git" class="btn main" href="https://github.com/gustavoftn" target="_blank" rel="noopener noreferrer">
-      <span class="btn-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" width="18" height="18">
-          <path d="M280.5 426.5C214.5 418.5 168 371 168 309.5C168 284.5 177 257.5 192 239.5C185.5 223 186.5 188 194 173.5C214 171 241 181.5 257 196C276 190 296 187 320.5 187C345 187 365 190 383 195.5C398.5 181.5 426 171 446 173.5C453 187 454 222 447.5 239C463.5 258 472 283.5 472 309.5C472 371 425.5 417.5 358.5 426C375.5 437 387 461 387 488.5L387 540.5C387 555.5 399.5 564 414.5 558C505 523.5 576 433 576 321C576 179.5 461 64 319.5 64C178 64 64 179.5 64 321C64 432 134.5 524 229.5 558.5C243 563.5 256 554.5 256 541L256 501C249 504 240 506 232 506C199 506 179.5 488 165.5 454.5C160 441 154 433 142.5 431.5C136.5 431 134.5 428.5 134.5 425.5C134.5 419.5 144.5 415 154.5 415C169 415 181.5 424 194.5 442.5C204.5 457 215 463.5 227.5 463.5C240 463.5 248 459 259.5 447.5C268 439 274.5 431.5 280.5 426.5z"/>
-        </svg>
-      </span>
-      GitHub
-    </a>
-
-    <a id="btn-whats" class="btn" href="https://wa.me/5531988695607" target="_blank" rel="noopener noreferrer">
-      <span class="btn-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" width="18" height="18">
-          <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
-        </svg>
-      </span>
-      WhatsApp
-    </a>
-
-    <a id="btn-linkedin" class="btn" href="https://www.linkedin.com/in/gustavo-fortini-9637a044a" target="_blank" rel="noopener noreferrer">
-      <span class="btn-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" width="18" height="18">
-          <path d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"/>
-        </svg>
-      </span>
-      LinkedIn
-    </a>
-
-    <a id="btn-email" class="btn" href="mailto:gustavofortini013@gmail.com">
-      <span class="btn-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" width="18" height="18">
-          <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/>
-        </svg>
-      </span>
-      E-mail
-    </a>
+<section id="contato">
+  <div class="wrap">
+    <div class="contact reveal">
+      <span class="eyebrow">05 · Contato</span>
+      <h2>Vamos conversar?</h2>
+      <p>Estou aberto a oportunidades de estágio em desenvolvimento, suporte e infraestrutura. Respondo rápido por qualquer um destes canais.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:gustavofortini013@gmail.com">gustavofortini013@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/gustavo-fortini-9637a044a" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://wa.me/5531988695607" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://github.com/gustavoftn" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
   </div>
-</section>
 </section>
 </main>
 
-<footer>© 2026 Gustavo Fortini. Todos os direitos reservados.</footer>
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Gustavo Fortini</span>
+    <a href="#home">Voltar ao topo ↑</a>
+  </div>
+</footer>
 
 <button id="back-top" class="back-top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 

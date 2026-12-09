@@ -1,197 +1,125 @@
 (function(){
-  // --- Skills filter tabs ---
-  var btns = document.querySelectorAll('#tabs button'),
-      items = document.querySelectorAll('#skills .skill');
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
-      items.forEach(function(i){
-        i.hidden = !(b.dataset.c === 'all' || i.dataset.c === b.dataset.c);
-      });
-    });
-  });
+  'use strict';
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
 
-  // --- Lanyard swing physics (original + polish) ---
-  var sw = document.getElementById('swing'),
-      th = 0.35, om = 0, drag = false, lt = 0, lm = 0,
-      W2 = 7, DMP = 0.9;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) th = 0;
-
-  function ang(e){
-    var r = sw.getBoundingClientRect(),
-        dx = e.clientX - r.left,
-        dy = Math.max(60, e.clientY - r.top);
-    return Math.max(-1.3, Math.min(1.3, Math.atan2(-dx, dy)));
+  // --- Tema claro/escuro ---
+  var themeBtn = document.getElementById('theme-btn');
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch(e){}
   }
-
-  sw.addEventListener('pointerdown', function(e){
-    drag = true; lm = performance.now();
-    sw.classList.add('g');
-    sw.setPointerCapture(e.pointerId);
-    om = 0; th = ang(e);
-    e.preventDefault();
+  if (!root.getAttribute('data-theme')) applyTheme('dark');
+  themeBtn.addEventListener('click', function(){
+    applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
   });
 
-  sw.addEventListener('pointermove', function(e){
-    if (!drag) return;
-    var n = ang(e), now = performance.now(),
-        dt = Math.max((now - lm) / 1000, 0.008);
-    var v = (n - th) / dt;
-    om = Math.max(-14, Math.min(14, 0.5 * om + 0.5 * v));
-    th = n; lm = now;
-  });
-
-  function rel(){ drag = false; sw.classList.remove('g'); }
-  sw.addEventListener('pointerup', rel);
-  sw.addEventListener('pointercancel', rel);
-  sw.addEventListener('lostpointercapture', rel);
-
-  // Double-click / double-tap to reset
-  var lastTap = 0;
-  sw.addEventListener('pointerdown', function(e){
-    var now = performance.now();
-    if (now - lastTap < 320) {
-      th = 0; om = 0;
-    }
-    lastTap = now;
-  });
-
-  function step(t){
-    var dt = Math.min((t - lt) / 1000 || 0.016, 0.04); lt = t;
-    if (!drag) {
-      om += (-W2 * Math.sin(th) - DMP * om) * dt;
-      th += om * dt;
-      if (Math.abs(th) < 0.0004 && Math.abs(om) < 0.002) { th = 0; om = 0; }
-    }
-    sw.style.transform = 'rotate(' + th + 'rad)';
+  // --- Crachá com física de pêndulo ---
+  var sw = document.getElementById('swing');
+  if (sw) {
+    var th = reduceMotion ? 0 : 0.35, om = 0, drag = false, lt = 0, lm = 0, W2 = 7, DMP = 0.9, lastTap = 0;
+    var ang = function(e){
+      var r = sw.getBoundingClientRect(),
+          dx = e.clientX - r.left,
+          dy = Math.max(60, e.clientY - r.top);
+      return Math.max(-1.3, Math.min(1.3, Math.atan2(-dx, dy)));
+    };
+    sw.addEventListener('pointerdown', function(e){
+      var now = performance.now();
+      if (now - lastTap < 320) { th = 0; om = 0; lastTap = now; return; } // toque duplo centraliza
+      lastTap = now;
+      drag = true; lm = now;
+      sw.classList.add('g');
+      sw.setPointerCapture(e.pointerId);
+      om = 0; th = ang(e);
+      e.preventDefault();
+    });
+    sw.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      var n = ang(e), now = performance.now(), dt = Math.max((now - lm) / 1000, 0.008);
+      om = Math.max(-14, Math.min(14, 0.5 * om + 0.5 * (n - th) / dt));
+      th = n; lm = now;
+    });
+    var rel = function(){ drag = false; sw.classList.remove('g'); };
+    sw.addEventListener('pointerup', rel);
+    sw.addEventListener('pointercancel', rel);
+    sw.addEventListener('lostpointercapture', rel);
+    var step = function(t){
+      var dt = Math.min((t - lt) / 1000 || 0.016, 0.04); lt = t;
+      if (!drag) {
+        om += (-W2 * Math.sin(th) - DMP * om) * dt;
+        th += om * dt;
+        if (Math.abs(th) < 0.0004 && Math.abs(om) < 0.002) { th = 0; om = 0; }
+      }
+      sw.style.transform = 'rotate(' + th + 'rad)';
+      requestAnimationFrame(step);
+    };
     requestAnimationFrame(step);
   }
-  requestAnimationFrame(step);
 
-  // --- Theme toggle ---
-  var themeBtn = document.getElementById('theme-btn');
-  var root = document.documentElement;
-
-  function getPreferred() {
-    var stored = localStorage.getItem('theme');
-    if (stored) return stored;
-    return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-
-  function applyTheme(t) {
-    root.setAttribute('data-theme', t);
-    localStorage.setItem('theme', t);
-  }
-
-  applyTheme(getPreferred());
-
-  themeBtn.addEventListener('click', function(){
-    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-  });
-
-  // --- Typing effect ---
+  // --- Efeito de digitação ---
   var typedEl = document.getElementById('typed-role');
   var phrases = [
     'Estudante de Sistemas de Informação',
-    'Suporte técnico',
-    'Apaixonado por tecnologia',
-    'Em constante aprendizado'
+    'Técnico de Informática',
+    'Suporte, redes e infraestrutura',
+    'Desenvolvimento web'
   ];
-  var pIdx = 0, cIdx = 0, deleting = false, typeDelay = 70;
-
-  function type() {
-    if (!typedEl) return;
-    var current = phrases[pIdx];
-    if (!deleting) {
-      typedEl.textContent = current.slice(0, ++cIdx);
-      if (cIdx === current.length) {
-        deleting = true;
-        typeDelay = 1800;
+  if (typedEl && !reduceMotion) {
+    var pIdx = 0, cIdx = phrases[0].length, deleting = true, delay = 2200;
+    var type = function(){
+      var cur = phrases[pIdx];
+      if (deleting) {
+        typedEl.textContent = cur.slice(0, --cIdx);
+        delay = 30;
+        if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; delay = 350; }
       } else {
-        typeDelay = 65 + Math.random() * 40;
+        cur = phrases[pIdx];
+        typedEl.textContent = cur.slice(0, ++cIdx);
+        delay = 55 + Math.random() * 40;
+        if (cIdx === cur.length) { deleting = true; delay = 2200; }
       }
-    } else {
-      typedEl.textContent = current.slice(0, --cIdx);
-      typeDelay = 32;
-      if (cIdx === 0) {
-        deleting = false;
-        pIdx = (pIdx + 1) % phrases.length;
-        typeDelay = 400;
-      }
-    }
-    setTimeout(type, typeDelay);
-  }
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setTimeout(type, 600);
-  } else if (typedEl) {
-    typedEl.textContent = phrases[0];
+      setTimeout(type, delay);
+    };
+    setTimeout(type, delay);
   }
 
-  // --- Scroll reveal ---
-  var reveals = document.querySelectorAll('.reveal, .project-card, .time li, .int .panel');
-  var skillCards = document.querySelectorAll('.skill');
-
-  var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        if (entry.target.classList.contains('skill')) {
-          entry.target.classList.add('in-view');
-        }
-      }
+  // --- Revelar ao rolar ---
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el, i){
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(sib, 4) * 70 + 'ms';
+      io.observe(el);
     });
-  }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
-
-  reveals.forEach(function(el){ observer.observe(el); });
-  skillCards.forEach(function(el){ observer.observe(el); });
-
-  // Hero reveals immediately
-  document.querySelectorAll('.hero .reveal').forEach(function(el, i){
-    setTimeout(function(){ el.classList.add('visible'); }, 120 + i * 90);
-  });
-
-  // --- Active nav link (scroll spy) ---
-  var sections = document.querySelectorAll('section[id], #home');
-  var navLinks = document.querySelectorAll('nav ul a');
-
-  function updateActiveNav() {
-    var scrollY = window.scrollY + 120;
-    var current = '';
-    sections.forEach(function(sec){
-      if (sec.offsetTop <= scrollY) current = sec.id;
-    });
-    navLinks.forEach(function(link){
-      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-    });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('visible'); });
   }
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
 
-  // --- Back to top ---
+  // --- Cabeçalho, link ativo e botão de voltar ao topo ---
+  var header = document.querySelector('header.top');
   var backTop = document.getElementById('back-top');
-  window.addEventListener('scroll', function(){
-    backTop.classList.toggle('show', window.scrollY > 500);
-  }, { passive: true });
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('nav ul a');
+  var onScroll = function(){
+    var y = window.scrollY;
+    header.classList.toggle('scrolled', y > 10);
+    backTop.classList.toggle('show', y > 600);
+    var current = '';
+    sections.forEach(function(sec){ if (sec.offsetTop <= y + 140) current = sec.id; });
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  backTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
 
-  backTop.addEventListener('click', function(){
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  // --- Smooth hover magnetic-ish effect on buttons (subtle) ---
-  document.querySelectorAll('.btn').forEach(function(btn){
-    btn.addEventListener('mousemove', function(e){
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var r = btn.getBoundingClientRect();
-      var x = e.clientX - r.left - r.width / 2;
-      var y = e.clientY - r.top - r.height / 2;
-      btn.style.transform = 'translateY(-4px) translate(' + (x * 0.08) + 'px,' + (y * 0.08) + 'px)';
-    });
-    btn.addEventListener('mouseleave', function(){
-      btn.style.transform = '';
-    });
-  });
-
-  
-  
+  // --- Ano no rodapé ---
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 })();
