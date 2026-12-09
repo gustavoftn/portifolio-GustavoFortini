@@ -17,6 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="alternate" hreflang="pt-BR" href="./">
+<link rel="alternate" hreflang="en" href="./?lang=en">
 <script>
   // Aplica o tema antes de pintar a página, evitando o "piscar" de cor
   (function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -35,6 +37,7 @@
       <li><a href="#trajetoria">Trajetória</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
+    <button class="lang-btn" id="lang-btn" type="button" lang="en" aria-label="Switch to English">EN</button>
     <button class="theme-btn" id="theme-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema">
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
@@ -295,6 +298,7 @@
 
 <button id="back-top" class="back-top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
