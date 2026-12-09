@@ -22,13 +22,13 @@ window.I18N_EN = {
   'arraste para balançar': 'drag to swing',
 
   '01 · Sobre': '01 · About',
-  'Do suporte técnico ao desenvolvimento': 'From IT support to software development',
+  'Sobre Mim': 'About me',
   'Comecei na tecnologia pelo curso técnico em Informática no Cotemig e, desde 2023, trabalho na prática com infraestrutura: diagnóstico de redes, manutenção de equipamentos e atendimento a usuários. Hoje curso Sistemas de Informação na PUC Minas.':
     "I started in tech with an IT technical course at Cotemig and, since 2023, I've been working hands-on with infrastructure: network troubleshooting, hardware maintenance and user support. Today I'm pursuing a degree in Information Systems at PUC Minas.",
-  'O suporte me ensinou a investigar causas em vez de só tratar sintomas, e é com essa mentalidade que desenvolvo meus projetos web, normalmente com JavaScript, APIs e Firebase.':
-    'Support work taught me to look for root causes instead of just treating symptoms, and I bring that mindset to my web projects, usually built with JavaScript, APIs and Firebase.',
-  'Busco um estágio onde eu possa contribuir com essa base técnica e evoluir como desenvolvedor ou profissional de TI, junto de uma equipe que valorize aprendizado.':
-    "I'm looking for an internship where I can contribute this technical foundation and grow as a developer or IT professional, alongside a team that values learning.",
+  'O suporte me ensinou a investigar causas em vez de só tratar sintomas, e é com essa mentalidade que desenvolvo meus projetos.':
+    'Support work taught me to look for root causes instead of just treating symptoms, and I bring that mindset to my projects.',
+  'Busco uma oportunidade onde eu possa contribuir com essa base técnica e evoluir como desenvolvedor ou profissional de TI, junto de uma equipe que valorize aprendizado.':
+    "I'm looking for an opportunity where I can contribute this technical foundation and grow as a developer or IT professional, alongside a team that values learning.",
   'Formação': 'Education',
   'Sistemas de Informação, PUC Minas': 'Information Systems, PUC Minas',
   'Experiência': 'Experience',
