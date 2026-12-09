@@ -113,5 +113,10 @@ window.I18N_EN = {
   'Voltar ao topo ↑': 'Back to top ↑',
   'Voltar ao topo': 'Back to top',
   'Fechar': 'Close',
+  'Ver currículo': 'View résumé',
+  'Currículo': 'Résumé (Portuguese)',
+  'Baixar PDF': 'Download PDF',
+  'Currículo de Gustavo Fortini, página 1': "Gustavo Fortini's résumé, page 1",
+  'Currículo de Gustavo Fortini, página 2': "Gustavo Fortini's résumé, page 2",
   'O que eu construí': 'What I built'
 };

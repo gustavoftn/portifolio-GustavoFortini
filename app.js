@@ -297,6 +297,22 @@
     modal.addEventListener('close', function(){ document.body.classList.remove('modal-open'); });
   }
 
+  // --- Prévia do currículo ---
+  var cvModal = document.getElementById('cv-modal');
+  if (cvModal && typeof cvModal.showModal === 'function') {
+    document.querySelectorAll('[data-cv]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        cvModal.showModal();
+        cvModal.scrollTop = 0;
+        document.body.classList.add('modal-open');
+      });
+    });
+    cvModal.querySelector('[data-close]').addEventListener('click', function(){ cvModal.close(); });
+    cvModal.addEventListener('click', function(e){ if (e.target === cvModal) cvModal.close(); });
+    cvModal.addEventListener('close', function(){ document.body.classList.remove('modal-open'); });
+  }
+
   // --- Repositórios públicos do GitHub ---
   var reposEl = document.getElementById('repos');
   if (reposEl && window.fetch) {
