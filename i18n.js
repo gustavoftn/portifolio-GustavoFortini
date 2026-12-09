@@ -57,6 +57,14 @@ window.I18N_EN = {
 
   '03 · Projetos': '03 · Projects',
   'Projetos em destaque': 'Featured projects',
+  'Ver detalhes do Sistema Odontológico': 'View Dental Clinic System details',
+  'Tela de dashboard do Sistema Odontológico': 'Dental Clinic System dashboard screen',
+  'Gestão clínica e saúde': 'Clinic & healthcare management',
+  'Sistema Odontológico': 'Dental Clinic System',
+  'Plataforma completa para gestão de consultórios odontológicos, com dashboard de indicadores, agendamento inteligente, prontuário eletrônico e relatórios gerenciais.':
+    'Complete platform for dental clinic management, featuring a KPI dashboard, smart scheduling, electronic health records, and management reports.',
+  'Autenticação': 'Authentication',
+  'Prontuário': 'Health records',
   'Ver detalhes do Dashboard Brasileirão': 'View Brasileirão Dashboard details',
   'Tela de visão geral do Dashboard Brasileirão': 'Overview screen of the Brasileirão Dashboard',
   'Dados e visualização': 'Data and visualization',

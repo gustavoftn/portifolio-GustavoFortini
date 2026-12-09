@@ -177,6 +177,45 @@
 
   // --- Detalhes dos projetos (modal com galeria) ---
   var PROJECTS = {
+    odontologico: {
+      kicker: 'Gestão clínica e saúde',
+      title: 'Sistema Odontológico',
+      desc: 'Sistema web desenvolvido para otimizar a rotina de consultórios odontológicos. Reúne controle de pacientes, agenda inteligente, prontuário eletrônico com evolução clínica e relatórios de produtividade por profissional. Acesso demo: gustavofortini952@gmail.com | Senha: gfortini12',
+      points: [
+        'Dashboard operacional com contagem de pacientes ativos, consultas do dia, agendamentos futuros e atendimentos realizados no mês.',
+        'Fluxo de agendamento em duas etapas (Paciente → Data e Horário) com bloqueio automático de horários já ocupados por profissional e duração.',
+        'Prontuário eletrônico completo com dados cadastrais, abas de evolução clínica e consultas, além de opção de impressão.',
+        'Histórico de atendimentos com filtros avançados, alerta de consultas sem evolução registrada e relatórios gerenciais com taxa de cancelamento por dentista.'
+      ],
+      tech: ['JavaScript', 'HTML', 'CSS', 'Autenticação', 'Vercel'],
+      links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://sistemaodontologico-ten.vercel.app/Dashboard.html', primary: true }],
+      en: {
+        kicker: 'Clinic & healthcare management',
+        title: 'Dental Clinic System',
+        desc: 'Web application built to streamline daily workflows in dental clinics. Combines patient management, smart scheduling, electronic health records with clinical progress, and productivity reports per dentist. Demo login: gustavofortini952@gmail.com | Password: gfortini12',
+        points: [
+          'Operational dashboard displaying active patients, today’s appointments, upcoming schedules, and monthly completed procedures.',
+          'Two-step booking workflow (Patient → Date & Time) with automatic time-slot blocking based on practitioner availability and duration.',
+          'Electronic health record featuring personal details, clinical notes, appointment history, and print-ready layout.',
+          'Appointment audit log with filters, missing-notes alerts, and management reports tracking cancellation rates and performance per practitioner.'
+        ],
+        tech: ['JavaScript', 'HTML', 'CSS', 'Authentication', 'Vercel'],
+        caps: [
+          'Operational dashboard and upcoming appointments',
+          'Two-step appointment booking with slot availability',
+          'Electronic patient record and summary',
+          'Appointment history and clinical audit modal',
+          'Management reports by period and practitioner'
+        ]
+      },
+      images: [
+        ['odontologico/dashboard.webp', 'Dashboard operacional e próximas consultas'],
+        ['odontologico/agendamento.webp', 'Agendamento em etapas com verificação de horários'],
+        ['odontologico/prontuario.webp', 'Prontuário eletrônico e resumo do paciente'],
+        ['odontologico/historico.webp', 'Histórico de consultas e detalhes clínicos'],
+        ['odontologico/relatorios.webp', 'Relatórios gerenciais por período e profissional']
+      ]
+    },
     brasileirao: {
       kicker: 'Dados e visualização',
       title: 'Dashboard Brasileirão',
