@@ -192,7 +192,7 @@
       en: {
         kicker: 'Clinic & healthcare management',
         title: 'Dental Clinic System',
-        desc: 'Web application built to streamline daily workflows in dental clinics. Combines patient management, smart scheduling, electronic health records with clinical progress, and productivity reports per dentist.,
+        desc: 'Web application built to streamline daily workflows in dental clinics. Combines patient management, smart scheduling, electronic health records with clinical progress, and productivity reports per dentist.',
         points: [
           'Operational dashboard displaying active patients, today’s appointments, upcoming schedules, and monthly completed procedures.',
           'Two-step booking workflow (Patient → Date & Time) with automatic time-slot blocking based on practitioner availability and duration.',
