@@ -180,7 +180,7 @@
     odontologico: {
       kicker: 'Gestão clínica e saúde',
       title: 'Sistema Odontológico',
-      desc: 'Sistema web desenvolvido para otimizar a rotina de consultórios odontológicos. Reúne controle de pacientes, agenda inteligente, prontuário eletrônico com evolução clínica e relatórios de produtividade por profissional. Acesso : gustavofortini952@gmail.com | Senha: gfortini12',
+      desc: 'Sistema web desenvolvido para otimizar a rotina de consultórios odontológicos. Reúne controle de pacientes, agenda inteligente, prontuário eletrônico com evolução clínica e relatórios de produtividade por profissional. Acesso : teste@example.com | Senha: 123456',
       points: [
         'Dashboard operacional com contagem de pacientes ativos, consultas do dia, agendamentos futuros e atendimentos realizados no mês.',
         'Fluxo de agendamento em duas etapas (Paciente → Data e Horário) com bloqueio automático de horários já ocupados por profissional e duração.',
