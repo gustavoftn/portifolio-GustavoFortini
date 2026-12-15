@@ -9,7 +9,7 @@ window.I18N_EN = {
   'Contato': 'Contact',
   'Alternar tema claro/escuro': 'Toggle light/dark theme',
   'Alternar tema': 'Toggle theme',
-  'Disponível para estágio': 'Open to internships',
+  'Disponível para trabalho': 'Open to work',
   'Estudante de Sistemas de Informação': 'Information Systems student',
   'Estudo Sistemas de Informação na PUC Minas e trabalho com suporte técnico, redes e manutenção de computadores. Gosto de resolver problemas de verdade, seja investigando uma falha de rede ou construindo uma aplicação web do zero.':
     'I study Information Systems at PUC Minas and work in IT support, networking and computer maintenance. I enjoy solving real problems, whether that means tracking down a network failure or building a web app from scratch.',
