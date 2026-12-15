@@ -415,7 +415,7 @@
       })
       .catch(function(){
         status.className = 'form-status err';
-        status.innerHTML = T('Não foi possível enviar agora. Tente pelo ', "Couldn't send right now. Please try ") + '<a href="mailto:gustavofortini013@gmail.com">' + T('e-mail', 'email') + '</a>.';
+        status.innerHTML = T('Não foi possível enviar agora. Tente pelo ', "Couldn't send right now. Please try ") + '<a href="mailto:gustavofortini.tech@gmail.com">' + T('e-mail', 'email') + '</a>.';
       })
       .then(function(){ btn.disabled = false; btn.textContent = T('Enviar mensagem', 'Send message'); });
     });
