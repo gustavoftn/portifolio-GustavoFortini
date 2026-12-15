@@ -398,11 +398,11 @@
     var status = document.getElementById('form-status');
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      if (form._honey && form._honey.value) return;
+      if (form.botcheck && form.botcheck.checked) return;
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true; btn.textContent = T('Enviando…', 'Sending…');
       status.className = 'form-status'; status.textContent = '';
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      fetch(form.action, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
         body: new FormData(form)
