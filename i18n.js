@@ -109,8 +109,8 @@ window.I18N_EN = {
 
   '05 · Contato': '05 · Contact',
   'Vamos conversar?': "Let's talk",
-  'Estou aberto a oportunidades de estágio em desenvolvimento, suporte e infraestrutura. Mande uma mensagem pelo formulário ou use o canal que preferir.':
-    "I'm open to internship opportunities in development, IT support and infrastructure. Send me a message through the form or use whichever channel you prefer.",
+  'Estou aberto a oportunidades de estágio e trabalho em desenvolvimento, suporte e infraestrutura. Mande uma mensagem pelo formulário ou use o canal que preferir.':
+    "I'm open to internship and job opportunities in development, IT support and infrastructure. Send me a message through the form or use whichever channel you prefer.",
   'Baixar currículo em PDF': 'Download résumé (PDF, Portuguese)',
   'Nome': 'Name',
   'E-mail': 'Email',
