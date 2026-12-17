@@ -188,7 +188,7 @@
         'Histórico de atendimentos com filtros avançados, alerta de consultas sem evolução registrada e relatórios gerenciais com taxa de cancelamento por dentista.'
       ],
       tech: ['JavaScript', 'HTML', 'CSS', 'Autenticação', 'Vercel'],
-      links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://sistemaodontologico-ten.vercel.app/Dashboard.html', primary: true }],
+      links: [],
       en: {
         kicker: 'Clinic & healthcare management',
         title: 'Dental Clinic System',
