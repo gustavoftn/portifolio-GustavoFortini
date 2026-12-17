@@ -180,7 +180,7 @@
     odontologico: {
       kicker: 'Gestão clínica e saúde',
       title: 'Sistema Odontológico',
-      desc: 'Sistema web desenvolvido para otimizar a rotina de consultórios odontológicos. Reúne controle de pacientes, agenda inteligente, prontuário eletrônico com evolução clínica e relatórios de produtividade por profissional. Acesso : teste@example.com | Senha: 123456',
+      desc: 'Sistema web desenvolvido para otimizar a rotina de consultórios odontológicos. Reúne controle de pacientes, agenda inteligente, prontuário eletrônico com evolução clínica e relatórios de produtividade por profissional.',
       points: [
         'Dashboard operacional com contagem de pacientes ativos, consultas do dia, agendamentos futuros e atendimentos realizados no mês.',
         'Fluxo de agendamento em duas etapas (Paciente → Data e Horário) com bloqueio automático de horários já ocupados por profissional e duração.',
@@ -219,68 +219,70 @@
     brasileirao: {
       kicker: 'Dados e visualização',
       title: 'Dashboard Brasileirão',
-      desc: 'Painel de análise do Campeonato Brasileiro Série A. Consome uma API pública de futebol e transforma os resultados em classificação, estatísticas e gráficos que se atualizam sozinhos ao longo da temporada.',
+      desc: 'Painel de análise do Campeonato Brasileiro Série A feito em JavaScript puro, sem frameworks. Consome a API pública da ESPN e transforma os resultados em classificação, partidas, estatísticas e gráficos que se atualizam sozinhos, com temporadas desde 2021.',
       points: [
-        'Classificação calculada a partir dos resultados, com os critérios de desempate da CBF e filtros de mandante e visitante.',
-        'Gráficos de gols por rodada, média de gols e corrida pelo título.',
-        'Comparador entre dois clubes e evolução de posição rodada a rodada, com até três times ao mesmo tempo.',
-        'Detalhe de cada partida com gols, cartões e estatísticas, além de tema claro e escuro.'
+        'Classificação calculada a partir dos resultados, com os critérios de desempate da CBF, recortes de mandante e visitante e zonas de Libertadores e rebaixamento.',
+        'Todos os 380 jogos com filtros por rodada, clube e status. Cada partida abre com gols, cartões, estatísticas, estádio e histórico de confrontos.',
+        'Comparador entre dois clubes com confronto direto, e evolução de posição e pontuação de até três times ao mesmo tempo.',
+        'Atualização automática (a cada minuto com jogo ao vivo), cache local com aviso quando a conexão cai, tema claro e escuro e layout responsivo.'
       ],
-      tech: ['JavaScript', 'API REST', 'Gráficos', 'HTML', 'CSS', 'Vercel'],
+      tech: ['JavaScript', 'API REST', 'Chart.js', 'HTML', 'CSS', 'Vercel'],
       links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://brstats.vercel.app/#visao-geral', primary: true }],
       en: {
         kicker: 'Data and visualization',
         title: 'Brasileirão Dashboard',
-        desc: "Analytics dashboard for Brazil's Série A football league. It consumes a public football API and turns the results into standings, stats and charts that update on their own throughout the season.",
+        desc: "Analytics dashboard for Brazil's Série A football league, built in plain JavaScript with no frameworks. It consumes ESPN's public API and turns the results into standings, matches, stats and charts that update on their own, with seasons going back to 2021.",
         points: [
-          "Standings computed from match results, using the Brazilian federation's tie-breaker rules, with home and away filters.",
-          'Charts for goals per round, average goals and the title race.',
-          'Head-to-head club comparison and round-by-round position tracking for up to three teams at once.',
-          'Per-match details with goals, cards and stats, plus light and dark themes.'
+          "Standings computed from match results using the Brazilian federation's tie-breaker rules, with home and away splits and continental and relegation zones.",
+          'All 380 matches with filters by round, club and status. Each match opens with goals, cards, stats, venue and head-to-head history.',
+          'Head-to-head club comparison, plus position and points tracking for up to three teams at once.',
+          'Automatic updates (every minute during live matches), local cache with a warning when the connection drops, light and dark themes and a responsive layout.'
         ],
-        tech: ['JavaScript', 'REST API', 'Charts', 'HTML', 'CSS', 'Vercel'],
-        caps: ['Season overview', 'Standings with continental and relegation zones', 'Stats and club highlights', 'Team comparison', 'Round-by-round performance', 'Match details']
+        tech: ['JavaScript', 'REST API', 'Chart.js', 'HTML', 'CSS', 'Vercel'],
+        caps: ['Season overview', 'Standings with continental and relegation zones', 'Matches filtered by round, club and status', 'Match details with goals, cards and stats', 'Competition stats and charts', 'Club comparison', 'Round-by-round performance of up to three clubs']
       },
       images: [
         ['brasileirao/visao-geral.webp', 'Visão geral da temporada'],
         ['brasileirao/classificacao.webp', 'Classificação com zonas de Libertadores e rebaixamento'],
-        ['brasileirao/estatisticas.webp', 'Estatísticas e destaques dos clubes'],
-        ['brasileirao/comparador.webp', 'Comparador de times'],
-        ['brasileirao/desempenho.webp', 'Desempenho rodada a rodada'],
-        ['brasileirao/partida.webp', 'Detalhe de uma partida']
+        ['brasileirao/partidas.webp', 'Partidas com filtros por rodada, clube e status'],
+        ['brasileirao/partida.webp', 'Detalhe da partida com gols, cartões e estatísticas'],
+        ['brasileirao/estatisticas.webp', 'Estatísticas e gráficos do campeonato'],
+        ['brasileirao/comparador.webp', 'Comparador de clubes'],
+        ['brasileirao/desempenho.webp', 'Desempenho rodada a rodada de até três clubes']
       ]
     },
     galoday: {
       kicker: 'Calendário e dados',
       title: 'Galoday',
-      desc: 'Agenda completa do Atlético-MG: todos os jogos da temporada em um calendário mensal, com resultados, escalações e desempenho em cada competição.',
+      desc: 'Agenda completa do Atlético-MG: todos os jogos da temporada (Brasileirão, Copa do Brasil, Sul-Americana e Campeonato Mineiro) em um calendário mensal, com resultados, escalações e desempenho em cada competição. Pode ser instalado como app no celular.',
       points: [
-        'Calendário mensal com os jogos de todas as competições e filtros por campeonato e situação.',
-        'Detalhe de cada jogo com placar, local e escalação desenhada no campo.',
-        'Aproveitamento por competição, calculado só com partidas finalizadas.',
-        'Lista cronológica de jogos e classificação do Brasileirão com o Galo em destaque.'
+        'Ingresso do próximo jogo com contagem regressiva, data, horário e local, além dos últimos 5 resultados e da posição no Brasileirão.',
+        'Detalhe de cada jogo com placar, autores dos gols, local e escalação desenhada no campo, com reservas e substituições.',
+        'Classificação do Brasileirão com simulador da rodada: preencha os placares e veja a tabela mudar.',
+        'Aproveitamento geral, em casa, fora e por competição, tema claro e escuro, avisos dos jogos no celular e app instalável (PWA).'
       ],
-      tech: ['JavaScript', 'API REST', 'Banco de dados', 'HTML', 'CSS', 'Vercel'],
+      tech: ['JavaScript', 'API REST', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
       links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://galoday.vercel.app/', primary: true }],
       en: {
         kicker: 'Calendar and data',
         title: 'Galoday',
-        desc: "Full schedule for Atlético-MG: every match of the season in a monthly calendar, with results, lineups and performance in each competition.",
+        desc: 'Full schedule for Atlético-MG: every match of the season (Brazilian league, Brazilian Cup, Copa Sudamericana and the state championship) in a monthly calendar, with results, lineups and performance in each competition. It can be installed as an app on your phone.',
         points: [
-          'Monthly calendar covering every competition, with filters by tournament and match status.',
-          'Match details with score, venue and the lineup drawn on the pitch.',
-          'Win rate per competition, computed from finished matches only.',
-          'Chronological match list and league table with Atlético-MG highlighted.'
+          'Next-match ticket with a countdown, date, time and venue, plus the last 5 results and the current league position.',
+          'Match details with score, goal scorers, venue and the lineup drawn on the pitch, including substitutes and substitutions.',
+          'League table with a round simulator: fill in the scores and watch the table change.',
+          'Overall, home, away and per-competition win rate, light and dark themes, match alerts on your phone and an installable app (PWA).'
         ],
-        tech: ['JavaScript', 'REST API', 'Database', 'HTML', 'CSS', 'Vercel'],
-        caps: ['Monthly match calendar', 'Match details with lineup', 'Win rate per competition', 'Chronological match list', 'League table']
+        tech: ['JavaScript', 'REST API', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
+        caps: ['Next-match ticket and season summary', 'Monthly match calendar', 'Match details with lineup', 'Chronological match list', 'League table with round simulator', 'Win rate per competition']
       },
       images: [
+        ['galoday/inicio.webp', 'Ingresso do próximo jogo e resumo da temporada'],
         ['galoday/calendario.webp', 'Calendário mensal de jogos'],
         ['galoday/escalacao.webp', 'Detalhe do jogo com escalação'],
-        ['galoday/aproveitamento.webp', 'Aproveitamento por competição'],
         ['galoday/lista.webp', 'Lista de jogos em ordem cronológica'],
-        ['galoday/classificacao.webp', 'Classificação do Brasileirão']
+        ['galoday/classificacao.webp', 'Classificação do Brasileirão com simulador da rodada'],
+        ['galoday/aproveitamento.webp', 'Aproveitamento por competição']
       ]
     }
   };

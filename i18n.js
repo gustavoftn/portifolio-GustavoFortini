@@ -70,16 +70,16 @@ window.I18N_EN = {
   'Dados e visualização': 'Data and visualization',
   'No ar': 'Live',
   'Dashboard Brasileirão': 'Brasileirão Dashboard',
-  'Painel com classificação, partidas, estatísticas, desempenho rodada a rodada e comparador de clubes do Campeonato Brasileiro, alimentado por API.':
-    "Dashboard for Brazil's top football league with standings, matches, stats, round-by-round performance and a club comparison tool, powered by an API.",
+  'Painel do Campeonato Brasileiro com classificação, todas as partidas, estatísticas, comparador de clubes e desempenho rodada a rodada, com dados reais e temporadas desde 2021.':
+    "Dashboard for Brazil's top football league with standings, every match, stats, a club comparison tool and round-by-round performance, using real data and seasons since 2021.",
   'Gráficos': 'Charts',
   'Ver detalhes': 'View details',
   'Abrir site': 'Open site',
   'Ver detalhes do Galoday': 'View Galoday details',
-  'Calendário de jogos do Galoday': 'Galoday match calendar',
+  'Tela inicial do Galoday com o ingresso do próximo jogo': 'Galoday home screen with the next-match ticket',
   'Calendário e dados': 'Calendar and data',
-  'Calendário com todos os jogos do Atlético-MG na temporada, com escalações, classificação e aproveitamento por competição.':
-    "Calendar with every Atlético-MG match of the season, including lineups, standings and win rate per competition.",
+  'Agenda do Atlético-MG com o ingresso do próximo jogo, calendário, escalações, classificação com simulador da rodada e aproveitamento por competição. Instalável como app.':
+    "Atlético-MG schedule with a next-match ticket, calendar, lineups, a league table with round simulator and win rate per competition. Installable as an app.",
   'Banco de dados': 'Database',
   'Rede social': 'Social app',
   'Em desenvolvimento': 'In progress',
