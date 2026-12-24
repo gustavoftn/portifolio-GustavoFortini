@@ -177,6 +177,42 @@
 
   // --- Detalhes dos projetos (modal com galeria) ---
   var PROJECTS = {
+    notafacil: {
+      kicker: 'Vida acadêmica',
+      title: 'Nota Fácil',
+      desc: 'Aplicação web para estudantes de instituições que usam o Canvas. Busca notas, provas e entregas direto da API do Canvas e mostra em que pé está cada matéria. As imagens usam um aluno fictício.',
+      points: [
+        'Painel com a nota lançada, o que ainda dá para alcançar e o aproveitamento necessário para passar em cada matéria.',
+        'Simulador de notas, calendário de provas e entregas com exportação para a agenda (.ics) e guia de estudo com os materiais do curso.',
+        'Plano de formatura com as matérias que faltam, distribuídas por semestre, e o horário da semana.',
+        'Login próprio com senha guardada em hash, token do Canvas cifrado no servidor e limite de tentativas de acesso.'
+      ],
+      tech: ['TypeScript', 'React', 'Node.js', 'Express', 'PostgreSQL', 'API do Canvas', 'Vercel'],
+      links: [
+        { label: 'Abrir site', label_en: 'Open site', href: 'https://notafacil-one.vercel.app/', primary: true },
+        { label: 'Ver código', label_en: 'View code', href: 'https://github.com/gustavoftn/Nota-Facil' }
+      ],
+      en: {
+        kicker: 'Student life',
+        title: 'Nota Fácil',
+        desc: 'Web app for students at institutions that use Canvas. It pulls grades, exams and assignments from the Canvas API and shows where each course stands. The screenshots use a fictional student.',
+        points: [
+          'Dashboard with the current grade, what can still be reached and the score needed to pass each course.',
+          'Grade simulator, calendar of exams and assignments with calendar export (.ics) and a study guide with the course materials.',
+          'Graduation plan with the remaining courses spread across semesters, plus the weekly timetable.',
+          'Its own login with hashed passwords, a Canvas token encrypted on the server and a limit on sign-in attempts.'
+        ],
+        tech: ['TypeScript', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Canvas API', 'Vercel'],
+        caps: ['Dashboard with grades per course', 'Courses with what is needed to pass', 'Calendar of exams and assignments', 'Graduation plan by semester', 'Study guide with course materials']
+      },
+      images: [
+        ['notafacil/painel.webp', 'Painel com as notas por matéria'],
+        ['notafacil/materias.webp', 'Matérias com o que falta para passar'],
+        ['notafacil/calendario.webp', 'Calendário de provas e entregas'],
+        ['notafacil/formatura.webp', 'Plano de formatura por semestre'],
+        ['notafacil/estudo.webp', 'Guia de estudo com os materiais do curso']
+      ]
+    },
     odontologico: {
       kicker: 'Gestão clínica e saúde',
       title: 'Sistema Odontológico',
