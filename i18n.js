@@ -57,6 +57,11 @@ window.I18N_EN = {
 
   '03 · Projetos': '03 · Projects',
   'Projetos em destaque': 'Featured projects',
+  'Ver detalhes do Nota Fácil': 'View Nota Fácil details',
+  'Painel do Nota Fácil com as notas por matéria': 'Nota Fácil dashboard with grades per course',
+  'Vida acadêmica': 'Student life',
+  'Reúne notas, provas e entregas do Canvas em um painel, mostra quanto falta para passar em cada matéria e ajuda a planejar os semestres até a formatura.':
+    'Brings Canvas grades, exams and assignments into one dashboard, shows how much is left to pass each course and helps plan the semesters until graduation.',
   'Ver detalhes do Sistema Odontológico': 'View Dental Clinic System details',
   'Tela de dashboard do Sistema Odontológico': 'Dental Clinic System dashboard screen',
   'Gestão clínica e saúde': 'Clinic & healthcare management',
