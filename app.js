@@ -141,6 +141,74 @@
     });
   }
 
+  // --- Jogo: montar o cabo de rede (padrão T568B) ---
+  var wiresEl = document.getElementById('cabo-fios');
+  if (wiresEl) {
+    // Já na ordem certa: nome em português, em inglês, cor e se o fio é branco com listra
+    var WIRES = [
+      ['Branco-laranja', 'White-orange', '#ff9838', true], ['Laranja', 'Orange', '#ff9838'],
+      ['Branco-verde', 'White-green', '#2fb673', true], ['Azul', 'Blue', '#79a0ff'],
+      ['Branco-azul', 'White-blue', '#79a0ff', true], ['Verde', 'Green', '#2fb673'],
+      ['Branco-marrom', 'White-brown', '#a5663c', true], ['Marrom', 'Brown', '#a5663c']
+    ];
+    var bench = document.getElementById('cabo-bancada'), gameStatus = document.getElementById('cabo-status');
+    var hintBtn = document.getElementById('cabo-dica'), order = [], picked = -1, hint = false;
+    var wireName = function(w){ return T(WIRES[w][0], WIRES[w][1]); };
+    var buttons = WIRES.map(function(_, i){
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span></span>';
+      b.addEventListener('click', function(){ pick(i); });
+      li.appendChild(b); wiresEl.appendChild(li);
+      return b;
+    });
+    var draw = function(){
+      var right = 0;
+      order.forEach(function(w, i){
+        var b = buttons[i], ok = w === i;
+        if (ok) right++;
+        b.className = (WIRES[w][3] ? 'striped' : '') + (hint && ok ? ' ok' : '');
+        b.style.setProperty('--w', WIRES[w][2]);
+        b.style.color = w === 7 ? '#fff' : ''; // marrom precisa de letra clara
+        b.firstChild.textContent = wireName(w);
+        b.setAttribute('aria-pressed', picked === i);
+        b.setAttribute('aria-label', T('Pino ', 'Pin ') + (i + 1) + ': ' + wireName(w));
+      });
+      var done = right === 8;
+      bench.classList.toggle('done', done);
+      hintBtn.setAttribute('aria-pressed', hint);
+      gameStatus.textContent = done ? T('Conectado! Os oito fios estão na ordem certa.', 'Connected! All eight wires are in the right order.')
+        : hint ? T('Do pino 1 ao 8: ', 'From pin 1 to 8: ') + WIRES.map(function(_, w){ return wireName(w).toLowerCase(); }).join(', ') + '.'
+        : right === 1 ? T('1 de 8 fios no lugar certo.', '1 of 8 wires in the right place.')
+        : T(right + ' de 8 fios no lugar certo.', right + ' of 8 wires in the right place.');
+    };
+    var pick = function(i){
+      if (picked === -1) { picked = i; draw(); return; }
+      var from = picked; picked = -1;
+      if (from !== i) {
+        var w = order[from]; order[from] = order[i]; order[i] = w;
+        if (!reduceMotion && buttons[i].animate) {
+          var dx = buttons[from].getBoundingClientRect().left - buttons[i].getBoundingClientRect().left;
+          var move = { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' };
+          buttons[i].animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], move);
+          buttons[from].animate([{ transform: 'translateX(' + -dx + 'px)' }, { transform: 'none' }], move);
+        }
+      }
+      draw();
+    };
+    var shuffle = function(){
+      do {
+        order = [0, 1, 2, 3, 4, 5, 6, 7];
+        for (var i = 7; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+      } while (order.filter(function(w, i){ return w === i; }).length > 2);
+      picked = -1; hint = false; draw();
+    };
+    hintBtn.addEventListener('click', function(){ hint = !hint; draw(); });
+    document.getElementById('cabo-novo').addEventListener('click', shuffle);
+    langListeners.push(draw);
+    shuffle();
+  }
+
   // --- Copiar e-mail ---
   var copyBtn = document.getElementById('copy-mail');
   if (copyBtn) {

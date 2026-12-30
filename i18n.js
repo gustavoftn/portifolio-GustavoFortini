@@ -103,6 +103,14 @@ window.I18N_EN = {
   'Técnico em Informática': 'IT Technician program',
   'Ensino médio técnico, em Belo Horizonte.': 'Technical high school, in Belo Horizonte.',
 
+  // Jogo do cabo
+  'Monte um cabo de rede': 'Build a network cable',
+  'As cores deste site vêm daqui. Coloque os oito fios na ordem do padrão T568B, a mesma do cabo que segura meu crachá. Toque em dois fios para trocá-los de lugar.':
+    "This site's colors come from here. Put the eight wires in T568B order, the same as the cable holding my badge. Tap two wires to swap them.",
+  'Ver a ordem certa': 'Show the right order',
+  'Embaralhar': 'Shuffle',
+  'Fios do cabo, do pino 1 ao 8': 'Cable wires, from pin 1 to 8',
+
   // Contato
   'Vamos conversar?': "Let's talk",
   'Estou aberto a oportunidades de estágio e trabalho em desenvolvimento, suporte e infraestrutura.':
