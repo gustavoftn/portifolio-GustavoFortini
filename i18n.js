@@ -20,10 +20,8 @@ window.I18N_EN = {
   'Falar comigo': 'Get in touch',
 
   // Projetos
-  'Estatísticas do Brasileirão': 'Brazilian league stats',
   'Agenda do Atlético-MG': 'Atlético-MG schedule',
   'Guarda-roupa digital': 'Digital wardrobe',
-  'Gestão de consultório': 'Dental practice management',
   'Chamados de TI': 'IT Help Desk',
   'Ver detalhes: Chamados de TI': 'View details: IT Help Desk',
   'Fila de chamados ordenada por urgência, com o prazo de cada um': 'Ticket queue sorted by urgency, with the deadline of each one',
@@ -37,15 +35,17 @@ window.I18N_EN = {
   'Tela inicial do Arquiba com o próximo jogo do time': "Arquiba home screen with the team's next match",
   'Rede social para quem acompanha futebol. Você escolhe entre 24 clubes, vê jogos e tabela, dá nota às partidas, comenta e segue outros torcedores.':
     'Social network for football fans. You pick one of 24 clubs, follow matches and standings, rate games, comment and follow other fans.',
-  'Ver detalhes: BRstats': 'View details: BRstats',
-  'Visão geral da temporada no BRstats': 'Season overview on BRstats',
-  'Ver detalhes: Galoday': 'View details: Galoday',
-  'Tela inicial do Galoday com o ingresso do próximo jogo': 'Galoday home screen with the next-match ticket',
-  'Ver detalhes: Outfit': 'View details: Outfit',
-  'Tela do Outfit para montar um look trocando cada peça': 'Outfit screen for building a look by swapping each piece',
   'Sistema Odontológico': 'Dental Clinic System',
-  'Ver detalhes: Sistema Odontológico': 'View details: Dental Clinic System',
-  'Tela de dashboard do Sistema Odontológico': 'Dental Clinic System dashboard screen',
+  'Outros projetos': 'Other projects',
+  'API REST': 'REST API',
+  'Painel do Brasileirão com classificação, partidas, gráficos e comparador de clubes, com temporadas desde 2021.':
+    "Dashboard for Brazil's top football league with standings, matches, charts and a club comparison tool, with seasons since 2021.",
+  'Agenda do Atlético-MG com calendário, escalações, elenco e aviso dos jogos no celular.':
+    "Atlético-MG schedule with a calendar, lineups, squad and match alerts on your phone.",
+  'Guarda-roupa digital para montar looks. O fundo das fotos é recortado por IA no próprio navegador.':
+    "Digital wardrobe to build outfits. AI removes the photo background right in the browser.",
+  'Projeto em grupo na PUC Minas para a rotina de um consultório: agenda, pacientes e prontuário.':
+    "Group project at PUC Minas for the daily routine of a dental clinic: scheduling, patients and health records.",
   'Ver detalhes': 'View details',
   'Abrir site': 'Open site',
   'Ver código': 'View code',

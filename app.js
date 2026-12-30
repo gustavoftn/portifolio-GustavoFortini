@@ -179,41 +179,6 @@
         ['arquiba/clubes.webp', 'Escolha do clube']
       ]
     },
-    outfit: {
-      title: 'Outfit',
-      desc: 'Guarda-roupa digital: você fotografa suas roupas, o app recorta o fundo e monta looks com as peças. As imagens usam peças de exemplo desenhadas.',
-      points: [
-        'Recorte de fundo com IA rodando no próprio navegador. As fotos não são enviadas para nenhum serviço de recorte.',
-        'Montagem do look peça por peça, sorteio com filtro de clima e ocasião e looks salvos.',
-        'Uma colagem com várias roupas é separada em itens, com categoria sugerida automaticamente.',
-        'Planejamento da semana com previsão do tempo e registro do que foi usado.',
-        'Cada conta só acessa os próprios dados, com regras aplicadas no banco. Sem internet, dá para consultar a última cópia.'
-      ],
-      tech: ['JavaScript', 'Vite', 'ONNX Runtime Web', 'MediaPipe', 'PostgreSQL', 'Neon', 'PWA'],
-      links: [
-        { label: 'Abrir site', label_en: 'Open site', href: 'https://outfit-xi-amber.vercel.app', primary: true },
-        { label: 'Ver código', label_en: 'View code', href: 'https://github.com/gustavoftn/outfit' }
-      ],
-      en: {
-        title: 'Outfit',
-        desc: 'Digital wardrobe: you photograph your clothes, the app removes the background and you build outfits from the pieces. The screenshots use drawn sample items.',
-        points: [
-          'AI background removal running in the browser. Photos are not sent to any background-removal service.',
-          'Outfit builder piece by piece, shuffle with weather and occasion filters, and saved outfits.',
-          'A collage with several clothes is split into items, with a suggested category for each.',
-          'Weekly planner with weather forecast and a log of what you wore.',
-          'Each account can only reach its own data, enforced by database rules. Offline, you can still browse the last copy.'
-        ],
-        tech: ['JavaScript', 'Vite', 'ONNX Runtime Web', 'MediaPipe', 'PostgreSQL', 'Neon', 'PWA'],
-        caps: ['Building an outfit', 'Wardrobe with filters', 'Saved outfits', 'Weekly planner']
-      },
-      images: [
-        ['outfit/montar.webp', 'Montagem de um look'],
-        ['outfit/roupas.webp', 'Guarda-roupa com filtros'],
-        ['outfit/looks.webp', 'Looks salvos'],
-        ['outfit/semana.webp', 'Planejamento da semana']
-      ]
-    },
     notafacil: {
       title: 'Nota Fácil',
       desc: 'Aplicação web para estudantes de instituições que usam o Canvas. Busca notas, provas e entregas direto da API do Canvas e mostra em que pé está cada matéria. As imagens usam um aluno fictício.',
@@ -246,111 +211,6 @@
         ['notafacil/calendario.webp', 'Calendário de provas e entregas'],
         ['notafacil/formatura.webp', 'Plano de formatura por semestre'],
         ['notafacil/estudo.webp', 'Guia de estudo com os materiais do curso']
-      ]
-    },
-    odontologico: {
-      title: 'Sistema Odontológico',
-      desc: 'Sistema web para a rotina de um consultório, feito em grupo no curso de Sistemas de Informação da PUC Minas. Reúne controle de pacientes, agenda inteligente, prontuário eletrônico com evolução clínica e relatórios de produtividade por profissional.',
-      points: [
-        'Dashboard operacional com contagem de pacientes ativos, consultas do dia, agendamentos futuros e atendimentos realizados no mês.',
-        'Fluxo de agendamento em duas etapas (Paciente → Data e Horário) com bloqueio automático de horários já ocupados por profissional e duração.',
-        'Prontuário eletrônico completo com dados cadastrais, abas de evolução clínica e consultas, além de opção de impressão.',
-        'Histórico de atendimentos com filtros avançados, alerta de consultas sem evolução registrada e relatórios gerenciais com taxa de cancelamento por dentista.'
-      ],
-      tech: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vercel'],
-      links: [],
-      en: {
-        title: 'Dental Clinic System',
-        desc: 'Web application for the daily routine of a dental clinic, built as a group project in the Information Systems program at PUC Minas. Combines patient management, smart scheduling, electronic health records with clinical progress, and productivity reports per dentist.',
-        points: [
-          'Operational dashboard displaying active patients, today’s appointments, upcoming schedules, and monthly completed procedures.',
-          'Two-step booking workflow (Patient → Date & Time) with automatic time-slot blocking based on practitioner availability and duration.',
-          'Electronic health record featuring personal details, clinical notes, appointment history, and print-ready layout.',
-          'Appointment audit log with filters, missing-notes alerts, and management reports tracking cancellation rates and performance per practitioner.'
-        ],
-        tech: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vercel'],
-        caps: [
-          'Operational dashboard and upcoming appointments',
-          'Two-step appointment booking with slot availability',
-          'Electronic patient record and summary',
-          'Appointment history and clinical audit modal',
-          'Management reports by period and practitioner'
-        ]
-      },
-      images: [
-        ['odontologico/dashboard.webp', 'Dashboard operacional e próximas consultas'],
-        ['odontologico/agendamento.webp', 'Agendamento em etapas com verificação de horários'],
-        ['odontologico/prontuario.webp', 'Prontuário eletrônico e resumo do paciente'],
-        ['odontologico/historico.webp', 'Histórico de consultas e detalhes clínicos'],
-        ['odontologico/relatorios.webp', 'Relatórios gerenciais por período e profissional']
-      ]
-    },
-    brasileirao: {
-      title: 'BRstats',
-      desc: 'Painel de análise do Campeonato Brasileiro Série A feito em JavaScript puro, sem frameworks. Consome a API pública da ESPN e transforma os resultados em classificação, partidas, estatísticas e gráficos que se atualizam sozinhos, com temporadas desde 2021.',
-      points: [
-        'Classificação calculada a partir dos resultados, com os critérios de desempate da CBF, recortes de mandante e visitante e zonas de Libertadores e rebaixamento.',
-        'Todos os 380 jogos com filtros por rodada, clube e status. Cada partida abre com gols, cartões, estatísticas, estádio e histórico de confrontos.',
-        'Comparador entre dois clubes com confronto direto, e evolução de posição e pontuação de até três times ao mesmo tempo.',
-        'Atualização automática (a cada minuto com jogo ao vivo), cache local com aviso quando a conexão cai, tema claro e escuro e layout responsivo.'
-      ],
-      tech: ['JavaScript', 'API REST', 'Chart.js', 'HTML', 'CSS', 'Vercel'],
-      links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://brstats.vercel.app/#visao-geral', primary: true }],
-      en: {
-        title: 'BRstats',
-        desc: "Analytics dashboard for Brazil's Série A football league, built in plain JavaScript with no frameworks. It consumes ESPN's public API and turns the results into standings, matches, stats and charts that update on their own, with seasons going back to 2021.",
-        points: [
-          "Standings computed from match results using the Brazilian federation's tie-breaker rules, with home and away splits and continental and relegation zones.",
-          'All 380 matches with filters by round, club and status. Each match opens with goals, cards, stats, venue and head-to-head history.',
-          'Head-to-head club comparison, plus position and points tracking for up to three teams at once.',
-          'Automatic updates (every minute during live matches), local cache with a warning when the connection drops, light and dark themes and a responsive layout.'
-        ],
-        tech: ['JavaScript', 'REST API', 'Chart.js', 'HTML', 'CSS', 'Vercel'],
-        caps: ['Season overview', 'Standings with continental and relegation zones', 'Matches filtered by round, club and status', 'Match details with goals, cards and stats', 'Competition stats and charts', 'Club comparison', 'Round-by-round performance of up to three clubs']
-      },
-      images: [
-        ['brasileirao/visao-geral.webp', 'Visão geral da temporada'],
-        ['brasileirao/classificacao.webp', 'Classificação com zonas de Libertadores e rebaixamento'],
-        ['brasileirao/partidas.webp', 'Partidas com filtros por rodada, clube e status'],
-        ['brasileirao/partida.webp', 'Detalhe da partida com gols, cartões e estatísticas'],
-        ['brasileirao/estatisticas.webp', 'Estatísticas e gráficos do campeonato'],
-        ['brasileirao/comparador.webp', 'Comparador de clubes'],
-        ['brasileirao/desempenho.webp', 'Desempenho rodada a rodada de até três clubes']
-      ]
-    },
-    galoday: {
-      title: 'Galoday',
-      desc: 'Agenda completa do Atlético-MG: todos os jogos da temporada (Brasileirão, Copa do Brasil, Sul-Americana e Campeonato Mineiro) em um calendário mensal, com resultados, escalações e desempenho em cada competição. Pode ser instalado como app no celular.',
-      points: [
-        'Ingresso do próximo jogo com contagem regressiva, data, horário e local, além dos últimos 5 resultados e da posição no Brasileirão.',
-        'Detalhe de cada jogo com placar, autores dos gols, local e escalação desenhada no campo, com reservas e substituições.',
-        'Classificação do Brasileirão com simulador da rodada: preencha os placares e veja a tabela mudar.',
-        'Elenco com artilheiros, assistências e jogos do ano, além de número, idade e nacionalidade de cada jogador.',
-        'Aproveitamento geral, em casa, fora e por competição, tema claro e escuro, avisos dos jogos no celular e app instalável (PWA).'
-      ],
-      tech: ['JavaScript', 'API REST', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
-      links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://galoday.vercel.app/', primary: true }],
-      en: {
-        title: 'Galoday',
-        desc: 'Full schedule for Atlético-MG: every match of the season (Brazilian league, Brazilian Cup, Copa Sudamericana and the state championship) in a monthly calendar, with results, lineups and performance in each competition. It can be installed as an app on your phone.',
-        points: [
-          'Next-match ticket with a countdown, date, time and venue, plus the last 5 results and the current league position.',
-          'Match details with score, goal scorers, venue and the lineup drawn on the pitch, including substitutes and substitutions.',
-          'League table with a round simulator: fill in the scores and watch the table change.',
-          "Squad page with the year's goals, assists and appearances, plus each player's number, age and nationality.",
-          'Overall, home, away and per-competition win rate, light and dark themes, match alerts on your phone and an installable app (PWA).'
-        ],
-        tech: ['JavaScript', 'REST API', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
-        caps: ['Next-match ticket and season summary', 'Monthly match calendar', 'Match details with lineup', 'Squad with the leaders of the year', 'Chronological match list', 'League table with round simulator', 'Win rate per competition']
-      },
-      images: [
-        ['galoday/inicio.webp', 'Ingresso do próximo jogo e resumo da temporada'],
-        ['galoday/calendario.webp', 'Calendário mensal de jogos'],
-        ['galoday/escalacao.webp', 'Detalhe do jogo com escalação'],
-        ['galoday/elenco.webp', 'Elenco com os destaques do ano'],
-        ['galoday/lista.webp', 'Lista de jogos em ordem cronológica'],
-        ['galoday/classificacao.webp', 'Classificação do Brasileirão com simulador da rodada'],
-        ['galoday/aproveitamento.webp', 'Aproveitamento por competição']
       ]
     }
   };
@@ -433,7 +293,7 @@
   // --- Repositórios públicos do GitHub ---
   var reposEl = document.getElementById('repos');
   if (reposEl && window.fetch) {
-    var USER = 'gustavoftn', HIDE = ['portifolio-GustavoFortini', 'gustavoftn'];
+    var USER = 'gustavoftn', HIDE = ['portifolio-GustavoFortini', 'gustavoftn', 'Brasileirao-Analytics', 'Galoday', 'outfit', 'Sistema-odontologico'];
     var lastRepos = null;
     var renderRepos = function(list){
       lastRepos = list;
