@@ -122,7 +122,60 @@
     if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
   });
 
-  // --- Linha do tempo: a posição de cada fio sai das datas, e "até hoje" acompanha o mês atual ---
+  // --- Projetos: cada porta do switch conecta um projeto ao monitor ---
+  var switchEl = document.getElementById('switch');
+  if (switchEl) {
+    var rack = document.getElementById('projetos'), wire = document.getElementById('wire');
+    var ports = Array.prototype.slice.call(switchEl.querySelectorAll('.port'));
+    var panelOf = function(p){ return document.getElementById(p.getAttribute('aria-controls')); };
+    var current = ports[0];
+    var drawWire = function(animate){
+      var r = rack.getBoundingClientRect();
+      var from = current.querySelector('svg').getBoundingClientRect();
+      var to = panelOf(current).querySelector('.monitor').getBoundingClientRect();
+      var x1 = from.left + from.width / 2 - r.left, y1 = from.top + from.height * .55 - r.top;
+      var x2 = to.left + to.width / 2 - r.left, y2 = to.top - r.top + 4;
+      var mid = switchEl.getBoundingClientRect().bottom - r.top + (y2 - (switchEl.getBoundingClientRect().bottom - r.top)) * .5;
+      var d = 'M' + x1 + ' ' + y1 + 'C' + x1 + ' ' + (mid + 24) + ' ' + x2 + ' ' + (mid - 24) + ' ' + x2 + ' ' + y2;
+      wire.querySelectorAll('path').forEach(function(p){
+        p.setAttribute('d', d);
+        if (animate && !reduceMotion && p.animate) {
+          var len = p.getTotalLength();
+          p.animate([{ strokeDasharray: len + ' ' + len, strokeDashoffset: len }, { strokeDasharray: len + ' ' + len, strokeDashoffset: 0 }], { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+        }
+      });
+    };
+    var connect = function(port, focus){
+      current = port;
+      ports.forEach(function(p){
+        var on = p === port;
+        p.setAttribute('aria-selected', on);
+        p.tabIndex = on ? 0 : -1;
+        panelOf(p).classList.toggle('on', on);
+      });
+      root.style.setProperty('--c', port.getAttribute('data-color'));
+      if (focus) port.focus();
+      drawWire(true);
+    };
+    ports.forEach(function(p, i){
+      p.addEventListener('click', function(){ connect(p); });
+      p.addEventListener('keydown', function(e){
+        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ports.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault();
+        connect(ports[(n + ports.length) % ports.length], true);
+      });
+    });
+    connect(current);
+    if ('ResizeObserver' in window) new ResizeObserver(function(){ drawWire(); }).observe(rack);
+    else window.addEventListener('resize', function(){ drawWire(); });
+    // Carrega as outras telas depois da página, para a troca ser imediata
+    window.addEventListener('load', function(){
+      ports.forEach(function(p){ var im = panelOf(p).querySelector('img'); if (im) im.loading = 'eager'; });
+    });
+  }
+
+  // --- Linha do tempo: a posição de cada barra sai das datas, e "até hoje" acompanha o mês atual ---
   var jobs = document.getElementById('jobs');
   if (jobs) {
     var START = 2022, today = new Date();
@@ -130,15 +183,17 @@
     var now = (today.getFullYear() - START) * 12 + today.getMonth() + 1;
     jobs.querySelectorAll('.job').forEach(function(li){
       var from = month(li.getAttribute('data-from')), to = li.getAttribute('data-to');
-      var end = to ? month(to) + 1 : now, track = li.querySelector('.track');
-      track.style.setProperty('--from', from / now * 100 + '%');
-      track.style.setProperty('--size', (end - from) / now * 100 + '%');
-      for (var y = START; (y - START) * 12 < now - 3; y++) {
-        var s = document.createElement('span');
-        s.textContent = y; s.style.left = (y - START) * 12 / now * 100 + '%';
-        track.appendChild(s);
-      }
+      var end = to ? month(to) + 1 : now;
+      li.style.setProperty('--from', from / now * 100 + '%');
+      li.style.setProperty('--size', (end - from) / now * 100 + '%');
     });
+    var years = document.getElementById('years');
+    for (var y = START; (y - START) * 12 < now; y++) {
+      var s = document.createElement('span');
+      s.textContent = now - (y - START) * 12 > 4 ? y : '';
+      s.style.left = (y - START) * 12 / now * 100 + '%';
+      years.appendChild(s);
+    }
   }
 
   // --- Jogo: montar o cabo de rede (padrão T568B) ---

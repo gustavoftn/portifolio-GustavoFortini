@@ -12,9 +12,6 @@ window.I18N_EN = {
 
   // Abertura
   'Disponível para trabalho': 'Open to work',
-  'Cuido da rede e construo o sistema.': 'I keep the network up and build the system.',
-  'Sou técnico de informática e estudo Sistemas de Informação na PUC Minas. De dia resolvo problemas de hardware, software e rede. Nos meus projetos, crio aplicações web do banco de dados à tela.':
-    "I'm an IT technician studying Information Systems at PUC Minas, in Brazil. By day I solve hardware, software and network problems. In my own projects, I build web apps from the database to the screen.",
   'Ver projetos': 'See projects',
   'Ver currículo': 'View résumé',
   'Redes': 'Social',
@@ -23,7 +20,15 @@ window.I18N_EN = {
   'Técnico de Informática': 'IT Technician',
   'Arraste para balançar': 'Drag to swing',
 
+  'Início': 'Home',
+  'Cuido da rede e construo o sistema. Sou técnico de informática, estudo Sistemas de Informação na PUC Minas e crio aplicações web.':
+    "I keep the network up and build the system. I'm an IT technician, I study Information Systems at PUC Minas, in Brazil, and I build web apps.",
+  'Falar comigo': 'Get in touch',
+
   // Projetos
+  'Escolha uma porta para conectar o projeto.': 'Pick a port to connect a project.',
+  'Chamados': 'Help Desk',
+  'Odonto': 'Dental',
   'Chamados de TI': 'IT Help Desk',
   'Ver detalhes: Chamados de TI': 'View details: IT Help Desk',
   'Fila de chamados ordenada por urgência, com o prazo de cada um': 'Ticket queue sorted by urgency, with the deadline of each one',
@@ -105,8 +110,8 @@ window.I18N_EN = {
 
   // Jogo do cabo
   'Monte um cabo de rede': 'Build a network cable',
-  'As cores deste site vêm daqui. Coloque os oito fios na ordem do padrão T568B, a mesma do cabo que segura meu crachá. Toque em dois fios para trocá-los de lugar.':
-    "This site's colors come from here. Put the eight wires in T568B order, the same as the cable holding my badge. Tap two wires to swap them.",
+  'Coloque os oito fios na ordem do padrão T568B, a mesma do cabo que segura meu crachá. Toque em dois fios para trocá-los de lugar.':
+    'Put the eight wires in T568B order, the same as the cable holding my badge. Tap two wires to swap them.',
   'Ver a ordem certa': 'Show the right order',
   'Embaralhar': 'Shuffle',
   'Fios do cabo, do pino 1 ao 8': 'Cable wires, from pin 1 to 8',
