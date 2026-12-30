@@ -15,20 +15,25 @@ window.I18N_EN = {
   'Ver projetos': 'See projects',
   'Ver currículo': 'View résumé',
   'Redes': 'Social',
-  'Crachá do Gustavo, preso por um cabo de rede. Arraste para balançar.': "Gustavo's badge, hanging from a network cable. Drag to swing it.",
-  'Foto de Gustavo Fortini': 'Photo of Gustavo Fortini',
   'Técnico de Informática': 'IT Technician',
-  'Arraste para balançar': 'Drag to swing',
-
   'Início': 'Home',
-  'Cuido da rede e construo o sistema. Sou técnico de informática, estudo Sistemas de Informação na PUC Minas e crio aplicações web.':
-    "I keep the network up and build the system. I'm an IT technician, I study Information Systems at PUC Minas, in Brazil, and I build web apps.",
+  'Crio sistemas e dou suporte a quem usa. Sou técnico de informática, estudo Sistemas de Informação na PUC Minas e desenvolvo aplicações web.':
+    "I build systems and support the people who use them. I'm an IT technician, I study Information Systems at PUC Minas, in Brazil, and I develop web apps.",
   'Falar comigo': 'Get in touch',
 
   // Projetos
-  'Escolha uma porta para conectar o projeto.': 'Pick a port to connect a project.',
-  'Chamados': 'Help Desk',
-  'Odonto': 'Dental',
+  'Histórico do atendimento, com comentários e escalonamento para o N2': 'Ticket history, with comments and escalation to tier 2',
+  'Painel do gestor com atrasos, prazos e desempenho por técnico': 'Manager dashboard with overdue tickets, deadlines and performance per technician',
+  'Quanto falta para passar em cada matéria': 'What is left to pass each course',
+  'Plano de formatura, semestre a semestre': 'Graduation plan, semester by semester',
+  'Página da partida, com nota e conversa da torcida': 'Match page, with ratings and fan chat',
+  'Desempenho do clube em cada competição': 'Club performance in each competition',
+  'Notas e provas do Canvas': 'Canvas grades and exams',
+  'Rede social de futebol': 'Football social network',
+  'Estatísticas do Brasileirão': 'Brazilian league stats',
+  'Agenda do Atlético-MG': 'Atlético-MG schedule',
+  'Guarda-roupa digital': 'Digital wardrobe',
+  'Gestão de consultório': 'Dental practice management',
   'Chamados de TI': 'IT Help Desk',
   'Ver detalhes: Chamados de TI': 'View details: IT Help Desk',
   'Fila de chamados ordenada por urgência, com o prazo de cada um': 'Ticket queue sorted by urgency, with the deadline of each one',
@@ -70,16 +75,18 @@ window.I18N_EN = {
 
   // Sobre
   'Sobre mim': 'About me',
-  'Comecei pelo curso técnico em Informática no Cotemig e, desde 2023, trabalho com infraestrutura: diagnóstico de redes, manutenção de equipamentos e atendimento a usuários.':
-    "I started with an IT technical course at Cotemig and, since 2023, I've worked with infrastructure: network troubleshooting, hardware maintenance and user support.",
   'O suporte me ensinou a investigar a causa em vez de só tratar o sintoma, e é assim que desenvolvo meus projetos.':
     'Support work taught me to look for the cause instead of just treating the symptom, and that is how I build my projects.',
-  'Busco uma vaga em desenvolvimento, suporte ou infraestrutura, em uma equipe onde eu possa contribuir com essa base e continuar aprendendo.':
-    "I'm looking for a role in development, support or infrastructure, on a team where I can contribute this foundation and keep learning.",
+  'Desenvolvimento': 'Development',
+  'Crio aplicações web, da tela ao banco de dados. As desta página vão de um help desk em C# a uma rede social de futebol.':
+    'I build web apps, from the screen to the database. The ones on this page range from a help desk in C# to a football social network.',
+  'Front-end': 'Front end',
+  'Suporte e redes': 'Support and networking',
+  'Trabalho na área desde 2023, com diagnóstico de redes, manutenção de equipamentos e atendimento a usuários.':
+    "I've worked in the field since 2023, with network troubleshooting, hardware maintenance and user support.",
   'Vespasiano, MG, com acesso a BH e região': 'Vespasiano, Brazil, in the Belo Horizonte area',
   'Mais de 3 anos em suporte e redes': 'More than 3 years in support and networking',
   'Português nativo e inglês intermediário': 'Native Portuguese and intermediate English',
-  'Desenvolvimento web': 'Web development',
   'APIs REST': 'REST APIs',
   'Back-end e dados': 'Back end and data',
   'Redes e infraestrutura': 'Networking and infrastructure',
@@ -92,8 +99,8 @@ window.I18N_EN = {
   'Manutenção de PCs': 'PC maintenance',
 
   // Trajetória
-  'Trabalho com redes desde o ensino técnico e concilio o emprego com a faculdade.':
-    "I've worked with networks since technical school and balance my job with university.",
+  'Concilio o trabalho em suporte com a faculdade e com os meus projetos.':
+    'I balance my support job with university and my own projects.',
   'Mar 2025 até hoje': 'Mar 2025 to today',
   'Atendo os usuários da empresa em hardware, software e rede: investigo a causa da falha, resolvo e mantenho os equipamentos funcionando.':
     "I support the company's users with hardware, software and networking: I find the cause of each failure, fix it and keep the equipment running.",
@@ -107,14 +114,6 @@ window.I18N_EN = {
   'Fev 2022 a dez 2024': 'Feb 2022 to Dec 2024',
   'Técnico em Informática': 'IT Technician program',
   'Ensino médio técnico, em Belo Horizonte.': 'Technical high school, in Belo Horizonte.',
-
-  // Jogo do cabo
-  'Monte um cabo de rede': 'Build a network cable',
-  'Coloque os oito fios na ordem do padrão T568B, a mesma do cabo que segura meu crachá. Toque em dois fios para trocá-los de lugar.':
-    'Put the eight wires in T568B order, the same as the cable holding my badge. Tap two wires to swap them.',
-  'Ver a ordem certa': 'Show the right order',
-  'Embaralhar': 'Shuffle',
-  'Fios do cabo, do pino 1 ao 8': 'Cable wires, from pin 1 to 8',
 
   // Contato
   'Vamos conversar?': "Let's talk",

@@ -69,49 +69,6 @@
   };
   if (langBtn) langBtn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'pt' : 'en'); });
 
-  // --- Crachá com física de pêndulo ---
-  var sw = document.getElementById('swing');
-  if (sw) {
-    var th = reduceMotion ? 0 : 0.35, om = 0, drag = false, lt = 0, lm = 0, W2 = 7, DMP = 0.9, lastTap = 0;
-    var ang = function(e){
-      var r = sw.getBoundingClientRect(),
-          dx = e.clientX - r.left,
-          dy = Math.max(60, e.clientY - r.top);
-      return Math.max(-1.3, Math.min(1.3, Math.atan2(-dx, dy)));
-    };
-    sw.addEventListener('pointerdown', function(e){
-      var now = performance.now();
-      if (now - lastTap < 320) { th = 0; om = 0; lastTap = now; return; } // toque duplo centraliza
-      lastTap = now;
-      drag = true; lm = now;
-      sw.classList.add('g');
-      sw.setPointerCapture(e.pointerId);
-      om = 0; th = ang(e);
-      e.preventDefault();
-    });
-    sw.addEventListener('pointermove', function(e){
-      if (!drag) return;
-      var n = ang(e), now = performance.now(), dt = Math.max((now - lm) / 1000, 0.008);
-      om = Math.max(-14, Math.min(14, 0.5 * om + 0.5 * (n - th) / dt));
-      th = n; lm = now;
-    });
-    var rel = function(){ drag = false; sw.classList.remove('g'); };
-    sw.addEventListener('pointerup', rel);
-    sw.addEventListener('pointercancel', rel);
-    sw.addEventListener('lostpointercapture', rel);
-    var step = function(t){
-      var dt = Math.min((t - lt) / 1000 || 0.016, 0.04); lt = t;
-      if (!drag) {
-        om += (-W2 * Math.sin(th) - DMP * om) * dt;
-        th += om * dt;
-        if (Math.abs(th) < 0.0004 && Math.abs(om) < 0.002) { th = 0; om = 0; }
-      }
-      sw.style.transform = 'rotate(' + th + 'rad)';
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
   // --- Menu no celular ---
   var menuBtn = document.getElementById('menu-btn');
   var menu = document.getElementById('menu');
@@ -122,58 +79,24 @@
     if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
   });
 
-  // --- Projetos: cada porta do switch conecta um projeto ao monitor ---
-  var switchEl = document.getElementById('switch');
-  if (switchEl) {
-    var rack = document.getElementById('projetos'), wire = document.getElementById('wire');
-    var ports = Array.prototype.slice.call(switchEl.querySelectorAll('.port'));
-    var panelOf = function(p){ return document.getElementById(p.getAttribute('aria-controls')); };
-    var current = ports[0];
-    var drawWire = function(animate){
-      var r = rack.getBoundingClientRect();
-      var from = current.querySelector('svg').getBoundingClientRect();
-      var to = panelOf(current).querySelector('.monitor').getBoundingClientRect();
-      var x1 = from.left + from.width / 2 - r.left, y1 = from.top + from.height * .55 - r.top;
-      var x2 = to.left + to.width / 2 - r.left, y2 = to.top - r.top + 4;
-      var mid = switchEl.getBoundingClientRect().bottom - r.top + (y2 - (switchEl.getBoundingClientRect().bottom - r.top)) * .5;
-      var d = 'M' + x1 + ' ' + y1 + 'C' + x1 + ' ' + (mid + 24) + ' ' + x2 + ' ' + (mid - 24) + ' ' + x2 + ' ' + y2;
-      wire.querySelectorAll('path').forEach(function(p){
-        p.setAttribute('d', d);
-        if (animate && !reduceMotion && p.animate) {
-          var len = p.getTotalLength();
-          p.animate([{ strokeDasharray: len + ' ' + len, strokeDashoffset: len }, { strokeDasharray: len + ' ' + len, strokeDashoffset: 0 }], { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
-        }
-      });
-    };
-    var connect = function(port, focus){
-      current = port;
-      ports.forEach(function(p){
-        var on = p === port;
-        p.setAttribute('aria-selected', on);
-        p.tabIndex = on ? 0 : -1;
-        panelOf(p).classList.toggle('on', on);
-      });
-      root.style.setProperty('--c', port.getAttribute('data-color'));
-      if (focus) port.focus();
-      drawWire(true);
-    };
-    ports.forEach(function(p, i){
-      p.addEventListener('click', function(){ connect(p); });
-      p.addEventListener('keydown', function(e){
-        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ports.length - 1 }[e.key];
-        if (n === undefined) return;
-        e.preventDefault();
-        connect(ports[(n + ports.length) % ports.length], true);
-      });
+  // --- Projetos: abrir uma faixa fecha a outra, sem tirar do lugar a que foi clicada ---
+  var bands = Array.prototype.slice.call(document.querySelectorAll('details.band'));
+  bands.forEach(function(band){
+    var head = band.querySelector('summary');
+    head.addEventListener('click', function(e){
+      e.preventDefault();
+      var before = head.getBoundingClientRect().top, opening = !band.open;
+      bands.forEach(function(b){ b.open = b === band && opening; });
+      window.scrollBy({ top: head.getBoundingClientRect().top - before, behavior: 'instant' });
+      if (opening && !reduceMotion && band.animate) {
+        band.querySelector('.thumb').animate([{ transform: 'translateY(4rem)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
     });
-    connect(current);
-    if ('ResizeObserver' in window) new ResizeObserver(function(){ drawWire(); }).observe(rack);
-    else window.addEventListener('resize', function(){ drawWire(); });
-    // Carrega as outras telas depois da página, para a troca ser imediata
-    window.addEventListener('load', function(){
-      ports.forEach(function(p){ var im = panelOf(p).querySelector('img'); if (im) im.loading = 'eager'; });
-    });
-  }
+  });
+  // Carrega as outras telas depois da página, para a abertura ser imediata
+  window.addEventListener('load', function(){
+    document.querySelectorAll('.band img').forEach(function(im){ im.loading = 'eager'; });
+  });
 
   // --- Linha do tempo: a posição de cada barra sai das datas, e "até hoje" acompanha o mês atual ---
   var jobs = document.getElementById('jobs');
@@ -194,74 +117,6 @@
       s.style.left = (y - START) * 12 / now * 100 + '%';
       years.appendChild(s);
     }
-  }
-
-  // --- Jogo: montar o cabo de rede (padrão T568B) ---
-  var wiresEl = document.getElementById('cabo-fios');
-  if (wiresEl) {
-    // Já na ordem certa: nome em português, em inglês, cor e se o fio é branco com listra
-    var WIRES = [
-      ['Branco-laranja', 'White-orange', '#ff9838', true], ['Laranja', 'Orange', '#ff9838'],
-      ['Branco-verde', 'White-green', '#2fb673', true], ['Azul', 'Blue', '#79a0ff'],
-      ['Branco-azul', 'White-blue', '#79a0ff', true], ['Verde', 'Green', '#2fb673'],
-      ['Branco-marrom', 'White-brown', '#a5663c', true], ['Marrom', 'Brown', '#a5663c']
-    ];
-    var bench = document.getElementById('cabo-bancada'), gameStatus = document.getElementById('cabo-status');
-    var hintBtn = document.getElementById('cabo-dica'), order = [], picked = -1, hint = false;
-    var wireName = function(w){ return T(WIRES[w][0], WIRES[w][1]); };
-    var buttons = WIRES.map(function(_, i){
-      var li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button';
-      b.innerHTML = '<span></span>';
-      b.addEventListener('click', function(){ pick(i); });
-      li.appendChild(b); wiresEl.appendChild(li);
-      return b;
-    });
-    var draw = function(){
-      var right = 0;
-      order.forEach(function(w, i){
-        var b = buttons[i], ok = w === i;
-        if (ok) right++;
-        b.className = (WIRES[w][3] ? 'striped' : '') + (hint && ok ? ' ok' : '');
-        b.style.setProperty('--w', WIRES[w][2]);
-        b.style.color = w === 7 ? '#fff' : ''; // marrom precisa de letra clara
-        b.firstChild.textContent = wireName(w);
-        b.setAttribute('aria-pressed', picked === i);
-        b.setAttribute('aria-label', T('Pino ', 'Pin ') + (i + 1) + ': ' + wireName(w));
-      });
-      var done = right === 8;
-      bench.classList.toggle('done', done);
-      hintBtn.setAttribute('aria-pressed', hint);
-      gameStatus.textContent = done ? T('Conectado! Os oito fios estão na ordem certa.', 'Connected! All eight wires are in the right order.')
-        : hint ? T('Do pino 1 ao 8: ', 'From pin 1 to 8: ') + WIRES.map(function(_, w){ return wireName(w).toLowerCase(); }).join(', ') + '.'
-        : right === 1 ? T('1 de 8 fios no lugar certo.', '1 of 8 wires in the right place.')
-        : T(right + ' de 8 fios no lugar certo.', right + ' of 8 wires in the right place.');
-    };
-    var pick = function(i){
-      if (picked === -1) { picked = i; draw(); return; }
-      var from = picked; picked = -1;
-      if (from !== i) {
-        var w = order[from]; order[from] = order[i]; order[i] = w;
-        if (!reduceMotion && buttons[i].animate) {
-          var dx = buttons[from].getBoundingClientRect().left - buttons[i].getBoundingClientRect().left;
-          var move = { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' };
-          buttons[i].animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], move);
-          buttons[from].animate([{ transform: 'translateX(' + -dx + 'px)' }, { transform: 'none' }], move);
-        }
-      }
-      draw();
-    };
-    var shuffle = function(){
-      do {
-        order = [0, 1, 2, 3, 4, 5, 6, 7];
-        for (var i = 7; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
-      } while (order.filter(function(w, i){ return w === i; }).length > 2);
-      picked = -1; hint = false; draw();
-    };
-    hintBtn.addEventListener('click', function(){ hint = !hint; draw(); });
-    document.getElementById('cabo-novo').addEventListener('click', shuffle);
-    langListeners.push(draw);
-    shuffle();
   }
 
   // --- Copiar e-mail ---
@@ -556,7 +411,7 @@
       $('modal-cap').textContent = cap(p, i);
       $('modal-thumbs').querySelectorAll('button').forEach(function(b, j){ b.setAttribute('aria-current', j === i); });
     };
-    var openProject = function(key){
+    var openProject = function(key, shot){
       var p = PROJECTS[key]; if (!p) return;
       var c = lang === 'en' ? p.en : p;
       $('modal-title').textContent = c.title;
@@ -582,7 +437,7 @@
         b.addEventListener('click', function(){ showImage(p, i); });
         $('modal-thumbs').appendChild(b);
       });
-      showImage(p, 0);
+      showImage(p, shot || 0);
       modal.showModal();
       document.body.classList.add('modal-open');
       modal.scrollTop = 0;
@@ -595,7 +450,7 @@
       if (e.key === 'ArrowRight') stepImage(1);
     });
     document.querySelectorAll('[data-open]').forEach(function(el){
-      el.addEventListener('click', function(){ openProject(el.getAttribute('data-open')); });
+      el.addEventListener('click', function(){ openProject(el.getAttribute('data-open'), +el.getAttribute('data-shot')); });
     });
     modal.querySelector('[data-close]').addEventListener('click', function(){ modal.close(); });
     modal.addEventListener('click', function(e){ if (e.target === modal) modal.close(); });
