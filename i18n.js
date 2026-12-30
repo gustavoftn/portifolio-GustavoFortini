@@ -1,135 +1,117 @@
 // Traduções PT -> EN. Cada chave é o texto exato em português que aparece no HTML.
 window.I18N_EN = {
+  // Cabeçalho
   'Pular para o conteúdo': 'Skip to content',
-  'Início': 'Home',
-  'Sobre': 'About',
-  'Habilidades': 'Skills',
+  'Principal': 'Main',
   'Projetos': 'Projects',
-  'Trajetória': 'Journey',
+  'Sobre': 'About',
+  'Trajetória': 'Experience',
   'Contato': 'Contact',
   'Alternar tema claro/escuro': 'Toggle light/dark theme',
   'Alternar tema': 'Toggle theme',
+
+  // Abertura
   'Disponível para trabalho': 'Open to work',
-  'Estudante de Sistemas de Informação': 'Information Systems student',
-  'Estudo Sistemas de Informação na PUC Minas e trabalho com suporte técnico, redes e manutenção de computadores. Gosto de resolver problemas de verdade, seja investigando uma falha de rede ou construindo uma aplicação web do zero.':
-    'I study Information Systems at PUC Minas and work in IT support, networking and computer maintenance. I enjoy solving real problems, whether that means tracking down a network failure or building a web app from scratch.',
-  'Ver projetos': 'See projects',
-  'Baixar currículo': 'Download résumé',
+  'Ver currículo': 'View résumé',
   'Redes': 'Social',
-  'Crachá do Gustavo. Arraste para balançar.': "Gustavo's badge. Drag to swing it.",
-  'Foto de Gustavo Fortini': 'Photo of Gustavo Fortini',
   'Técnico de Informática': 'IT Technician',
-  'arraste para balançar': 'drag to swing',
+  'Crio sistemas e dou suporte a quem usa. Sou técnico de informática, estudo Sistemas de Informação na PUC Minas e desenvolvo aplicações web.':
+    "I build systems and support the people who use them. I'm an IT technician, I study Information Systems at PUC Minas, in Brazil, and I develop web apps.",
+  'Falar comigo': 'Get in touch',
 
-  '01 · Sobre': '01 · About',
-  'Sobre Mim': 'About me',
-  'Comecei na tecnologia pelo curso técnico em Informática no Cotemig e, desde 2023, trabalho na prática com infraestrutura: diagnóstico de redes, manutenção de equipamentos e atendimento a usuários. Hoje curso Sistemas de Informação na PUC Minas.':
-    "I started in tech with an IT technical course at Cotemig and, since 2023, I've been working hands-on with infrastructure: network troubleshooting, hardware maintenance and user support. Today I'm pursuing a degree in Information Systems at PUC Minas.",
-  'O suporte me ensinou a investigar causas em vez de só tratar sintomas, e é com essa mentalidade que desenvolvo meus projetos.':
-    'Support work taught me to look for root causes instead of just treating symptoms, and I bring that mindset to my projects.',
-  'Busco uma oportunidade onde eu possa contribuir com essa base técnica e evoluir como desenvolvedor ou profissional de TI, junto de uma equipe que valorize aprendizado.':
-    "I'm looking for an opportunity where I can contribute this technical foundation and grow as a developer or IT professional, alongside a team that values learning.",
-  'Formação': 'Education',
-  'Sistemas de Informação, PUC Minas': 'Information Systems, PUC Minas',
-  'Experiência': 'Experience',
-  '2+ anos em suporte e redes': '2+ years in IT support and networking',
-  'Localização': 'Location',
-  'Vespasiano, MG · BH e região': 'Vespasiano, MG, Brazil · Belo Horizonte area',
-  'Idiomas': 'Languages',
-  'Português nativo · Inglês intermediário': 'Portuguese (native) · English (intermediate)',
+  // Projetos
+  'Agenda do Atlético-MG': 'Atlético-MG schedule',
+  'Guarda-roupa digital': 'Digital wardrobe',
+  'Chamados de TI': 'IT Help Desk',
+  'Ver detalhes: Chamados de TI': 'View details: IT Help Desk',
+  'Fila de chamados ordenada por urgência, com o prazo de cada um': 'Ticket queue sorted by urgency, with the deadline of each one',
+  'Help desk em C# e React, inspirado na minha rotina de suporte. O chamado entra no N1, pode ser escalado para o N2 e tem prazo conforme a prioridade. O gestor acompanha tudo em um painel.':
+    'Help desk in C# and React, inspired by my own support routine. Tickets start at tier 1, can be escalated to tier 2 and get a deadline based on priority. Managers follow everything on a dashboard.',
+  'Ver detalhes: Nota Fácil': 'View details: Nota Fácil',
+  'Painel do Nota Fácil com as notas por matéria': 'Nota Fácil dashboard with grades per course',
+  'Reúne notas, provas e entregas do Canvas em um painel, mostra quanto falta para passar em cada matéria e ajuda a planejar os semestres até a formatura.':
+    'Brings Canvas grades, exams and assignments into one dashboard, shows how much is left to pass each course and helps plan the semesters until graduation.',
+  'Sistema Odontológico': 'Dental Clinic System',
+  'Outros projetos': 'Other projects',
+  'API REST': 'REST API',
+  'Painel do Brasileirão com classificação, partidas, gráficos e comparador de clubes, com temporadas desde 2021.':
+    "Dashboard for Brazil's top football league with standings, matches, charts and a club comparison tool, with seasons since 2021.",
+  'Guarda-roupa digital para montar looks. O fundo das fotos é recortado por IA no próprio navegador.':
+    "Digital wardrobe to build outfits. AI removes the photo background right in the browser.",
+  'Projeto em grupo na PUC Minas para a rotina de um consultório: agenda, pacientes e prontuário.':
+    "Group project at PUC Minas for the daily routine of a dental clinic: scheduling, patients and health records.",
+  'Ver detalhes: Galoday': 'View details: Galoday',
+  'Tela inicial do Galoday com o ingresso do próximo jogo': 'Galoday home screen with the next-match ticket',
+  'Agenda do Atlético-MG com calendário, escalações, elenco, simulador da rodada e aviso dos jogos no celular.':
+    'Atlético-MG schedule with a calendar, lineups, squad, round simulator and match alerts on your phone.',
+  'Rede social para quem acompanha futebol, com jogos, tabela, notas para as partidas e comentários.':
+    'Social network for football fans, with matches, standings, match ratings and comments.',
+  'Ver detalhes': 'View details',
+  'Abrir site': 'Open site',
+  'Ver código': 'View code',
+  'Últimos repositórios no GitHub': 'Latest GitHub repositories',
+  'Ver todos': 'See all',
+  'Carregando repositórios…': 'Loading repositories…',
 
-  '02 · Habilidades': '02 · Skills',
-  'Com o que eu trabalho': 'What I work with',
-  'Desenvolvimento web': 'Web development',
-  'Interfaces, lógica no front-end e consumo de APIs.': 'Interfaces, front-end logic and API integration.',
-  'Dados e back-end': 'Data and back end',
-  'Persistência, consultas e scripts.': 'Persistence, queries and scripting.',
+  // Sobre
+  'Sobre mim': 'About me',
+  'O suporte me ensinou a investigar a causa em vez de só tratar o sintoma, e é assim que desenvolvo meus projetos.':
+    'Support work taught me to look for the cause instead of just treating the symptom, and that is how I build my projects.',
+  'Desenvolvimento': 'Development',
+  'Crio aplicações web, da tela ao banco de dados. As desta página vão de um help desk em C# a um painel de notas para estudantes.':
+    'I build web apps, from the screen to the database. The ones on this page range from a help desk in C# to a grade dashboard for students.',
+  'Front-end': 'Front end',
+  'Suporte e redes': 'Support and networking',
+  'Trabalho na área desde 2023, com diagnóstico de redes, manutenção de equipamentos e atendimento a usuários.':
+    "I've worked in the field since 2023, with network troubleshooting, hardware maintenance and user support.",
+  'Vespasiano, MG, com acesso a BH e região': 'Vespasiano, Brazil, in the Belo Horizonte area',
+  'Mais de 3 anos em suporte e redes': 'More than 3 years in support and networking',
+  'Português nativo e inglês intermediário': 'Native Portuguese and intermediate English',
+  'APIs REST': 'REST APIs',
+  'Back-end e dados': 'Back end and data',
   'Redes e infraestrutura': 'Networking and infrastructure',
-  'Diagnóstico, configuração e manutenção.': 'Troubleshooting, configuration and maintenance.',
-  'Suporte e ferramentas': 'Support and tools',
-  'Atendimento ao usuário e rotina de trabalho.': 'User support and day-to-day tooling.',
   'Redes IP': 'IP networking',
   'Diagnóstico de rede': 'Network troubleshooting',
+  'Suporte e ferramentas': 'Support and tools',
   'Suporte N1 e N2': 'Tier 1 and 2 support',
   'Git e GitHub': 'Git and GitHub',
   'Pacote Office': 'Microsoft Office',
   'Manutenção de PCs': 'PC maintenance',
 
-  '03 · Projetos': '03 · Projects',
-  'Projetos em destaque': 'Featured projects',
-  'Ver detalhes do Nota Fácil': 'View Nota Fácil details',
-  'Painel do Nota Fácil com as notas por matéria': 'Nota Fácil dashboard with grades per course',
-  'Vida acadêmica': 'Student life',
-  'Reúne notas, provas e entregas do Canvas em um painel, mostra quanto falta para passar em cada matéria e ajuda a planejar os semestres até a formatura.':
-    'Brings Canvas grades, exams and assignments into one dashboard, shows how much is left to pass each course and helps plan the semesters until graduation.',
-  'Ver detalhes do Sistema Odontológico': 'View Dental Clinic System details',
-  'Tela de dashboard do Sistema Odontológico': 'Dental Clinic System dashboard screen',
-  'Gestão clínica e saúde': 'Clinic & healthcare management',
-  'Sistema Odontológico': 'Dental Clinic System',
-  'Plataforma completa para gestão de consultórios odontológicos, com dashboard de indicadores, agendamento inteligente, prontuário eletrônico e relatórios gerenciais.':
-    'Complete platform for dental clinic management, featuring a KPI dashboard, smart scheduling, electronic health records, and management reports.',
-  'Autenticação': 'Authentication',
-  'Prontuário': 'Health records',
-  'Ver detalhes do Dashboard Brasileirão': 'View Brasileirão Dashboard details',
-  'Tela de visão geral do Dashboard Brasileirão': 'Overview screen of the Brasileirão Dashboard',
-  'Dados e visualização': 'Data and visualization',
-  'No ar': 'Live',
-  'Dashboard Brasileirão': 'Brasileirão Dashboard',
-  'Painel do Campeonato Brasileiro com classificação, todas as partidas, estatísticas, comparador de clubes e desempenho rodada a rodada, com dados reais e temporadas desde 2021.':
-    "Dashboard for Brazil's top football league with standings, every match, stats, a club comparison tool and round-by-round performance, using real data and seasons since 2021.",
-  'Gráficos': 'Charts',
-  'Ver detalhes': 'View details',
-  'Abrir site': 'Open site',
-  'Ver detalhes do Galoday': 'View Galoday details',
-  'Tela inicial do Galoday com o ingresso do próximo jogo': 'Galoday home screen with the next-match ticket',
-  'Calendário e dados': 'Calendar and data',
-  'Agenda do Atlético-MG com o ingresso do próximo jogo, calendário, escalações, classificação com simulador da rodada e aproveitamento por competição. Instalável como app.':
-    "Atlético-MG schedule with a next-match ticket, calendar, lineups, a league table with round simulator and win rate per competition. Installable as an app.",
-  'Banco de dados': 'Database',
-  'Rede social': 'Social app',
-  'Em desenvolvimento': 'In progress',
-  'Espaço para registrar momentos com o time do coração: fotos, comemorações e memórias reunidas em um só lugar.':
-    'A place to record moments with your favorite team: photos, celebrations and memories, all in one place.',
-  'Acompanhar no GitHub': 'Follow on GitHub',
-  'Últimos repositórios no GitHub': 'Latest GitHub repositories',
-  'Ver todos': 'See all',
-  'Carregando repositórios…': 'Loading repositories…',
-
-  '04 · Trajetória': '04 · Journey',
-  'Experiência e formação': 'Experience and education',
-  'Mar 2025 — Atual': 'Mar 2025 — Present',
-  'Suporte em hardware, software e redes para os usuários da empresa.': "Hardware, software and network support for the company's users.",
-  'Diagnóstico e resolução de problemas computacionais.': 'Diagnosing and fixing computer issues.',
-  'Manutenção de equipamentos e sistemas.': 'Maintaining equipment and systems.',
-  'Jun 2023 — Fev 2025': 'Jun 2023 — Feb 2025',
-  'Gerente de Redes': 'Network Manager',
-  'Análise, diagnóstico e mapeamento de redes.': 'Network analysis, troubleshooting and mapping.',
-  'Identificação e validação de problemas na rede interna.': 'Identifying and validating issues on the internal network.',
-  'Resolução de falhas e conflitos na infraestrutura de TI.': 'Resolving failures and conflicts in the IT infrastructure.',
-  '2025 — Atual': '2025 — Present',
+  // Trajetória
+  'Mar 2025 até hoje': 'Mar 2025 to today',
+  'Atendo os usuários da empresa em hardware, software e rede: investigo a causa da falha, resolvo e mantenho os equipamentos funcionando.':
+    "I support the company's users with hardware, software and networking: I find the cause of each failure, fix it and keep the equipment running.",
+  'Jan 2025 até hoje': 'Jan 2025 to today',
   'Sistemas de Informação': 'Information Systems',
-  'Bacharelado, Belo Horizonte.': "Bachelor's degree, Belo Horizonte.",
+  'Bacharelado em andamento, em Belo Horizonte.': "Bachelor's degree in progress, in Belo Horizonte.",
+  'Jun 2023 a fev 2025': 'Jun 2023 to Feb 2025',
+  'Gerente de Redes': 'Network Manager',
+  'Mapeei a rede, validei problemas na parte interna e resolvi falhas e conflitos na infraestrutura.':
+    'I mapped the network, validated issues on the internal side and resolved failures and conflicts in the infrastructure.',
+  'Fev 2022 a dez 2024': 'Feb 2022 to Dec 2024',
   'Técnico em Informática': 'IT Technician program',
-  'Ensino médio técnico, Belo Horizonte.': 'Technical high school, Belo Horizonte.',
+  'Ensino médio técnico, em Belo Horizonte.': 'Technical high school, in Belo Horizonte.',
 
-  '05 · Contato': '05 · Contact',
+  // Contato
   'Vamos conversar?': "Let's talk",
-  'Estou aberto a oportunidades de estágio e trabalho em desenvolvimento, suporte e infraestrutura. Mande uma mensagem pelo formulário ou use o canal que preferir.':
-    "I'm open to internship and job opportunities in development, IT support and infrastructure. Send me a message through the form or use whichever channel you prefer.",
-  'Baixar currículo em PDF': 'Download résumé (PDF, Portuguese)',
+  'Estou aberto a oportunidades de estágio e trabalho em desenvolvimento, suporte e infraestrutura.':
+    "I'm open to internships and jobs in development, IT support and infrastructure.",
+  'Copiar e-mail': 'Copy email',
   'Nome': 'Name',
   'E-mail': 'Email',
   'Empresa': 'Company',
   '(opcional)': '(optional)',
   'Mensagem': 'Message',
   'Enviar mensagem': 'Send message',
-  'Voltar ao topo ↑': 'Back to top ↑',
   'Voltar ao topo': 'Back to top',
+
+  // Janelas
   'Fechar': 'Close',
-  'Ver currículo': 'View résumé',
+  'Imagem anterior': 'Previous image',
+  'Próxima imagem': 'Next image',
+  'O que eu construí': 'What I built',
   'Currículo': 'Résumé (Portuguese)',
   'Baixar PDF': 'Download PDF',
-  'Currículo de Gustavo Fortini, página 1': "Gustavo Fortini's résumé, page 1",
-  'Currículo de Gustavo Fortini, página 2': "Gustavo Fortini's résumé, page 2",
-  'O que eu construí': 'What I built'
+  'Currículo de Gustavo Fortini': "Gustavo Fortini's résumé"
 };
