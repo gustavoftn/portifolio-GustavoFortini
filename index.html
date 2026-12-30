@@ -29,6 +29,7 @@
 </script>
 </head>
 <body>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
 <header class="top">
@@ -105,36 +106,35 @@
         </div>
       </div>
     </article>
-    <article class="project" id="p-arquiba">
-      <button class="thumb" type="button" data-open="arquiba" aria-label="Ver detalhes: Arquiba">
-        <img src="assets/projetos/arquiba/inicio.webp" alt="Tela inicial do Arquiba com o próximo jogo do time" loading="lazy" width="1600" height="900">
+    <article class="project" id="p-galoday">
+      <button class="thumb" type="button" data-open="galoday" aria-label="Ver detalhes: Galoday">
+        <img src="assets/projetos/galoday/inicio.webp" alt="Tela inicial do Galoday com o ingresso do próximo jogo" loading="lazy" width="1600" height="900">
       </button>
       <div>
-        <h3>Arquiba</h3>
-        <p>Rede social para quem acompanha futebol. Você escolhe entre 24 clubes, vê jogos e tabela, dá nota às partidas, comenta e segue outros torcedores.</p>
+        <h3>Galoday</h3>
+        <p>Agenda do Atlético-MG com calendário, escalações, elenco, simulador da rodada e aviso dos jogos no celular.</p>
         <ul class="tech">
 <li>JavaScript</li>
-<li>Node.js</li>
-<li>PostgreSQL</li>
+<li>Supabase</li>
 <li>PWA</li>
         </ul>
         <div class="project-actions">
-          <button class="lnk" type="button" data-open="arquiba">Ver detalhes</button>
-          <a class="lnk" href="https://arquiba.vercel.app/" target="_blank" rel="noopener">Abrir site</a>
+          <button class="lnk" type="button" data-open="galoday">Ver detalhes</button>
+          <a class="lnk" href="https://galoday.vercel.app/" target="_blank" rel="noopener">Abrir site</a>
         </div>
       </div>
     </article>
     <h3 class="more-title">Outros projetos</h3>
     <div class="more">
       <article>
+        <h4>Arquiba</h4>
+        <p>Rede social para quem acompanha futebol, com jogos, tabela, notas para as partidas e comentários.</p>
+        <ul class="tech"><li>JavaScript</li><li>Node.js</li><li>PostgreSQL</li></ul>
+      </article>
+      <article>
         <h4>BRstats</h4>
         <p>Painel do Brasileirão com classificação, partidas, gráficos e comparador de clubes, com temporadas desde 2021.</p>
         <ul class="tech"><li>JavaScript</li><li>API REST</li><li>Chart.js</li></ul>
-      </article>
-      <article>
-        <h4>Galoday</h4>
-        <p>Agenda do Atlético-MG com calendário, escalações, elenco e aviso dos jogos no celular.</p>
-        <ul class="tech"><li>JavaScript</li><li>Supabase</li><li>PWA</li></ul>
       </article>
       <article>
         <h4>Outfit</h4>
@@ -166,7 +166,7 @@
     <div class="areas">
       <div class="area">
         <h3>Desenvolvimento</h3>
-        <p>Crio aplicações web, da tela ao banco de dados. As desta página vão de um help desk em C# a uma rede social de futebol.</p>
+        <p>Crio aplicações web, da tela ao banco de dados. As desta página vão de um help desk em C# a um painel de notas para estudantes.</p>
         <h4>Front-end</h4>
 <ul class="tech">
 <li>JavaScript</li>

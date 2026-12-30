@@ -69,6 +69,71 @@
   };
   if (langBtn) langBtn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'pt' : 'en'); });
 
+  // --- Fundo: traços que se viram para o cursor. Só se mexe em resposta à pessoa, depois para ---
+  var field = document.getElementById('field'), ctx = field && field.getContext && field.getContext('2d');
+  if (ctx) {
+    var GAP = 36, REACH = 190, REST = -Math.PI / 4;
+    var strokes = [], waves = [], pointer = null, frame = 0, colors = {}, W = 0, H = 0;
+    var readColors = function(){
+      var s = getComputedStyle(root);
+      colors = { base: s.getPropertyValue('--field').trim(), accent: s.getPropertyValue('--accent').trim() };
+    };
+    var paint = function(){
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      var line = function(s){
+        var l = 4 + 4 * s.glow, dx = Math.cos(s.angle) * l, dy = Math.sin(s.angle) * l;
+        ctx.moveTo(s.x - dx, s.y - dy); ctx.lineTo(s.x + dx, s.y + dy);
+      };
+      ctx.strokeStyle = colors.base; ctx.beginPath(); strokes.forEach(line); ctx.stroke();
+      ctx.strokeStyle = colors.accent;
+      strokes.forEach(function(s){
+        if (s.glow < .02) return;
+        ctx.globalAlpha = s.glow * .8; ctx.beginPath(); line(s); ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    };
+    var tick = function(t){
+      var moving = false;
+      waves = waves.filter(function(w){ return (t - w.t) * .9 < Math.max(W, H) * 1.3; });
+      strokes.forEach(function(s){
+        var target = REST, glow = 0;
+        var pull = function(x, y, f){ if (f > glow) { glow = f; target = Math.atan2(y - s.y, x - s.x); } };
+        if (pointer) pull(pointer.x, pointer.y, Math.max(0, 1 - Math.hypot(pointer.x - s.x, pointer.y - s.y) / REACH));
+        waves.forEach(function(w){
+          var ring = Math.abs(Math.hypot(w.x - s.x, w.y - s.y) - (t - w.t) * .9);
+          pull(w.x, w.y, Math.max(0, 1 - ring / 110) * .5);
+        });
+        // O traço não tem frente nem verso: gira sempre pelo lado mais curto
+        var turn = target - s.angle; turn -= Math.PI * Math.round(turn / Math.PI);
+        s.angle += turn * .14; s.glow += (glow - s.glow) * .14;
+        if (Math.abs(turn) > .01 || Math.abs(glow - s.glow) > .01) moving = true;
+      });
+      paint();
+      frame = moving || waves.length ? requestAnimationFrame(tick) : 0;
+    };
+    var wake = function(){ if (!frame && !reduceMotion) frame = requestAnimationFrame(tick); };
+    var layout = function(){
+      var d = Math.min(window.devicePixelRatio || 1, 2);
+      W = field.clientWidth; H = field.clientHeight;
+      field.width = W * d; field.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      strokes = [];
+      for (var y = GAP / 2; y < H + GAP; y += GAP) for (var x = GAP / 2; x < W + GAP; x += GAP) strokes.push({ x: x, y: y, angle: REST, glow: 0 });
+      readColors(); paint(); wake();
+    };
+    var ripple = function(x, y){ if (!reduceMotion) { waves = waves.slice(-2); waves.push({ x: x, y: y, t: performance.now() }); wake(); } };
+    window.addEventListener('pointermove', function(e){ pointer = { x: e.clientX, y: e.clientY }; wake(); }, { passive: true });
+    window.addEventListener('pointerdown', function(e){ ripple(e.clientX, e.clientY); }, { passive: true });
+    var leave = function(e){ if (e.type === 'mouseleave' || e.pointerType !== 'mouse') { pointer = null; wake(); } };
+    root.addEventListener('mouseleave', leave);
+    window.addEventListener('pointerup', leave);
+    window.addEventListener('pointercancel', leave);
+    window.addEventListener('resize', function(){ if (field.clientWidth !== W || field.clientHeight !== H) layout(); });
+    new MutationObserver(function(){ readColors(); paint(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    layout();
+    ripple(W * .75, H * .3);
+  }
+
   // --- Menu no celular ---
   var menuBtn = document.getElementById('menu-btn');
   var menu = document.getElementById('menu');
@@ -142,41 +207,39 @@
         ['chamados/novo.webp', 'Abertura de um chamado']
       ]
     },
-    arquiba: {
-      title: 'Arquiba',
-      desc: 'Rede social para quem acompanha futebol. O torcedor escolhe um dos 24 clubes da Série A de 2026 ou 2027, vê jogos, tabela e desempenho e participa das partidas com a torcida.',
+    galoday: {
+      title: 'Galoday',
+      desc: 'Agenda completa do Atlético-MG: todos os jogos da temporada (Brasileirão, Copa do Brasil, Sul-Americana e Campeonato Mineiro) em um calendário mensal, com resultados, escalações e desempenho em cada competição. Pode ser instalado como app no celular.',
       points: [
-        'Página de cada partida com nota de 1 a 10, craque do jogo, comentários e o torcidômetro, que mostra para que lado a torcida pende.',
-        'Feed, rankings, perfis para seguir e uma retrospectiva do ano de cada torcedor.',
-        'Calendário, jogos, tabela e desempenho do clube com dados da ESPN.',
-        'Login com sessão em cookie HttpOnly. O navegador nunca acessa o banco direto: tudo passa pela API.',
-        'Denúncia de comentários com moderação, avisos de jogo no celular e temas claro e escuro.'
+        'Ingresso do próximo jogo com contagem regressiva, data, horário e local, além dos últimos 5 resultados e da posição no Brasileirão.',
+        'Detalhe de cada jogo com placar, autores dos gols, local e escalação desenhada no campo, com reservas e substituições.',
+        'Classificação do Brasileirão com simulador da rodada: preencha os placares e veja a tabela mudar.',
+        'Elenco com artilheiros, assistências e jogos do ano, além de número, idade e nacionalidade de cada jogador.',
+        'Aproveitamento geral, em casa, fora e por competição, tema claro e escuro, avisos dos jogos no celular e app instalável (PWA).'
       ],
-      tech: ['JavaScript', 'Node.js', 'PostgreSQL', 'Neon', 'API REST', 'PWA', 'Vercel'],
-      links: [
-        { label: 'Abrir site', label_en: 'Open site', href: 'https://arquiba.vercel.app/', primary: true },
-        { label: 'Ver código', label_en: 'View code', href: 'https://github.com/gustavoftn/arquiba' }
-      ],
+      tech: ['JavaScript', 'API REST', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
+      links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://galoday.vercel.app/', primary: true }],
       en: {
-        title: 'Arquiba',
-        desc: 'Social network for football fans. You pick one of the 24 clubs from the 2026 or 2027 Brazilian top flight, follow matches, standings and performance, and join in with other fans.',
+        title: 'Galoday',
+        desc: 'Full schedule for Atlético-MG: every match of the season (Brazilian league, Brazilian Cup, Copa Sudamericana and the state championship) in a monthly calendar, with results, lineups and performance in each competition. It can be installed as an app on your phone.',
         points: [
-          'A page for each match with a 1 to 10 rating, player of the match, comments and a meter showing which side the fans are on.',
-          'Feed, rankings, profiles to follow and a year in review for each fan.',
-          'Club calendar, matches, standings and performance with ESPN data.',
-          'Sign-in with an HttpOnly session cookie. The browser never reaches the database directly: everything goes through the API.',
-          'Comment reporting with moderation, match alerts on your phone and light and dark themes.'
+          'Next-match ticket with a countdown, date, time and venue, plus the last 5 results and the current league position.',
+          'Match details with score, goal scorers, venue and the lineup drawn on the pitch, including substitutes and substitutions.',
+          'League table with a round simulator: fill in the scores and watch the table change.',
+          "Squad page with the year's goals, assists and appearances, plus each player's number, age and nationality.",
+          'Overall, home, away and per-competition win rate, light and dark themes, match alerts on your phone and an installable app (PWA).'
         ],
-        tech: ['JavaScript', 'Node.js', 'PostgreSQL', 'Neon', 'REST API', 'PWA', 'Vercel'],
-        caps: ["Club home with the next match", 'Match page with rating and comments', 'Upcoming matches', 'League table', 'Club performance by competition', 'Choosing a club']
+        tech: ['JavaScript', 'REST API', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
+        caps: ['Next-match ticket and season summary', 'Monthly match calendar', 'Match details with lineup', 'Squad with the leaders of the year', 'Chronological match list', 'League table with round simulator', 'Win rate per competition']
       },
       images: [
-        ['arquiba/inicio.webp', 'Central do time com o próximo jogo'],
-        ['arquiba/jogo.webp', 'Página da partida com nota e comentários'],
-        ['arquiba/partidas.webp', 'Próximas partidas'],
-        ['arquiba/tabela.webp', 'Tabela do campeonato'],
-        ['arquiba/desempenho.webp', 'Desempenho do clube por competição'],
-        ['arquiba/clubes.webp', 'Escolha do clube']
+        ['galoday/inicio.webp', 'Ingresso do próximo jogo e resumo da temporada'],
+        ['galoday/calendario.webp', 'Calendário mensal de jogos'],
+        ['galoday/escalacao.webp', 'Detalhe do jogo com escalação'],
+        ['galoday/elenco.webp', 'Elenco com os destaques do ano'],
+        ['galoday/lista.webp', 'Lista de jogos em ordem cronológica'],
+        ['galoday/classificacao.webp', 'Classificação do Brasileirão com simulador da rodada'],
+        ['galoday/aproveitamento.webp', 'Aproveitamento por competição']
       ]
     },
     notafacil: {
@@ -293,7 +356,7 @@
   // --- Repositórios públicos do GitHub ---
   var reposEl = document.getElementById('repos');
   if (reposEl && window.fetch) {
-    var USER = 'gustavoftn', HIDE = ['portifolio-GustavoFortini', 'gustavoftn', 'Brasileirao-Analytics', 'Galoday', 'outfit', 'Sistema-odontologico'];
+    var USER = 'gustavoftn', HIDE = ['portifolio-GustavoFortini', 'gustavoftn', 'Brasileirao-Analytics', 'arquiba', 'outfit', 'Sistema-odontologico'];
     var lastRepos = null;
     var renderRepos = function(list){
       lastRepos = list;

@@ -31,21 +31,21 @@ window.I18N_EN = {
   'Painel do Nota Fácil com as notas por matéria': 'Nota Fácil dashboard with grades per course',
   'Reúne notas, provas e entregas do Canvas em um painel, mostra quanto falta para passar em cada matéria e ajuda a planejar os semestres até a formatura.':
     'Brings Canvas grades, exams and assignments into one dashboard, shows how much is left to pass each course and helps plan the semesters until graduation.',
-  'Ver detalhes: Arquiba': 'View details: Arquiba',
-  'Tela inicial do Arquiba com o próximo jogo do time': "Arquiba home screen with the team's next match",
-  'Rede social para quem acompanha futebol. Você escolhe entre 24 clubes, vê jogos e tabela, dá nota às partidas, comenta e segue outros torcedores.':
-    'Social network for football fans. You pick one of 24 clubs, follow matches and standings, rate games, comment and follow other fans.',
   'Sistema Odontológico': 'Dental Clinic System',
   'Outros projetos': 'Other projects',
   'API REST': 'REST API',
   'Painel do Brasileirão com classificação, partidas, gráficos e comparador de clubes, com temporadas desde 2021.':
     "Dashboard for Brazil's top football league with standings, matches, charts and a club comparison tool, with seasons since 2021.",
-  'Agenda do Atlético-MG com calendário, escalações, elenco e aviso dos jogos no celular.':
-    "Atlético-MG schedule with a calendar, lineups, squad and match alerts on your phone.",
   'Guarda-roupa digital para montar looks. O fundo das fotos é recortado por IA no próprio navegador.':
     "Digital wardrobe to build outfits. AI removes the photo background right in the browser.",
   'Projeto em grupo na PUC Minas para a rotina de um consultório: agenda, pacientes e prontuário.':
     "Group project at PUC Minas for the daily routine of a dental clinic: scheduling, patients and health records.",
+  'Ver detalhes: Galoday': 'View details: Galoday',
+  'Tela inicial do Galoday com o ingresso do próximo jogo': 'Galoday home screen with the next-match ticket',
+  'Agenda do Atlético-MG com calendário, escalações, elenco, simulador da rodada e aviso dos jogos no celular.':
+    'Atlético-MG schedule with a calendar, lineups, squad, round simulator and match alerts on your phone.',
+  'Rede social para quem acompanha futebol, com jogos, tabela, notas para as partidas e comentários.':
+    'Social network for football fans, with matches, standings, match ratings and comments.',
   'Ver detalhes': 'View details',
   'Abrir site': 'Open site',
   'Ver código': 'View code',
@@ -58,8 +58,8 @@ window.I18N_EN = {
   'O suporte me ensinou a investigar a causa em vez de só tratar o sintoma, e é assim que desenvolvo meus projetos.':
     'Support work taught me to look for the cause instead of just treating the symptom, and that is how I build my projects.',
   'Desenvolvimento': 'Development',
-  'Crio aplicações web, da tela ao banco de dados. As desta página vão de um help desk em C# a uma rede social de futebol.':
-    'I build web apps, from the screen to the database. The ones on this page range from a help desk in C# to a football social network.',
+  'Crio aplicações web, da tela ao banco de dados. As desta página vão de um help desk em C# a um painel de notas para estudantes.':
+    'I build web apps, from the screen to the database. The ones on this page range from a help desk in C# to a grade dashboard for students.',
   'Front-end': 'Front end',
   'Suporte e redes': 'Support and networking',
   'Trabalho na área desde 2023, com diagnóstico de redes, manutenção de equipamentos e atendimento a usuários.':
