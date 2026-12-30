@@ -69,25 +69,35 @@
   };
   if (langBtn) langBtn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'pt' : 'en'); });
 
-  // --- Fundo interativo: manchas de luz que passeiam devagar, e uma acompanha o cursor ---
+  // --- Fundo interativo: quadrados que acendem por onde o cursor passa e apagam aos poucos ---
   var field = document.getElementById('field'), ctx = field && field.getContext && field.getContext('2d');
   if (ctx) {
     var W = 0, H = 0, color = '', pointer = { x: 0, y: 0, on: 0, target: 0, tx: 0, ty: 0 }, last = 0;
-    // x e y em fração da tela, raio em fração do lado maior
-    var LIGHTS = [[.82, .18, .34, .16, 0], [.12, .72, .3, .14, 2.1], [.62, .95, .28, .12, 4.2]];
-    var setup = function(){};
-    var light = function(x, y, r, alpha){
-      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, color); g.addColorStop(1, color + '00');
-      ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1;
-    };
-    var draw = function(t){
-      var side = Math.max(W, H);
-      LIGHTS.forEach(function(l){
-        var a = t / 5200 + l[4];
-        light(l[0] * W + Math.cos(a) * side * .07, l[1] * H + Math.sin(a * 1.3) * side * .06, l[2] * side, l[3]);
+    var CELL = 44, cells = {}, spark = 0;
+    var setup = function(){ cells = {}; };
+    var hit = function(cx, cy, v){ var k = cx + ',' + cy; cells[k] = Math.max(cells[k] || 0, v); };
+    var draw = function(t, dt){
+      ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.globalAlpha = .07; ctx.beginPath();
+      for (var x = .5; x < W; x += CELL) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+      for (var y = .5; y < H; y += CELL) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+      ctx.stroke();
+      var cx = Math.floor(pointer.x / CELL), cy = Math.floor(pointer.y / CELL);
+      if (pointer.on > .1) {
+        hit(cx, cy, 1);
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function(n){ hit(cx + n[0], cy + n[1], .4); });
+      }
+      // De vez em quando um quadrado acende sozinho
+      if (t > spark) { spark = t + 420; hit(Math.floor(Math.random() * W / CELL), Math.floor(Math.random() * H / CELL), .3); }
+      ctx.fillStyle = color;
+      var cool = Math.pow(.968, dt);
+      Object.keys(cells).forEach(function(k){
+        var p = k.split(',');
+        ctx.globalAlpha = cells[k] * .42;
+        ctx.fillRect(p[0] * CELL + 1, p[1] * CELL + 1, CELL - 1, CELL - 1);
+        cells[k] *= cool;
+        if (cells[k] < .01) delete cells[k];
       });
-      if (pointer.on > .01) light(pointer.x, pointer.y, 260, .17 * pointer.on);
+      ctx.globalAlpha = 1;
     };
     var frame = function(t){
       var dt = Math.min(t - last, 50) / 16.7; last = t;
