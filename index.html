@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gustavo Fortini · Sistemas de Informação e Suporte de TI</title>
-<meta name="description" content="Portfólio de Gustavo Fortini, estudante de Sistemas de Informação na PUC Minas e técnico de informática. Projetos web, suporte técnico, redes e infraestrutura.">
+<title>Gustavo Fortini | Suporte de TI e desenvolvimento web</title>
+<meta name="description" content="Portfólio de Gustavo Fortini, técnico de informática e estudante de Sistemas de Informação na PUC Minas. Projetos em C#, React e JavaScript, suporte técnico e redes.">
 <meta name="author" content="Gustavo Fortini">
-<meta name="theme-color" content="#0b0d0e">
+<meta name="theme-color" content="#1b45d1">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Gustavo Fortini · Sistemas de Informação e Suporte de TI">
-<meta property="og:description" content="Estudante de Sistemas de Informação na PUC Minas, com experiência em suporte técnico, redes e desenvolvimento web. Aberto a oportunidades de estágio e trabalho.">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://gustavofortini.vercel.app/">
+<meta property="og:title" content="Gustavo Fortini | Suporte de TI e desenvolvimento web">
+<meta property="og:description" content="Cuido da rede e construo o sistema. Aberto a oportunidades de estágio e trabalho.">
+<meta property="og:image" content="https://gustavofortini.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="alternate" hreflang="pt-BR" href="./">
 <link rel="alternate" hreflang="en" href="./?lang=en">
 <script>
   // Aplica o tema antes de pintar a página, evitando o "piscar" de cor
-  (function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  (function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 </head>
 <body>
@@ -29,11 +33,11 @@
 
 <header class="top">
   <nav aria-label="Principal">
-    <a class="logo" href="#home" aria-label="Início">GF<span>.</span></a>
-    <ul>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#skills">Habilidades</a></li>
+    <a class="logo" href="#home">Gustavo Fortini</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
       <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
       <li><a href="#trajetoria">Trajetória</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
@@ -46,158 +50,187 @@
 </header>
 
 <main id="main">
-<div class="wrap hero" id="home">
-  <div class="hero-text">
-    <p class="status reveal"><span class="dot" aria-hidden="true"></span>Disponível para trabalho</p>
-    <h1 class="reveal">Gustavo Fortini</h1>
-    <p class="role reveal"><span id="typed-role">Estudante de Sistemas de Informação</span><span class="cursor" aria-hidden="true">_</span></p>
-    <p class="desc reveal">Estudo Sistemas de Informação na PUC Minas e trabalho com suporte técnico, redes e manutenção de computadores. Gosto de resolver problemas de verdade, seja investigando uma falha de rede ou construindo uma aplicação web do zero.</p>
-    <div class="btns reveal">
-      <a class="btn primary" href="#projetos">Ver projetos</a>
-      <a class="btn" href="Curriculo-Gustavo-Fortini.pdf" data-cv>Ver currículo</a>
+<div class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="status"><span class="dot" aria-hidden="true"></span>Disponível para trabalho</p>
+      <h1>Gustavo Fortini</h1>
+      <p class="lead">Cuido da rede e construo o sistema.</p>
+      <p class="desc">Sou técnico de informática e estudo Sistemas de Informação na PUC Minas. De dia resolvo problemas de hardware, software e rede. Nos meus projetos, crio aplicações web do banco de dados à tela.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projetos">Ver projetos</a>
+        <a class="btn" href="Curriculo-Gustavo-Fortini.pdf" data-cv>Ver currículo</a>
+      </div>
+      <ul class="socials" aria-label="Redes">
+        <li><a href="https://github.com/gustavoftn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/gustavo-fortini-9637a044a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a></li>
+      </ul>
     </div>
-    <ul class="socials reveal" aria-label="Redes">
-      <li><a href="https://github.com/gustavoftn" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/gustavo-fortini-9637a044a" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a></li>
-      <li><a href="#contato" aria-label="Contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L3.8 7h16.4L12 12.2zm0 1.8L3.5 8.6V17h17V8.6L12 14z"/></svg></a></li>
-    </ul>
-  </div>
 
-  <div class="lan" id="lan" aria-label="Crachá do Gustavo. Arraste para balançar.">
-    <div class="swing" id="swing">
-      <div class="strap"></div><div class="clip"></div>
-      <div class="card-id">
-        <div class="card-top"><span>PUC MINAS · SI</span><span>2025</span></div>
-        <div class="ph">
-          GF
-          <!-- Para usar sua foto, salve o arquivo como foto.jpg na raiz do projeto -->
-          <img src="foto.jpg" alt="Foto de Gustavo Fortini" onerror="this.remove()">
+    <div class="lan" id="lan" role="img" aria-label="Crachá do Gustavo, preso por um cabo de rede. Arraste para balançar.">
+      <div class="swing" id="swing">
+        <!-- Os oito fios seguem a ordem do padrão T568B -->
+        <div class="cable"></div>
+        <svg class="plug" viewBox="0 0 64 74" aria-hidden="true">
+          <path d="M20 0H44V16H20Z" fill="#0c1a4d"/>
+          <path d="M8 14H56V62Q56 66 52 66H12Q8 66 8 62Z" fill="#dfe8ff" fill-opacity=".92" stroke="#fff" stroke-width="2"/>
+          <path d="M14 42V64M19.1 42V64M24.2 42V64M29.3 42V64M34.4 42V64M39.5 42V64M44.6 42V64M49.7 42V64" stroke="#e0a526" stroke-width="2.8"/>
+          <path d="M24 20H40V36H24Z" fill="#b9c8f7"/>
+          <path d="M28 64H36V74H28Z" fill="#c3cad9"/>
+        </svg>
+        <div class="card-id">
+          <div class="ph">
+            GF
+            <!-- Para usar sua foto, salve o arquivo como foto.jpg na raiz do projeto -->
+            <img src="foto.jpg" alt="Foto de Gustavo Fortini" onerror="this.remove()">
+          </div>
+          <b>Gustavo Fortini</b>
+          <p>Técnico de Informática</p>
+          <span class="hint">Arraste para balançar</span>
         </div>
-        <h3>Gustavo Fortini</h3>
-        <p>Técnico de Informática</p>
-        <span class="hint">arraste para balançar</span>
       </div>
     </div>
   </div>
 </div>
 
-<section id="sobre">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <span class="eyebrow">01 · Sobre</span>
-      <h2>Sobre Mim</h2>
-    </header>
-    <div class="about">
-      <div class="about-text">
-        <p class="reveal">Comecei na tecnologia pelo curso técnico em Informática no Cotemig e, desde 2023, trabalho na prática com infraestrutura: diagnóstico de redes, manutenção de equipamentos e atendimento a usuários. Hoje curso Sistemas de Informação na PUC Minas.</p>
-        <p class="reveal">O suporte me ensinou a investigar causas em vez de só tratar sintomas, e é com essa mentalidade que desenvolvo meus projetos.</p>
-        <p class="reveal">Busco uma oportunidade onde eu possa contribuir com essa base técnica e evoluir como desenvolvedor ou profissional de TI, junto de uma equipe que valorize aprendizado.</p>
-      </div>
-      <dl class="facts reveal">
-        <div><dt>Formação</dt><dd>Sistemas de Informação, PUC Minas</dd></div>
-        <div><dt>Experiência</dt><dd>2+ anos em suporte e redes</dd></div>
-        <div><dt>Localização</dt><dd>Vespasiano, MG · BH e região</dd></div>
-        <div><dt>Idiomas</dt><dd>Português nativo · Inglês intermediário</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <span class="eyebrow">02 · Habilidades</span>
-      <h2>Com o que eu trabalho</h2>
-    </header>
-    <div class="skill-groups">
-      <article class="group reveal">
-        <h3>Desenvolvimento web</h3>
-        <p>Interfaces, lógica no front-end e consumo de APIs.</p>
-        <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>APIs REST</li><li>Vercel</li></ul>
-      </article>
-      <article class="group reveal">
-        <h3>Dados e back-end</h3>
-        <p>Persistência, consultas e scripts.</p>
-        <ul class="chips"><li>Python</li><li>SQL</li><li>Firebase</li><li>Supabase</li></ul>
-      </article>
-      <article class="group reveal">
-        <h3>Redes e infraestrutura</h3>
-        <p>Diagnóstico, configuração e manutenção.</p>
-        <ul class="chips"><li>Redes IP</li><li>DHCP</li><li>Diagnóstico de rede</li><li>Hardware</li><li>Windows</li></ul>
-      </article>
-      <article class="group reveal">
-        <h3>Suporte e ferramentas</h3>
-        <p>Atendimento ao usuário e rotina de trabalho.</p>
-        <ul class="chips"><li>Suporte N1 e N2</li><li>Git e GitHub</li><li>Pacote Office</li><li>Manutenção de PCs</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section id="projetos">
   <div class="wrap">
-    <header class="sec-head reveal">
-      <span class="eyebrow">03 · Projetos</span>
-      <h2>Projetos em destaque</h2>
-    </header>
+    <h2>Projetos</h2>
     <div class="proj">
-      <article class="project reveal" data-project="notafacil">
-        <button class="thumb" type="button" data-open="notafacil" aria-label="Ver detalhes do Nota Fácil">
-          <img src="assets/projetos/notafacil/painel.webp" alt="Painel do Nota Fácil com as notas por matéria" loading="lazy" width="1600" height="900">
+      <article class="project feature" style="--c:#0f4a50">
+        <button class="thumb" type="button" data-open="chamados" aria-label="Ver detalhes: Chamados de TI">
+          <img src="assets/projetos/chamados/fila.webp" alt="Fila de chamados ordenada por urgência, com o prazo de cada um" loading="lazy" width="1600" height="900">
         </button>
-        <div class="project-meta"><span>Vida acadêmica</span><span class="tag live">No ar</span></div>
-        <h3>Nota Fácil</h3>
-        <p>Reúne notas, provas e entregas do Canvas em um painel, mostra quanto falta para passar em cada matéria e ajuda a planejar os semestres até a formatura.</p>
-        <ul class="chips"><li>TypeScript</li><li>React</li><li>PostgreSQL</li></ul>
+        <div class="project-text">
+        <h3>Chamados de TI</h3>
+        <p>Help desk em C# e React, inspirado na minha rotina de suporte. O chamado entra no N1, pode ser escalado para o N2 e tem prazo conforme a prioridade. O gestor acompanha tudo em um painel.</p>
+        <ul class="tech">
+<li>C#</li>
+<li>ASP.NET Core</li>
+<li>React</li>
+<li>TypeScript</li>
+<li>SQLite</li>
+        </ul>
         <div class="project-actions">
-          <button class="lnk" type="button" data-open="notafacil">Ver detalhes</button>
-          <a class="lnk" href="https://notafacil-one.vercel.app/" target="_blank" rel="noopener">Abrir site <span aria-hidden="true">↗</span></a>
+          <button class="lnk" type="button" data-open="chamados">Ver detalhes</button>
+          <a class="lnk" href="https://github.com/gustavoftn/sistema-de-chamado" target="_blank" rel="noopener">Ver código</a>
+        </div>
         </div>
       </article>
-      <article class="project reveal" data-project="odontologico">
-        <button class="thumb" type="button" data-open="odontologico" aria-label="Ver detalhes do Sistema Odontológico">
+      <article class="project" style="--c:#aebcf5">
+        <button class="thumb" type="button" data-open="notafacil" aria-label="Ver detalhes: Nota Fácil">
+          <img src="assets/projetos/notafacil/painel.webp" alt="Painel do Nota Fácil com as notas por matéria" loading="lazy" width="1600" height="900">
+        </button>
+        <div class="project-text">
+        <h3>Nota Fácil</h3>
+        <p>Reúne notas, provas e entregas do Canvas em um painel, mostra quanto falta para passar em cada matéria e ajuda a planejar os semestres até a formatura.</p>
+        <ul class="tech">
+<li>TypeScript</li>
+<li>React</li>
+<li>PostgreSQL</li>
+        </ul>
+        <div class="project-actions">
+          <button class="lnk" type="button" data-open="notafacil">Ver detalhes</button>
+          <a class="lnk" href="https://notafacil-one.vercel.app/" target="_blank" rel="noopener">Abrir site</a>
+        </div>
+        </div>
+      </article>
+      <article class="project" style="--c:#2f9e58">
+        <button class="thumb" type="button" data-open="arquiba" aria-label="Ver detalhes: Arquiba">
+          <img src="assets/projetos/arquiba/inicio.webp" alt="Tela inicial do Arquiba com o próximo jogo do time" loading="lazy" width="1600" height="900">
+        </button>
+        <div class="project-text">
+        <h3>Arquiba</h3>
+        <p>Rede social para quem acompanha futebol. Você escolhe entre 24 clubes, vê jogos e tabela, dá nota às partidas, comenta e segue outros torcedores.</p>
+        <ul class="tech">
+<li>JavaScript</li>
+<li>Node.js</li>
+<li>PostgreSQL</li>
+<li>PWA</li>
+        </ul>
+        <div class="project-actions">
+          <button class="lnk" type="button" data-open="arquiba">Ver detalhes</button>
+          <a class="lnk" href="https://arquiba.vercel.app/" target="_blank" rel="noopener">Abrir site</a>
+        </div>
+        </div>
+      </article>
+      <article class="project" style="--c:#f0654a">
+        <button class="thumb" type="button" data-open="brasileirao" aria-label="Ver detalhes: BRstats">
+          <img src="assets/projetos/brasileirao/visao-geral.webp" alt="Visão geral da temporada no BRstats" loading="lazy" width="1600" height="900">
+        </button>
+        <div class="project-text">
+        <h3>BRstats</h3>
+        <p>Painel do Brasileirão com classificação, todas as partidas, estatísticas, comparador de clubes e desempenho rodada a rodada, com temporadas desde 2021.</p>
+        <ul class="tech">
+<li>JavaScript</li>
+<li>API REST</li>
+<li>Chart.js</li>
+        </ul>
+        <div class="project-actions">
+          <button class="lnk" type="button" data-open="brasileirao">Ver detalhes</button>
+          <a class="lnk" href="https://brstats.vercel.app/#visao-geral" target="_blank" rel="noopener">Abrir site</a>
+        </div>
+        </div>
+      </article>
+      <article class="project" style="--c:#8d99ad">
+        <button class="thumb" type="button" data-open="galoday" aria-label="Ver detalhes: Galoday">
+          <img src="assets/projetos/galoday/inicio.webp" alt="Tela inicial do Galoday com o ingresso do próximo jogo" loading="lazy" width="1600" height="900">
+        </button>
+        <div class="project-text">
+        <h3>Galoday</h3>
+        <p>Agenda do Atlético-MG com calendário, escalações, elenco, simulador da rodada e aviso dos jogos no celular.</p>
+        <ul class="tech">
+<li>JavaScript</li>
+<li>Supabase</li>
+<li>PWA</li>
+        </ul>
+        <div class="project-actions">
+          <button class="lnk" type="button" data-open="galoday">Ver detalhes</button>
+          <a class="lnk" href="https://galoday.vercel.app/" target="_blank" rel="noopener">Abrir site</a>
+        </div>
+        </div>
+      </article>
+      <article class="project" style="--c:#d8c3a0">
+        <button class="thumb" type="button" data-open="outfit" aria-label="Ver detalhes: Outfit">
+          <img src="assets/projetos/outfit/montar.webp" alt="Tela do Outfit para montar um look trocando cada peça" loading="lazy" width="1600" height="900">
+        </button>
+        <div class="project-text">
+        <h3>Outfit</h3>
+        <p>Guarda-roupa digital para montar looks e planejar a semana. O recorte do fundo das fotos é feito por IA no próprio navegador, sem enviar a imagem para nenhum serviço de recorte.</p>
+        <ul class="tech">
+<li>JavaScript</li>
+<li>Vite</li>
+<li>IA no navegador</li>
+<li>PostgreSQL</li>
+        </ul>
+        <div class="project-actions">
+          <button class="lnk" type="button" data-open="outfit">Ver detalhes</button>
+          <a class="lnk" href="https://outfit-xi-amber.vercel.app" target="_blank" rel="noopener">Abrir site</a>
+        </div>
+        </div>
+      </article>
+      <article class="project" style="--c:#8cc4ee">
+        <button class="thumb" type="button" data-open="odontologico" aria-label="Ver detalhes: Sistema Odontológico">
           <img src="assets/projetos/odontologico/dashboard.webp" alt="Tela de dashboard do Sistema Odontológico" loading="lazy" width="1600" height="900">
         </button>
-        <div class="project-meta"><span>Gestão clínica e saúde</span><span class="tag live">No ar</span></div>
+        <div class="project-text">
         <h3>Sistema Odontológico</h3>
-        <p>Plataforma completa para gestão de consultórios odontológicos, com dashboard de indicadores, agendamento inteligente, prontuário eletrônico e relatórios gerenciais.</p>
-        <ul class="chips"><li>JavaScript</li><li>Autenticação</li><li>Prontuário</li></ul>
+        <p>Projeto acadêmico em grupo para a rotina de um consultório: agenda, pacientes, prontuário eletrônico e relatórios por profissional.</p>
+        <ul class="tech">
+<li>Node.js</li>
+<li>Express</li>
+<li>PostgreSQL</li>
+        </ul>
         <div class="project-actions">
           <button class="lnk" type="button" data-open="odontologico">Ver detalhes</button>
         </div>
-      </article>
-      <article class="project reveal" data-project="brasileirao">
-        <button class="thumb" type="button" data-open="brasileirao" aria-label="Ver detalhes do Dashboard Brasileirão">
-          <img src="assets/projetos/brasileirao/visao-geral.webp" alt="Tela de visão geral do Dashboard Brasileirão" loading="lazy" width="1600" height="900">
-        </button>
-        <div class="project-meta"><span>Dados e visualização</span><span class="tag live">No ar</span></div>
-        <h3>Dashboard Brasileirão</h3>
-        <p>Painel do Campeonato Brasileiro com classificação, todas as partidas, estatísticas, comparador de clubes e desempenho rodada a rodada, com dados reais e temporadas desde 2021.</p>
-        <ul class="chips"><li>JavaScript</li><li>API REST</li><li>Gráficos</li></ul>
-        <div class="project-actions">
-          <button class="lnk" type="button" data-open="brasileirao">Ver detalhes</button>
-          <a class="lnk" href="https://brstats.vercel.app/#visao-geral" target="_blank" rel="noopener">Abrir site <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="project reveal" data-project="galoday">
-        <button class="thumb" type="button" data-open="galoday" aria-label="Ver detalhes do Galoday">
-          <img src="assets/projetos/galoday/inicio.webp" alt="Tela inicial do Galoday com o ingresso do próximo jogo" loading="lazy" width="1600" height="900">
-        </button>
-        <div class="project-meta"><span>Calendário e dados</span><span class="tag live">No ar</span></div>
-        <h3>Galoday</h3>
-        <p>Agenda do Atlético-MG com o ingresso do próximo jogo, calendário, escalações, classificação com simulador da rodada e aproveitamento por competição. Instalável como app.</p>
-        <ul class="chips"><li>JavaScript</li><li>API REST</li><li>PWA</li></ul>
-        <div class="project-actions">
-          <button class="lnk" type="button" data-open="galoday">Ver detalhes</button>
-          <a class="lnk" href="https://galoday.vercel.app/" target="_blank" rel="noopener">Abrir site <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      
     </div>
 
-    <div class="repos-head reveal">
+    <div class="repos-head">
       <h3>Últimos repositórios no GitHub</h3>
-      <a class="lnk" href="https://github.com/gustavoftn?tab=repositories" target="_blank" rel="noopener">Ver todos <span aria-hidden="true">↗</span></a>
+      <a class="lnk" href="https://github.com/gustavoftn?tab=repositories" target="_blank" rel="noopener">Ver todos</a>
     </div>
     <div class="repos" id="repos" aria-live="polite">
       <p class="repos-empty">Carregando repositórios…</p>
@@ -205,71 +238,125 @@
   </div>
 </section>
 
-<section id="trajetoria">
+<section id="sobre" class="tinted">
   <div class="wrap">
-    <header class="sec-head reveal">
-      <span class="eyebrow">04 · Trajetória</span>
-      <h2>Experiência e formação</h2>
-    </header>
-    <div class="journey">
-      <div>
-        <h3 class="col-title">Experiência</h3>
-        <ol class="time">
-          <li class="reveal">
-            <small>Mar 2025 — Atual</small>
-            <h4>Técnico de Informática <span>· VS Digitação</span></h4>
-            <ul>
-              <li>Suporte em hardware, software e redes para os usuários da empresa.</li>
-              <li>Diagnóstico e resolução de problemas computacionais.</li>
-              <li>Manutenção de equipamentos e sistemas.</li>
-            </ul>
-          </li>
-          <li class="reveal">
-            <small>Jun 2023 — Fev 2025</small>
-            <h4>Gerente de Redes <span>· Inetvip Telecom</span></h4>
-            <ul>
-              <li>Análise, diagnóstico e mapeamento de redes.</li>
-              <li>Identificação e validação de problemas na rede interna.</li>
-              <li>Resolução de falhas e conflitos na infraestrutura de TI.</li>
-            </ul>
-          </li>
-        </ol>
+    <h2>Sobre mim</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>Comecei pelo curso técnico em Informática no Cotemig e, desde 2023, trabalho com infraestrutura: diagnóstico de redes, manutenção de equipamentos e atendimento a usuários.</p>
+        <p>O suporte me ensinou a investigar a causa em vez de só tratar o sintoma, e é assim que desenvolvo meus projetos.</p>
+        <p>Busco uma vaga em desenvolvimento, suporte ou infraestrutura, em uma equipe onde eu possa contribuir com essa base e continuar aprendendo.</p>
+        <ul class="facts">
+          <li>Vespasiano, MG, com acesso a BH e região</li>
+          <li>Mais de 3 anos em suporte e redes</li>
+          <li>Português nativo e inglês intermediário</li>
+        </ul>
       </div>
-      <div>
-        <h3 class="col-title">Formação</h3>
-        <ol class="time">
-          <li class="reveal">
-            <small>2025 — Atual</small>
-            <h4>Sistemas de Informação <span>· PUC Minas</span></h4>
-            <p>Bacharelado, Belo Horizonte.</p>
-          </li>
-          <li class="reveal">
-            <small>2022 — 2024</small>
-            <h4>Técnico em Informática <span>· Cotemig</span></h4>
-            <p>Ensino médio técnico, Belo Horizonte.</p>
-          </li>
-        </ol>
-      </div>
+      <dl class="skills" id="skills">
+        <div><dt>Desenvolvimento web</dt><dd><ul class="tech">
+<li>JavaScript</li>
+<li>TypeScript</li>
+<li>React</li>
+<li>HTML</li>
+<li>CSS</li>
+<li>APIs REST</li>
+</ul></dd></div>
+        <div><dt>Back-end e dados</dt><dd><ul class="tech">
+<li>C#</li>
+<li>ASP.NET Core</li>
+<li>Node.js</li>
+<li>Python</li>
+<li>SQL</li>
+<li>PostgreSQL</li>
+<li>Supabase</li>
+<li>Firebase</li>
+</ul></dd></div>
+        <div><dt>Redes e infraestrutura</dt><dd><ul class="tech">
+<li>Redes IP</li>
+<li>DHCP</li>
+<li>Diagnóstico de rede</li>
+<li>Hardware</li>
+<li>Windows</li>
+</ul></dd></div>
+        <div><dt>Suporte e ferramentas</dt><dd><ul class="tech">
+<li>Suporte N1 e N2</li>
+<li>Git e GitHub</li>
+<li>Vercel</li>
+<li>Pacote Office</li>
+<li>Manutenção de PCs</li>
+</ul></dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section id="contato">
+<section id="trajetoria">
   <div class="wrap">
-    <div class="contact">
-      <div class="contact-text reveal">
-        <span class="eyebrow">05 · Contato</span>
-        <h2>Vamos conversar?</h2>
-        <p>Estou aberto a oportunidades de estágio e trabalho em desenvolvimento, suporte e infraestrutura. Mande uma mensagem pelo formulário ou use o canal que preferir.</p>
-        <ul class="channels">
-          <li><span>E-mail</span><a href="mailto:gustavofortini.tech@gmail.com">gustavofortini.tech@gmail.com</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/gustavo-fortini-9637a044a" target="_blank" rel="noopener">gustavo-fortini</a></li>
-          <li><span>WhatsApp</span><a href="https://wa.me/5531988695607" target="_blank" rel="noopener">(31) 98869-5607</a></li>
-          <li><span>GitHub</span><a href="https://github.com/gustavoftn" target="_blank" rel="noopener">gustavoftn</a></li>
-        </ul>
+    <h2>Trajetória</h2>
+    <p class="sub">Trabalho com redes desde o ensino técnico e concilio o emprego com a faculdade.</p>
+    <ol class="jobs" id="jobs">
+      <li class="job w-blue" data-from="2025-03">
+        <div class="job-text">
+          <h3>Técnico de Informática</h3>
+          <p class="job-org">VS Digitação</p>
+          <p class="job-when">Mar 2025 até hoje</p>
+        </div>
+        <div class="job-side">
+          <div class="track" aria-hidden="true"><i></i></div>
+          <p>Atendo os usuários da empresa em hardware, software e rede: investigo a causa da falha, resolvo e mantenho os equipamentos funcionando.</p>
+        </div>
+      </li>
+      <li class="job w-orange" data-from="2025-01">
+        <div class="job-text">
+          <h3>Sistemas de Informação</h3>
+          <p class="job-org">PUC Minas</p>
+          <p class="job-when">Jan 2025 até hoje</p>
+        </div>
+        <div class="job-side">
+          <div class="track" aria-hidden="true"><i></i></div>
+          <p>Bacharelado em andamento, em Belo Horizonte.</p>
+        </div>
+      </li>
+      <li class="job w-green" data-from="2023-06" data-to="2025-02">
+        <div class="job-text">
+          <h3>Gerente de Redes</h3>
+          <p class="job-org">Inetvip Telecom</p>
+          <p class="job-when">Jun 2023 a fev 2025</p>
+        </div>
+        <div class="job-side">
+          <div class="track" aria-hidden="true"><i></i></div>
+          <p>Mapeei a rede, validei problemas na parte interna e resolvi falhas e conflitos na infraestrutura.</p>
+        </div>
+      </li>
+      <li class="job w-brown" data-from="2022-02" data-to="2024-12">
+        <div class="job-text">
+          <h3>Técnico em Informática</h3>
+          <p class="job-org">Cotemig</p>
+          <p class="job-when">Fev 2022 a dez 2024</p>
+        </div>
+        <div class="job-side">
+          <div class="track" aria-hidden="true"><i></i></div>
+          <p>Ensino médio técnico, em Belo Horizonte.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="contato" class="blue">
+  <div class="wrap contact">
+    <div class="contact-text">
+      <h2>Vamos conversar?</h2>
+      <p>Estou aberto a oportunidades de estágio e trabalho em desenvolvimento, suporte e infraestrutura.</p>
+      <p class="mail"><a href="mailto:gustavofortini.tech@gmail.com">gustavofortini.tech@gmail.com</a></p>
+      <div class="btns">
+        <button class="btn" type="button" id="copy-mail">Copiar e-mail</button>
+        <a class="btn" href="https://wa.me/5531988695607" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.linkedin.com/in/gustavo-fortini-9637a044a" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="Curriculo-Gustavo-Fortini.pdf" data-cv>Ver currículo</a>
       </div>
-      <form class="contact-form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    </div>
+    <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="feed6633-7b95-4b9c-8362-2776b3f87fc3">
         <input type="hidden" name="subject" value="Nova mensagem pelo portfólio">
         <input type="hidden" name="from_name" value="Portfólio Gustavo Fortini">
@@ -281,15 +368,14 @@
         <button class="btn primary" type="submit">Enviar mensagem</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
-    </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="blue">
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Gustavo Fortini</span>
-    <a href="#home">Voltar ao topo ↑</a>
+    <a href="#home">Voltar ao topo</a>
   </div>
 </footer>
 
@@ -297,16 +383,15 @@
   <div class="modal-inner">
     <button class="modal-close" type="button" data-close aria-label="Fechar">×</button>
     <div class="gallery">
-      <figure class="gallery-main"><img id="modal-img" alt=""><figcaption id="modal-cap"></figcaption></figure>
+      <figure class="gallery-main"><div class="gallery-view"><img id="modal-img" alt=""><button type="button" class="step prev" id="modal-prev" aria-label="Imagem anterior">‹</button><button type="button" class="step next" id="modal-next" aria-label="Próxima imagem">›</button></div><figcaption id="modal-cap"></figcaption></figure>
       <div class="gallery-thumbs" id="modal-thumbs"></div>
     </div>
     <div class="modal-body">
-      <span class="eyebrow" id="modal-kicker"></span>
       <h3 id="modal-title"></h3>
       <p id="modal-desc"></p>
       <h4>O que eu construí</h4>
       <ul id="modal-points"></ul>
-      <ul class="chips" id="modal-tech"></ul>
+      <ul class="tech" id="modal-tech"></ul>
       <div class="btns" id="modal-links"></div>
     </div>
   </div>
@@ -316,13 +401,12 @@
   <div class="cv-bar">
     <h3 id="cv-title">Currículo</h3>
     <div class="cv-actions">
-      <a class="btn primary" href="Curriculo-Gustavo-Fortini.pdf" download>Baixar PDF <span aria-hidden="true">↓</span></a>
+      <a class="btn primary" href="Curriculo-Gustavo-Fortini.pdf" download>Baixar PDF</a>
       <button class="modal-close" type="button" data-close aria-label="Fechar">×</button>
     </div>
   </div>
   <div class="cv-pages">
-    <img src="assets/curriculo/pagina-1.webp" alt="Currículo de Gustavo Fortini, página 1" loading="lazy" width="1240" height="1754">
-    <img src="assets/curriculo/pagina-2.webp" alt="Currículo de Gustavo Fortini, página 2" loading="lazy" width="1240" height="1754">
+    <img src="assets/curriculo/pagina-1.webp" alt="Currículo de Gustavo Fortini" loading="lazy" width="1241" height="1755">
   </div>
 </dialog>
 

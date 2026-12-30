@@ -10,7 +10,7 @@
     root.setAttribute('data-theme', t);
     try { localStorage.setItem('theme', t); } catch(e){}
   }
-  if (!root.getAttribute('data-theme')) applyTheme('dark');
+  if (!root.getAttribute('data-theme')) applyTheme('light');
   themeBtn.addEventListener('click', function(){
     applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
   });
@@ -58,7 +58,7 @@
       x[0].setAttribute(x[1], l === 'en' ? EN[pt] : pt);
     });
     root.setAttribute('lang', l === 'en' ? 'en' : 'pt-BR');
-    document.title = T('Gustavo Fortini · Sistemas de Informação e Suporte de TI', 'Gustavo Fortini · Information Systems and IT Support');
+    document.title = T('Gustavo Fortini | Suporte de TI e desenvolvimento web', 'Gustavo Fortini | IT support and web development');
     if (langBtn) {
       langBtn.textContent = l === 'en' ? 'PT' : 'EN';
       langBtn.setAttribute('lang', l === 'en' ? 'pt-BR' : 'en');
@@ -112,49 +112,47 @@
     requestAnimationFrame(step);
   }
 
-  // --- Efeito de digitação ---
-  var typedEl = document.getElementById('typed-role');
-  var PHRASES = {
-    pt: ['Estudante de Sistemas de Informação', 'Técnico de Informática', 'Suporte, redes e infraestrutura', 'Desenvolvimento web'],
-    en: ['Information Systems student', 'IT Technician', 'Support, networking and infrastructure', 'Web development']
-  };
-  var phrases = PHRASES[lang];
-  langListeners.push(function(){ phrases = PHRASES[lang]; if (typedEl) typedEl.textContent = phrases[0]; pIdx = 0; cIdx = phrases[0].length; deleting = true; });
-  var pIdx = 0, cIdx = phrases[0].length, deleting = true;
-  if (typedEl && !reduceMotion) {
-    var delay = 2200;
-    var type = function(){
-      var cur = phrases[pIdx];
-      if (deleting) {
-        typedEl.textContent = cur.slice(0, --cIdx);
-        delay = 30;
-        if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; delay = 350; }
-      } else {
-        cur = phrases[pIdx];
-        typedEl.textContent = cur.slice(0, ++cIdx);
-        delay = 55 + Math.random() * 40;
-        if (cIdx === cur.length) { deleting = true; delay = 2200; }
+  // --- Menu no celular ---
+  var menuBtn = document.getElementById('menu-btn');
+  var menu = document.getElementById('menu');
+  var setMenu = function(open){ menuBtn.setAttribute('aria-expanded', open); menu.classList.toggle('open', open); };
+  menuBtn.addEventListener('click', function(){ setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  });
+
+  // --- Linha do tempo: a posição de cada fio sai das datas, e "até hoje" acompanha o mês atual ---
+  var jobs = document.getElementById('jobs');
+  if (jobs) {
+    var START = 2022, today = new Date();
+    var month = function(v){ var p = v.split('-'); return (p[0] - START) * 12 + (p[1] - 1); };
+    var now = (today.getFullYear() - START) * 12 + today.getMonth() + 1;
+    jobs.querySelectorAll('.job').forEach(function(li){
+      var from = month(li.getAttribute('data-from')), to = li.getAttribute('data-to');
+      var end = to ? month(to) + 1 : now, track = li.querySelector('.track');
+      track.style.setProperty('--from', from / now * 100 + '%');
+      track.style.setProperty('--size', (end - from) / now * 100 + '%');
+      for (var y = START; (y - START) * 12 < now - 3; y++) {
+        var s = document.createElement('span');
+        s.textContent = y; s.style.left = (y - START) * 12 / now * 100 + '%';
+        track.appendChild(s);
       }
-      setTimeout(type, delay);
-    };
-    setTimeout(type, delay);
+    });
   }
 
-  // --- Revelar ao rolar ---
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(function(el, i){
-      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      el.style.transitionDelay = Math.min(sib, 4) * 70 + 'ms';
-      io.observe(el);
+  // --- Copiar e-mail ---
+  var copyBtn = document.getElementById('copy-mail');
+  if (copyBtn) {
+    if (!navigator.clipboard) copyBtn.hidden = true;
+    var copyLabel = function(){ copyBtn.textContent = T('Copiar e-mail', 'Copy email'); };
+    copyBtn.addEventListener('click', function(){
+      navigator.clipboard.writeText('gustavofortini.tech@gmail.com').then(function(){
+        copyBtn.textContent = T('E-mail copiado', 'Email copied');
+      }, function(){
+        copyBtn.textContent = T('Não deu para copiar', "Couldn't copy");
+      }).then(function(){ setTimeout(copyLabel, 2500); });
     });
-  } else {
-    reveals.forEach(function(el){ el.classList.add('visible'); });
   }
 
   // --- Cabeçalho, link ativo e botão de voltar ao topo ---
@@ -177,8 +175,111 @@
 
   // --- Detalhes dos projetos (modal com galeria) ---
   var PROJECTS = {
+    chamados: {
+      title: 'Chamados de TI',
+      desc: 'Sistema de help desk para abrir, atender e acompanhar chamados de suporte, com três perfis: usuário, técnico e gestor. As pessoas e os chamados das imagens são fictícios.',
+      points: [
+        'Fila ordenada por urgência, com filtros por status, prioridade e nível. O prazo depende da prioridade, de 4 a 72 horas.',
+        'O técnico assume, comenta, escala do N1 para o N2 e resolve. Cada passo fica no histórico do chamado.',
+        'Se dois técnicos mexem no mesmo chamado, o segundo recebe um aviso em vez de apagar o trabalho do primeiro.',
+        'Painel do gestor com atrasos, chamados resolvidos no prazo e tempo médio por técnico.',
+        '30 testes automáticos cobrem regras, login, permissões e prazos.'
+      ],
+      tech: ['C#', 'ASP.NET Core', 'Entity Framework Core', 'SQLite', 'React', 'TypeScript', 'JWT'],
+      links: [{ label: 'Ver código', label_en: 'View code', href: 'https://github.com/gustavoftn/sistema-de-chamado', primary: true }],
+      en: {
+        title: 'IT Help Desk',
+        desc: 'Help desk system to open, handle and track support tickets, with three roles: user, technician and manager. The people and tickets in the screenshots are fictional, and the interface is in Portuguese.',
+        points: [
+          'Queue sorted by urgency, with filters by status, priority and tier. The deadline depends on the priority, from 4 to 72 hours.',
+          'Technicians take a ticket, comment, escalate it from tier 1 to tier 2 and resolve it. Every step is kept in the ticket history.',
+          "If two technicians change the same ticket, the second one gets a warning instead of overwriting the first one's work.",
+          'Manager dashboard with overdue tickets, on-time resolutions and average time per technician.',
+          '30 automated tests cover rules, sign-in, permissions and deadlines.'
+        ],
+        tech: ['C#', 'ASP.NET Core', 'Entity Framework Core', 'SQLite', 'React', 'TypeScript', 'JWT'],
+        caps: ['Ticket queue, most urgent first', 'Ticket details with history and deadline', 'Manager dashboard', 'Opening a ticket']
+      },
+      images: [
+        ['chamados/fila.webp', 'Fila de chamados, os mais urgentes primeiro'],
+        ['chamados/detalhe.webp', 'Detalhe do chamado com histórico e prazo'],
+        ['chamados/painel.webp', 'Painel do gestor'],
+        ['chamados/novo.webp', 'Abertura de um chamado']
+      ]
+    },
+    arquiba: {
+      title: 'Arquiba',
+      desc: 'Rede social para quem acompanha futebol. O torcedor escolhe um dos 24 clubes da Série A de 2026 ou 2027, vê jogos, tabela e desempenho e participa das partidas com a torcida.',
+      points: [
+        'Página de cada partida com nota de 1 a 10, craque do jogo, comentários e o torcidômetro, que mostra para que lado a torcida pende.',
+        'Feed, rankings, perfis para seguir e uma retrospectiva do ano de cada torcedor.',
+        'Calendário, jogos, tabela e desempenho do clube com dados da ESPN.',
+        'Login com sessão em cookie HttpOnly. O navegador nunca acessa o banco direto: tudo passa pela API.',
+        'Denúncia de comentários com moderação, avisos de jogo no celular e temas claro e escuro.'
+      ],
+      tech: ['JavaScript', 'Node.js', 'PostgreSQL', 'Neon', 'API REST', 'PWA', 'Vercel'],
+      links: [
+        { label: 'Abrir site', label_en: 'Open site', href: 'https://arquiba.vercel.app/', primary: true },
+        { label: 'Ver código', label_en: 'View code', href: 'https://github.com/gustavoftn/arquiba' }
+      ],
+      en: {
+        title: 'Arquiba',
+        desc: 'Social network for football fans. You pick one of the 24 clubs from the 2026 or 2027 Brazilian top flight, follow matches, standings and performance, and join in with other fans.',
+        points: [
+          'A page for each match with a 1 to 10 rating, player of the match, comments and a meter showing which side the fans are on.',
+          'Feed, rankings, profiles to follow and a year in review for each fan.',
+          'Club calendar, matches, standings and performance with ESPN data.',
+          'Sign-in with an HttpOnly session cookie. The browser never reaches the database directly: everything goes through the API.',
+          'Comment reporting with moderation, match alerts on your phone and light and dark themes.'
+        ],
+        tech: ['JavaScript', 'Node.js', 'PostgreSQL', 'Neon', 'REST API', 'PWA', 'Vercel'],
+        caps: ["Club home with the next match", 'Match page with rating and comments', 'Upcoming matches', 'League table', 'Club performance by competition', 'Choosing a club']
+      },
+      images: [
+        ['arquiba/inicio.webp', 'Central do time com o próximo jogo'],
+        ['arquiba/jogo.webp', 'Página da partida com nota e comentários'],
+        ['arquiba/partidas.webp', 'Próximas partidas'],
+        ['arquiba/tabela.webp', 'Tabela do campeonato'],
+        ['arquiba/desempenho.webp', 'Desempenho do clube por competição'],
+        ['arquiba/clubes.webp', 'Escolha do clube']
+      ]
+    },
+    outfit: {
+      title: 'Outfit',
+      desc: 'Guarda-roupa digital: você fotografa suas roupas, o app recorta o fundo e monta looks com as peças. As imagens usam peças de exemplo desenhadas.',
+      points: [
+        'Recorte de fundo com IA rodando no próprio navegador. As fotos não são enviadas para nenhum serviço de recorte.',
+        'Montagem do look peça por peça, sorteio com filtro de clima e ocasião e looks salvos.',
+        'Uma colagem com várias roupas é separada em itens, com categoria sugerida automaticamente.',
+        'Planejamento da semana com previsão do tempo e registro do que foi usado.',
+        'Cada conta só acessa os próprios dados, com regras aplicadas no banco. Sem internet, dá para consultar a última cópia.'
+      ],
+      tech: ['JavaScript', 'Vite', 'ONNX Runtime Web', 'MediaPipe', 'PostgreSQL', 'Neon', 'PWA'],
+      links: [
+        { label: 'Abrir site', label_en: 'Open site', href: 'https://outfit-xi-amber.vercel.app', primary: true },
+        { label: 'Ver código', label_en: 'View code', href: 'https://github.com/gustavoftn/outfit' }
+      ],
+      en: {
+        title: 'Outfit',
+        desc: 'Digital wardrobe: you photograph your clothes, the app removes the background and you build outfits from the pieces. The screenshots use drawn sample items.',
+        points: [
+          'AI background removal running in the browser. Photos are not sent to any background-removal service.',
+          'Outfit builder piece by piece, shuffle with weather and occasion filters, and saved outfits.',
+          'A collage with several clothes is split into items, with a suggested category for each.',
+          'Weekly planner with weather forecast and a log of what you wore.',
+          'Each account can only reach its own data, enforced by database rules. Offline, you can still browse the last copy.'
+        ],
+        tech: ['JavaScript', 'Vite', 'ONNX Runtime Web', 'MediaPipe', 'PostgreSQL', 'Neon', 'PWA'],
+        caps: ['Building an outfit', 'Wardrobe with filters', 'Saved outfits', 'Weekly planner']
+      },
+      images: [
+        ['outfit/montar.webp', 'Montagem de um look'],
+        ['outfit/roupas.webp', 'Guarda-roupa com filtros'],
+        ['outfit/looks.webp', 'Looks salvos'],
+        ['outfit/semana.webp', 'Planejamento da semana']
+      ]
+    },
     notafacil: {
-      kicker: 'Vida acadêmica',
       title: 'Nota Fácil',
       desc: 'Aplicação web para estudantes de instituições que usam o Canvas. Busca notas, provas e entregas direto da API do Canvas e mostra em que pé está cada matéria. As imagens usam um aluno fictício.',
       points: [
@@ -193,7 +294,6 @@
         { label: 'Ver código', label_en: 'View code', href: 'https://github.com/gustavoftn/Nota-Facil' }
       ],
       en: {
-        kicker: 'Student life',
         title: 'Nota Fácil',
         desc: 'Web app for students at institutions that use Canvas. It pulls grades, exams and assignments from the Canvas API and shows where each course stands. The screenshots use a fictional student.',
         points: [
@@ -214,28 +314,26 @@
       ]
     },
     odontologico: {
-      kicker: 'Gestão clínica e saúde',
       title: 'Sistema Odontológico',
-      desc: 'Sistema web desenvolvido para otimizar a rotina de consultórios odontológicos. Reúne controle de pacientes, agenda inteligente, prontuário eletrônico com evolução clínica e relatórios de produtividade por profissional.',
+      desc: 'Sistema web para a rotina de um consultório, feito em grupo no curso de Sistemas de Informação da PUC Minas. Reúne controle de pacientes, agenda inteligente, prontuário eletrônico com evolução clínica e relatórios de produtividade por profissional.',
       points: [
         'Dashboard operacional com contagem de pacientes ativos, consultas do dia, agendamentos futuros e atendimentos realizados no mês.',
         'Fluxo de agendamento em duas etapas (Paciente → Data e Horário) com bloqueio automático de horários já ocupados por profissional e duração.',
         'Prontuário eletrônico completo com dados cadastrais, abas de evolução clínica e consultas, além de opção de impressão.',
         'Histórico de atendimentos com filtros avançados, alerta de consultas sem evolução registrada e relatórios gerenciais com taxa de cancelamento por dentista.'
       ],
-      tech: ['JavaScript', 'HTML', 'CSS', 'Autenticação', 'Vercel'],
+      tech: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vercel'],
       links: [],
       en: {
-        kicker: 'Clinic & healthcare management',
         title: 'Dental Clinic System',
-        desc: 'Web application built to streamline daily workflows in dental clinics. Combines patient management, smart scheduling, electronic health records with clinical progress, and productivity reports per dentist.',
+        desc: 'Web application for the daily routine of a dental clinic, built as a group project in the Information Systems program at PUC Minas. Combines patient management, smart scheduling, electronic health records with clinical progress, and productivity reports per dentist.',
         points: [
           'Operational dashboard displaying active patients, today’s appointments, upcoming schedules, and monthly completed procedures.',
           'Two-step booking workflow (Patient → Date & Time) with automatic time-slot blocking based on practitioner availability and duration.',
           'Electronic health record featuring personal details, clinical notes, appointment history, and print-ready layout.',
           'Appointment audit log with filters, missing-notes alerts, and management reports tracking cancellation rates and performance per practitioner.'
         ],
-        tech: ['JavaScript', 'HTML', 'CSS', 'Authentication', 'Vercel'],
+        tech: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vercel'],
         caps: [
           'Operational dashboard and upcoming appointments',
           'Two-step appointment booking with slot availability',
@@ -253,8 +351,7 @@
       ]
     },
     brasileirao: {
-      kicker: 'Dados e visualização',
-      title: 'Dashboard Brasileirão',
+      title: 'BRstats',
       desc: 'Painel de análise do Campeonato Brasileiro Série A feito em JavaScript puro, sem frameworks. Consome a API pública da ESPN e transforma os resultados em classificação, partidas, estatísticas e gráficos que se atualizam sozinhos, com temporadas desde 2021.',
       points: [
         'Classificação calculada a partir dos resultados, com os critérios de desempate da CBF, recortes de mandante e visitante e zonas de Libertadores e rebaixamento.',
@@ -265,8 +362,7 @@
       tech: ['JavaScript', 'API REST', 'Chart.js', 'HTML', 'CSS', 'Vercel'],
       links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://brstats.vercel.app/#visao-geral', primary: true }],
       en: {
-        kicker: 'Data and visualization',
-        title: 'Brasileirão Dashboard',
+        title: 'BRstats',
         desc: "Analytics dashboard for Brazil's Série A football league, built in plain JavaScript with no frameworks. It consumes ESPN's public API and turns the results into standings, matches, stats and charts that update on their own, with seasons going back to 2021.",
         points: [
           "Standings computed from match results using the Brazilian federation's tie-breaker rules, with home and away splits and continental and relegation zones.",
@@ -288,34 +384,35 @@
       ]
     },
     galoday: {
-      kicker: 'Calendário e dados',
       title: 'Galoday',
       desc: 'Agenda completa do Atlético-MG: todos os jogos da temporada (Brasileirão, Copa do Brasil, Sul-Americana e Campeonato Mineiro) em um calendário mensal, com resultados, escalações e desempenho em cada competição. Pode ser instalado como app no celular.',
       points: [
         'Ingresso do próximo jogo com contagem regressiva, data, horário e local, além dos últimos 5 resultados e da posição no Brasileirão.',
         'Detalhe de cada jogo com placar, autores dos gols, local e escalação desenhada no campo, com reservas e substituições.',
         'Classificação do Brasileirão com simulador da rodada: preencha os placares e veja a tabela mudar.',
+        'Elenco com artilheiros, assistências e jogos do ano, além de número, idade e nacionalidade de cada jogador.',
         'Aproveitamento geral, em casa, fora e por competição, tema claro e escuro, avisos dos jogos no celular e app instalável (PWA).'
       ],
       tech: ['JavaScript', 'API REST', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
       links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://galoday.vercel.app/', primary: true }],
       en: {
-        kicker: 'Calendar and data',
         title: 'Galoday',
         desc: 'Full schedule for Atlético-MG: every match of the season (Brazilian league, Brazilian Cup, Copa Sudamericana and the state championship) in a monthly calendar, with results, lineups and performance in each competition. It can be installed as an app on your phone.',
         points: [
           'Next-match ticket with a countdown, date, time and venue, plus the last 5 results and the current league position.',
           'Match details with score, goal scorers, venue and the lineup drawn on the pitch, including substitutes and substitutions.',
           'League table with a round simulator: fill in the scores and watch the table change.',
+          "Squad page with the year's goals, assists and appearances, plus each player's number, age and nationality.",
           'Overall, home, away and per-competition win rate, light and dark themes, match alerts on your phone and an installable app (PWA).'
         ],
         tech: ['JavaScript', 'REST API', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
-        caps: ['Next-match ticket and season summary', 'Monthly match calendar', 'Match details with lineup', 'Chronological match list', 'League table with round simulator', 'Win rate per competition']
+        caps: ['Next-match ticket and season summary', 'Monthly match calendar', 'Match details with lineup', 'Squad with the leaders of the year', 'Chronological match list', 'League table with round simulator', 'Win rate per competition']
       },
       images: [
         ['galoday/inicio.webp', 'Ingresso do próximo jogo e resumo da temporada'],
         ['galoday/calendario.webp', 'Calendário mensal de jogos'],
         ['galoday/escalacao.webp', 'Detalhe do jogo com escalação'],
+        ['galoday/elenco.webp', 'Elenco com os destaques do ano'],
         ['galoday/lista.webp', 'Lista de jogos em ordem cronológica'],
         ['galoday/classificacao.webp', 'Classificação do Brasileirão com simulador da rodada'],
         ['galoday/aproveitamento.webp', 'Aproveitamento por competição']
@@ -327,7 +424,9 @@
   if (modal && typeof modal.showModal === 'function') {
     var $ = function(id){ return document.getElementById(id); };
     var cap = function(p, i){ return lang === 'en' ? p.en.caps[i] : p.images[i][1]; };
+    var shown = null, shownIdx = 0;
     var showImage = function(p, i){
+      shown = p; shownIdx = i;
       var img = p.images[i];
       $('modal-img').src = 'assets/projetos/' + img[0];
       $('modal-img').alt = cap(p, i);
@@ -337,7 +436,6 @@
     var openProject = function(key){
       var p = PROJECTS[key]; if (!p) return;
       var c = lang === 'en' ? p.en : p;
-      $('modal-kicker').textContent = c.kicker;
       $('modal-title').textContent = c.title;
       $('modal-desc').textContent = c.desc;
       $('modal-points').innerHTML = '';
@@ -349,7 +447,7 @@
         var a = document.createElement('a');
         a.className = 'btn' + (l.primary ? ' primary' : '');
         a.href = l.href; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = (lang === 'en' ? l.label_en : l.label) + ' ↗';
+        a.textContent = (lang === 'en' ? l.label_en : l.label);
         $('modal-links').appendChild(a);
       });
       $('modal-thumbs').innerHTML = '';
@@ -366,6 +464,13 @@
       document.body.classList.add('modal-open');
       modal.scrollTop = 0;
     };
+    var stepImage = function(d){ if (shown) showImage(shown, (shownIdx + d + shown.images.length) % shown.images.length); };
+    $('modal-prev').addEventListener('click', function(){ stepImage(-1); });
+    $('modal-next').addEventListener('click', function(){ stepImage(1); });
+    modal.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft') stepImage(-1);
+      if (e.key === 'ArrowRight') stepImage(1);
+    });
     document.querySelectorAll('[data-open]').forEach(function(el){
       el.addEventListener('click', function(){ openProject(el.getAttribute('data-open')); });
     });
@@ -393,7 +498,7 @@
   // --- Repositórios públicos do GitHub ---
   var reposEl = document.getElementById('repos');
   if (reposEl && window.fetch) {
-    var USER = 'gustavoftn', HIDE = ['portifolio-GustavoFortini'];
+    var USER = 'gustavoftn', HIDE = ['portifolio-GustavoFortini', 'gustavoftn'];
     var lastRepos = null;
     var renderRepos = function(list){
       lastRepos = list;
@@ -404,13 +509,13 @@
         var a = document.createElement('a');
         a.className = 'repo'; a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
         var b = document.createElement('b'); b.textContent = r.name;
-        var p = document.createElement('p'); p.textContent = r.description || T('Sem descrição.', 'No description.');
+        var p = document.createElement('p'); p.textContent = r.description || '';
         var meta = document.createElement('div'); meta.className = 'repo-meta';
         if (r.language) { var l = document.createElement('span'); l.className = 'lang'; l.textContent = r.language; meta.appendChild(l); }
         var d = document.createElement('span');
         d.textContent = T('Atualizado em ', 'Updated ') + new Date(r.pushed_at).toLocaleDateString(T('pt-BR', 'en-US'), { month: 'short', year: 'numeric' });
         meta.appendChild(d);
-        a.appendChild(b); a.appendChild(p); a.appendChild(meta);
+        a.appendChild(b); if (r.description) a.appendChild(p); a.appendChild(meta);
         reposEl.appendChild(a);
       });
     };
@@ -426,11 +531,11 @@
         renderRepos(slim);
       })
       .catch(function(){
-        reposEl.innerHTML = '<p class="repos-empty">' + T('Não foi possível carregar agora.', "Couldn't load right now.") + ' <a class="lnk" href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">' + T('Ver no GitHub', 'View on GitHub') + ' ↗</a></p>';
+        reposEl.innerHTML = '<p class="repos-empty">' + T('Não foi possível carregar agora.', "Couldn't load right now.") + ' <a class="lnk" href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">' + T('Ver no GitHub', 'View on GitHub') + '</a></p>';
       });
   }
 
-  // --- Formulário de contato (FormSubmit, sem servidor) ---
+  // --- Formulário de contato (Web3Forms, sem servidor) ---
   var form = document.getElementById('contact-form');
   if (form && window.fetch) {
     var status = document.getElementById('form-status');
