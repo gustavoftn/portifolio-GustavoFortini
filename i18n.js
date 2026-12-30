@@ -12,24 +12,14 @@ window.I18N_EN = {
 
   // Abertura
   'Disponível para trabalho': 'Open to work',
-  'Ver projetos': 'See projects',
   'Ver currículo': 'View résumé',
   'Redes': 'Social',
   'Técnico de Informática': 'IT Technician',
-  'Início': 'Home',
   'Crio sistemas e dou suporte a quem usa. Sou técnico de informática, estudo Sistemas de Informação na PUC Minas e desenvolvo aplicações web.':
     "I build systems and support the people who use them. I'm an IT technician, I study Information Systems at PUC Minas, in Brazil, and I develop web apps.",
   'Falar comigo': 'Get in touch',
 
   // Projetos
-  'Histórico do atendimento, com comentários e escalonamento para o N2': 'Ticket history, with comments and escalation to tier 2',
-  'Painel do gestor com atrasos, prazos e desempenho por técnico': 'Manager dashboard with overdue tickets, deadlines and performance per technician',
-  'Quanto falta para passar em cada matéria': 'What is left to pass each course',
-  'Plano de formatura, semestre a semestre': 'Graduation plan, semester by semester',
-  'Página da partida, com nota e conversa da torcida': 'Match page, with ratings and fan chat',
-  'Desempenho do clube em cada competição': 'Club performance in each competition',
-  'Notas e provas do Canvas': 'Canvas grades and exams',
-  'Rede social de futebol': 'Football social network',
   'Estatísticas do Brasileirão': 'Brazilian league stats',
   'Agenda do Atlético-MG': 'Atlético-MG schedule',
   'Guarda-roupa digital': 'Digital wardrobe',
@@ -49,23 +39,13 @@ window.I18N_EN = {
     'Social network for football fans. You pick one of 24 clubs, follow matches and standings, rate games, comment and follow other fans.',
   'Ver detalhes: BRstats': 'View details: BRstats',
   'Visão geral da temporada no BRstats': 'Season overview on BRstats',
-  'Painel do Brasileirão com classificação, todas as partidas, estatísticas, comparador de clubes e desempenho rodada a rodada, com temporadas desde 2021.':
-    "Dashboard for Brazil's top football league with standings, every match, stats, a club comparison tool and round-by-round performance, with seasons since 2021.",
   'Ver detalhes: Galoday': 'View details: Galoday',
   'Tela inicial do Galoday com o ingresso do próximo jogo': 'Galoday home screen with the next-match ticket',
-  'Agenda do Atlético-MG com calendário, escalações, elenco, simulador da rodada e aviso dos jogos no celular.':
-    'Atlético-MG schedule with a calendar, lineups, squad, round simulator and match alerts on your phone.',
   'Ver detalhes: Outfit': 'View details: Outfit',
   'Tela do Outfit para montar um look trocando cada peça': 'Outfit screen for building a look by swapping each piece',
-  'Guarda-roupa digital para montar looks e planejar a semana. O recorte do fundo das fotos é feito por IA no próprio navegador, sem enviar a imagem para nenhum serviço de recorte.':
-    'Digital wardrobe to build outfits and plan the week. AI removes the photo background right in the browser, without sending the image to any background-removal service.',
-  'IA no navegador': 'In-browser AI',
   'Sistema Odontológico': 'Dental Clinic System',
   'Ver detalhes: Sistema Odontológico': 'View details: Dental Clinic System',
   'Tela de dashboard do Sistema Odontológico': 'Dental Clinic System dashboard screen',
-  'Projeto acadêmico em grupo para a rotina de um consultório: agenda, pacientes, prontuário eletrônico e relatórios por profissional.':
-    'University group project for the daily routine of a dental clinic: scheduling, patients, electronic health records and reports per practitioner.',
-  'API REST': 'REST API',
   'Ver detalhes': 'View details',
   'Abrir site': 'Open site',
   'Ver código': 'View code',
@@ -99,8 +79,6 @@ window.I18N_EN = {
   'Manutenção de PCs': 'PC maintenance',
 
   // Trajetória
-  'Concilio o trabalho em suporte com a faculdade e com os meus projetos.':
-    'I balance my support job with university and my own projects.',
   'Mar 2025 até hoje': 'Mar 2025 to today',
   'Atendo os usuários da empresa em hardware, software e rede: investigo a causa da falha, resolvo e mantenho os equipamentos funcionando.':
     "I support the company's users with hardware, software and networking: I find the cause of each failure, fix it and keep the equipment running.",

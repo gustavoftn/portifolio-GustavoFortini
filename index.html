@@ -6,7 +6,7 @@
 <title>Gustavo Fortini | Suporte de TI e desenvolvimento web</title>
 <meta name="description" content="Portfólio de Gustavo Fortini, técnico de informática e estudante de Sistemas de Informação na PUC Minas. Projetos em C#, React e JavaScript, suporte técnico e redes.">
 <meta name="author" content="Gustavo Fortini">
-<meta name="theme-color" content="#111a33">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://gustavofortini.vercel.app/">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="alternate" hreflang="pt-BR" href="./">
@@ -33,7 +33,7 @@
 
 <header class="top">
   <nav aria-label="Principal">
-    <a class="logo" href="#home" aria-label="Início">GF</a>
+    <a class="logo" href="#home" >Gustavo Fortini</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul id="menu">
       <li><a href="#projetos">Projetos</a></li>
@@ -64,13 +64,15 @@
   </div>
 </div>
 
-<section id="projetos" aria-labelledby="proj-title">
-  <h2 class="wrap" id="proj-title">Projetos</h2>
-  <div class="bands" id="bands">
-    <article class="band featured" id="p-chamados" style="--b:#7fd3c6">
-      <div class="wrap band-head"><h3>Chamados de TI</h3><span class="band-kind">Suporte N1 e N2</span></div>
-      <div class="wrap band-body">
-        <div class="band-text">
+<section id="projetos">
+  <div class="wrap">
+    <h2>Projetos</h2>
+    <article class="project" id="p-chamados">
+      <button class="thumb" type="button" data-open="chamados" aria-label="Ver detalhes: Chamados de TI">
+        <img src="assets/projetos/chamados/fila.webp" alt="Fila de chamados ordenada por urgência, com o prazo de cada um" width="1600" height="900">
+      </button>
+      <div>
+        <h3>Chamados de TI</h3>
         <p>Help desk em C# e React, inspirado na minha rotina de suporte. O chamado entra no N1, pode ser escalado para o N2 e tem prazo conforme a prioridade. O gestor acompanha tudo em um painel.</p>
         <ul class="tech">
 <li>C#</li>
@@ -83,30 +85,14 @@
           <button class="lnk" type="button" data-open="chamados">Ver detalhes</button>
           <a class="lnk" href="https://github.com/gustavoftn/sistema-de-chamado" target="_blank" rel="noopener">Ver código</a>
         </div>
-        </div>
-        <button class="thumb" type="button" data-open="chamados" aria-label="Ver detalhes: Chamados de TI">
-          <img src="assets/projetos/chamados/fila.webp" alt="Fila de chamados ordenada por urgência, com o prazo de cada um" width="1600" height="900">
-        </button>
-      </div>
-      <div class="wrap band-shots">
-        <figure>
-          <figcaption>Histórico do atendimento, com comentários e escalonamento para o N2</figcaption>
-          <button class="thumb" type="button" data-open="chamados" data-shot="1" aria-label="Ver detalhes: Chamados de TI">
-            <img src="assets/projetos/chamados/detalhe.webp" alt="Histórico do atendimento, com comentários e escalonamento para o N2" loading="lazy" width="1600" height="900">
-          </button>
-        </figure>
-        <figure>
-          <figcaption>Painel do gestor com atrasos, prazos e desempenho por técnico</figcaption>
-          <button class="thumb" type="button" data-open="chamados" data-shot="2" aria-label="Ver detalhes: Chamados de TI">
-            <img src="assets/projetos/chamados/painel.webp" alt="Painel do gestor com atrasos, prazos e desempenho por técnico" loading="lazy" width="1600" height="900">
-          </button>
-        </figure>
       </div>
     </article>
-    <article class="band featured" id="p-notafacil" style="--b:#b3c0fb">
-      <div class="wrap band-head"><h3>Nota Fácil</h3><span class="band-kind">Notas e provas do Canvas</span></div>
-      <div class="wrap band-body">
-        <div class="band-text">
+    <article class="project" id="p-notafacil">
+      <button class="thumb" type="button" data-open="notafacil" aria-label="Ver detalhes: Nota Fácil">
+        <img src="assets/projetos/notafacil/painel.webp" alt="Painel do Nota Fácil com as notas por matéria" loading="lazy" width="1600" height="900">
+      </button>
+      <div>
+        <h3>Nota Fácil</h3>
         <p>Reúne notas, provas e entregas do Canvas em um painel, mostra quanto falta para passar em cada matéria e ajuda a planejar os semestres até a formatura.</p>
         <ul class="tech">
 <li>TypeScript</li>
@@ -117,30 +103,14 @@
           <button class="lnk" type="button" data-open="notafacil">Ver detalhes</button>
           <a class="lnk" href="https://notafacil-one.vercel.app/" target="_blank" rel="noopener">Abrir site</a>
         </div>
-        </div>
-        <button class="thumb" type="button" data-open="notafacil" aria-label="Ver detalhes: Nota Fácil">
-          <img src="assets/projetos/notafacil/painel.webp" alt="Painel do Nota Fácil com as notas por matéria" width="1600" height="900">
-        </button>
-      </div>
-      <div class="wrap band-shots">
-        <figure>
-          <figcaption>Quanto falta para passar em cada matéria</figcaption>
-          <button class="thumb" type="button" data-open="notafacil" data-shot="1" aria-label="Ver detalhes: Nota Fácil">
-            <img src="assets/projetos/notafacil/materias.webp" alt="Quanto falta para passar em cada matéria" loading="lazy" width="1600" height="900">
-          </button>
-        </figure>
-        <figure>
-          <figcaption>Plano de formatura, semestre a semestre</figcaption>
-          <button class="thumb" type="button" data-open="notafacil" data-shot="3" aria-label="Ver detalhes: Nota Fácil">
-            <img src="assets/projetos/notafacil/formatura.webp" alt="Plano de formatura, semestre a semestre" loading="lazy" width="1600" height="900">
-          </button>
-        </figure>
       </div>
     </article>
-    <article class="band featured" id="p-arquiba" style="--b:#86d99f">
-      <div class="wrap band-head"><h3>Arquiba</h3><span class="band-kind">Rede social de futebol</span></div>
-      <div class="wrap band-body">
-        <div class="band-text">
+    <article class="project" id="p-arquiba">
+      <button class="thumb" type="button" data-open="arquiba" aria-label="Ver detalhes: Arquiba">
+        <img src="assets/projetos/arquiba/inicio.webp" alt="Tela inicial do Arquiba com o próximo jogo do time" loading="lazy" width="1600" height="900">
+      </button>
+      <div>
+        <h3>Arquiba</h3>
         <p>Rede social para quem acompanha futebol. Você escolhe entre 24 clubes, vê jogos e tabela, dá nota às partidas, comenta e segue outros torcedores.</p>
         <ul class="tech">
 <li>JavaScript</li>
@@ -152,106 +122,53 @@
           <button class="lnk" type="button" data-open="arquiba">Ver detalhes</button>
           <a class="lnk" href="https://arquiba.vercel.app/" target="_blank" rel="noopener">Abrir site</a>
         </div>
-        </div>
-        <button class="thumb" type="button" data-open="arquiba" aria-label="Ver detalhes: Arquiba">
-          <img src="assets/projetos/arquiba/inicio.webp" alt="Tela inicial do Arquiba com o próximo jogo do time" width="1600" height="900">
-        </button>
-      </div>
-      <div class="wrap band-shots">
-        <figure>
-          <figcaption>Página da partida, com nota e conversa da torcida</figcaption>
-          <button class="thumb" type="button" data-open="arquiba" data-shot="1" aria-label="Ver detalhes: Arquiba">
-            <img src="assets/projetos/arquiba/jogo.webp" alt="Página da partida, com nota e conversa da torcida" loading="lazy" width="1600" height="900">
-          </button>
-        </figure>
-        <figure>
-          <figcaption>Desempenho do clube em cada competição</figcaption>
-          <button class="thumb" type="button" data-open="arquiba" data-shot="4" aria-label="Ver detalhes: Arquiba">
-            <img src="assets/projetos/arquiba/desempenho.webp" alt="Desempenho do clube em cada competição" loading="lazy" width="1600" height="900">
-          </button>
-        </figure>
       </div>
     </article>
-    <details class="band" id="p-brasileirao" name="projeto" style="--b:#ff9f87">
-      <summary><span class="wrap band-head"><h3>BRstats</h3><span class="band-kind">Estatísticas do Brasileirão</span><i class="plus" aria-hidden="true"></i></span></summary>
-      <div class="wrap band-body">
-        <div class="band-text">
-        <p>Painel do Brasileirão com classificação, todas as partidas, estatísticas, comparador de clubes e desempenho rodada a rodada, com temporadas desde 2021.</p>
-        <ul class="tech">
-<li>JavaScript</li>
-<li>API REST</li>
-<li>Chart.js</li>
-        </ul>
+    <div class="more">
+      <article id="p-brasileirao">
+        <button class="thumb" type="button" data-open="brasileirao" aria-label="Ver detalhes: BRstats">
+          <img src="assets/projetos/brasileirao/visao-geral.webp" alt="Visão geral da temporada no BRstats" loading="lazy" width="1600" height="900">
+        </button>
+        <h3>BRstats</h3>
+        <p>Estatísticas do Brasileirão</p>
         <div class="project-actions">
           <button class="lnk" type="button" data-open="brasileirao">Ver detalhes</button>
           <a class="lnk" href="https://brstats.vercel.app/#visao-geral" target="_blank" rel="noopener">Abrir site</a>
         </div>
-        </div>
-        <button class="thumb" type="button" data-open="brasileirao" aria-label="Ver detalhes: BRstats">
-          <img src="assets/projetos/brasileirao/visao-geral.webp" alt="Visão geral da temporada no BRstats" loading="lazy" width="1600" height="900">
+      </article>
+      <article id="p-galoday">
+        <button class="thumb" type="button" data-open="galoday" aria-label="Ver detalhes: Galoday">
+          <img src="assets/projetos/galoday/inicio.webp" alt="Tela inicial do Galoday com o ingresso do próximo jogo" loading="lazy" width="1600" height="900">
         </button>
-      </div>
-    </details>
-    <details class="band" id="p-galoday" name="projeto" style="--b:#c5cddb">
-      <summary><span class="wrap band-head"><h3>Galoday</h3><span class="band-kind">Agenda do Atlético-MG</span><i class="plus" aria-hidden="true"></i></span></summary>
-      <div class="wrap band-body">
-        <div class="band-text">
-        <p>Agenda do Atlético-MG com calendário, escalações, elenco, simulador da rodada e aviso dos jogos no celular.</p>
-        <ul class="tech">
-<li>JavaScript</li>
-<li>Supabase</li>
-<li>PWA</li>
-        </ul>
+        <h3>Galoday</h3>
+        <p>Agenda do Atlético-MG</p>
         <div class="project-actions">
           <button class="lnk" type="button" data-open="galoday">Ver detalhes</button>
           <a class="lnk" href="https://galoday.vercel.app/" target="_blank" rel="noopener">Abrir site</a>
         </div>
-        </div>
-        <button class="thumb" type="button" data-open="galoday" aria-label="Ver detalhes: Galoday">
-          <img src="assets/projetos/galoday/inicio.webp" alt="Tela inicial do Galoday com o ingresso do próximo jogo" loading="lazy" width="1600" height="900">
+      </article>
+      <article id="p-outfit">
+        <button class="thumb" type="button" data-open="outfit" aria-label="Ver detalhes: Outfit">
+          <img src="assets/projetos/outfit/montar.webp" alt="Tela do Outfit para montar um look trocando cada peça" loading="lazy" width="1600" height="900">
         </button>
-      </div>
-    </details>
-    <details class="band" id="p-outfit" name="projeto" style="--b:#e8d2a8">
-      <summary><span class="wrap band-head"><h3>Outfit</h3><span class="band-kind">Guarda-roupa digital</span><i class="plus" aria-hidden="true"></i></span></summary>
-      <div class="wrap band-body">
-        <div class="band-text">
-        <p>Guarda-roupa digital para montar looks e planejar a semana. O recorte do fundo das fotos é feito por IA no próprio navegador, sem enviar a imagem para nenhum serviço de recorte.</p>
-        <ul class="tech">
-<li>JavaScript</li>
-<li>Vite</li>
-<li>IA no navegador</li>
-<li>PostgreSQL</li>
-        </ul>
+        <h3>Outfit</h3>
+        <p>Guarda-roupa digital</p>
         <div class="project-actions">
           <button class="lnk" type="button" data-open="outfit">Ver detalhes</button>
           <a class="lnk" href="https://outfit-xi-amber.vercel.app" target="_blank" rel="noopener">Abrir site</a>
         </div>
-        </div>
-        <button class="thumb" type="button" data-open="outfit" aria-label="Ver detalhes: Outfit">
-          <img src="assets/projetos/outfit/montar.webp" alt="Tela do Outfit para montar um look trocando cada peça" loading="lazy" width="1600" height="900">
-        </button>
-      </div>
-    </details>
-    <details class="band" id="p-odontologico" name="projeto" style="--b:#9dd3f8">
-      <summary><span class="wrap band-head"><h3>Sistema Odontológico</h3><span class="band-kind">Gestão de consultório</span><i class="plus" aria-hidden="true"></i></span></summary>
-      <div class="wrap band-body">
-        <div class="band-text">
-        <p>Projeto acadêmico em grupo para a rotina de um consultório: agenda, pacientes, prontuário eletrônico e relatórios por profissional.</p>
-        <ul class="tech">
-<li>Node.js</li>
-<li>Express</li>
-<li>PostgreSQL</li>
-        </ul>
-        <div class="project-actions">
-          <button class="lnk" type="button" data-open="odontologico">Ver detalhes</button>
-        </div>
-        </div>
+      </article>
+      <article id="p-odontologico">
         <button class="thumb" type="button" data-open="odontologico" aria-label="Ver detalhes: Sistema Odontológico">
           <img src="assets/projetos/odontologico/dashboard.webp" alt="Tela de dashboard do Sistema Odontológico" loading="lazy" width="1600" height="900">
         </button>
-      </div>
-    </details>
+        <h3>Sistema Odontológico</h3>
+        <p>Gestão de consultório</p>
+        <div class="project-actions">
+          <button class="lnk" type="button" data-open="odontologico">Ver detalhes</button>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -317,58 +234,50 @@
   </div>
 </section>
 
-<section id="trajetoria" class="deep">
+<section id="trajetoria">
   <div class="wrap">
     <h2>Trajetória</h2>
-    <p class="sub">Concilio o trabalho em suporte com a faculdade e com os meus projetos.</p>
-    <div class="chart">
-      <div class="years" id="years" aria-hidden="true"></div>
-    <ol class="jobs" id="jobs">
-      <li class="job" style="--b:#b3c0fb" data-from="2025-03">
-        <div class="bar" aria-hidden="true"></div>
-        <div class="job-text">
+    <ol class="jobs">
+      <li>
+        <p class="job-when">Mar 2025 até hoje</p>
+        <div>
           <h3>Técnico de Informática</h3>
           <p class="job-org">VS Digitação</p>
-          <p class="job-when">Mar 2025 até hoje</p>
           <p class="job-desc">Atendo os usuários da empresa em hardware, software e rede: investigo a causa da falha, resolvo e mantenho os equipamentos funcionando.</p>
         </div>
       </li>
-      <li class="job" style="--b:#ff9f87" data-from="2025-01">
-        <div class="bar" aria-hidden="true"></div>
-        <div class="job-text">
+      <li>
+        <p class="job-when">Jan 2025 até hoje</p>
+        <div>
           <h3>Sistemas de Informação</h3>
           <p class="job-org">PUC Minas</p>
-          <p class="job-when">Jan 2025 até hoje</p>
           <p class="job-desc">Bacharelado em andamento, em Belo Horizonte.</p>
         </div>
       </li>
-      <li class="job" style="--b:#86d99f" data-from="2023-06" data-to="2025-02">
-        <div class="bar" aria-hidden="true"></div>
-        <div class="job-text">
+      <li>
+        <p class="job-when">Jun 2023 a fev 2025</p>
+        <div>
           <h3>Gerente de Redes</h3>
           <p class="job-org">Inetvip Telecom</p>
-          <p class="job-when">Jun 2023 a fev 2025</p>
           <p class="job-desc">Mapeei a rede, validei problemas na parte interna e resolvi falhas e conflitos na infraestrutura.</p>
         </div>
       </li>
-      <li class="job" style="--b:#e8d2a8" data-from="2022-02" data-to="2024-12">
-        <div class="bar" aria-hidden="true"></div>
-        <div class="job-text">
+      <li>
+        <p class="job-when">Fev 2022 a dez 2024</p>
+        <div>
           <h3>Técnico em Informática</h3>
           <p class="job-org">Cotemig</p>
-          <p class="job-when">Fev 2022 a dez 2024</p>
           <p class="job-desc">Ensino médio técnico, em Belo Horizonte.</p>
         </div>
       </li>
     </ol>
-    </div>
   </div>
 </section>
 
 <section id="github">
   <div class="wrap">
     <div class="repos-head">
-      <h3>Últimos repositórios no GitHub</h3>
+      <h2>Últimos repositórios no GitHub</h2>
       <a class="lnk" href="https://github.com/gustavoftn?tab=repositories" target="_blank" rel="noopener">Ver todos</a>
     </div>
     <div class="repos" id="repos" aria-live="polite">
@@ -377,7 +286,7 @@
   </div>
 </section>
 
-<section id="contato" class="tone">
+<section id="contato">
   <div class="wrap">
     <h2>Vamos conversar?</h2>
     <p class="mail"><a href="mailto:gustavofortini.tech@gmail.com">gustavofortini.tech<wbr>@gmail.com</a></p>
@@ -408,7 +317,7 @@
 </section>
 </main>
 
-<footer class="tone">
+<footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Gustavo Fortini</span>
     <a href="#home">Voltar ao topo</a>
@@ -445,8 +354,6 @@
     <img src="assets/curriculo/pagina-1.webp" alt="Currículo de Gustavo Fortini" loading="lazy" width="1241" height="1755">
   </div>
 </dialog>
-
-<button id="back-top" class="back-top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
 <script src="i18n.js"></script>
 <script src="app.js"></script>

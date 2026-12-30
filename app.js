@@ -79,46 +79,6 @@
     if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
   });
 
-  // --- Projetos: abrir uma faixa fecha a outra, sem tirar do lugar a que foi clicada ---
-  var bands = Array.prototype.slice.call(document.querySelectorAll('details.band'));
-  bands.forEach(function(band){
-    var head = band.querySelector('summary');
-    head.addEventListener('click', function(e){
-      e.preventDefault();
-      var before = head.getBoundingClientRect().top, opening = !band.open;
-      bands.forEach(function(b){ b.open = b === band && opening; });
-      window.scrollBy({ top: head.getBoundingClientRect().top - before, behavior: 'instant' });
-      if (opening && !reduceMotion && band.animate) {
-        band.querySelector('.thumb').animate([{ transform: 'translateY(4rem)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
-      }
-    });
-  });
-  // Carrega as outras telas depois da página, para a abertura ser imediata
-  window.addEventListener('load', function(){
-    document.querySelectorAll('.band img').forEach(function(im){ im.loading = 'eager'; });
-  });
-
-  // --- Linha do tempo: a posição de cada barra sai das datas, e "até hoje" acompanha o mês atual ---
-  var jobs = document.getElementById('jobs');
-  if (jobs) {
-    var START = 2022, today = new Date();
-    var month = function(v){ var p = v.split('-'); return (p[0] - START) * 12 + (p[1] - 1); };
-    var now = (today.getFullYear() - START) * 12 + today.getMonth() + 1;
-    jobs.querySelectorAll('.job').forEach(function(li){
-      var from = month(li.getAttribute('data-from')), to = li.getAttribute('data-to');
-      var end = to ? month(to) + 1 : now;
-      li.style.setProperty('--from', from / now * 100 + '%');
-      li.style.setProperty('--size', (end - from) / now * 100 + '%');
-    });
-    var years = document.getElementById('years');
-    for (var y = START; (y - START) * 12 < now; y++) {
-      var s = document.createElement('span');
-      s.textContent = now - (y - START) * 12 > 4 ? y : '';
-      s.style.left = (y - START) * 12 / now * 100 + '%';
-      years.appendChild(s);
-    }
-  }
-
   // --- Copiar e-mail ---
   var copyBtn = document.getElementById('copy-mail');
   if (copyBtn) {
@@ -133,22 +93,19 @@
     });
   }
 
-  // --- Cabeçalho, link ativo e botão de voltar ao topo ---
+  // --- Cabeçalho e link ativo ---
   var header = document.querySelector('header.top');
-  var backTop = document.getElementById('back-top');
   var sections = document.querySelectorAll('main section[id]');
   var navLinks = document.querySelectorAll('nav ul a');
   var onScroll = function(){
     var y = window.scrollY;
     header.classList.toggle('scrolled', y > 10);
-    backTop.classList.toggle('show', y > 600);
     var current = '';
     sections.forEach(function(sec){ if (sec.offsetTop <= y + 140) current = sec.id; });
     navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  backTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
 
 
   // --- Detalhes dos projetos (modal com galeria) ---
@@ -411,7 +368,7 @@
       $('modal-cap').textContent = cap(p, i);
       $('modal-thumbs').querySelectorAll('button').forEach(function(b, j){ b.setAttribute('aria-current', j === i); });
     };
-    var openProject = function(key, shot){
+    var openProject = function(key){
       var p = PROJECTS[key]; if (!p) return;
       var c = lang === 'en' ? p.en : p;
       $('modal-title').textContent = c.title;
@@ -437,7 +394,7 @@
         b.addEventListener('click', function(){ showImage(p, i); });
         $('modal-thumbs').appendChild(b);
       });
-      showImage(p, shot || 0);
+      showImage(p, 0);
       modal.showModal();
       document.body.classList.add('modal-open');
       modal.scrollTop = 0;
@@ -450,7 +407,7 @@
       if (e.key === 'ArrowRight') stepImage(1);
     });
     document.querySelectorAll('[data-open]').forEach(function(el){
-      el.addEventListener('click', function(){ openProject(el.getAttribute('data-open'), +el.getAttribute('data-shot')); });
+      el.addEventListener('click', function(){ openProject(el.getAttribute('data-open')); });
     });
     modal.querySelector('[data-close]').addEventListener('click', function(){ modal.close(); });
     modal.addEventListener('click', function(e){ if (e.target === modal) modal.close(); });
