@@ -1,14 +1,14 @@
 /* ========== Cores e tipografia ========== */
 :root{
-  --bg:#fff; --surface:#fff; --tint:#f5f6f6; --line:#e2e5e4;
-  --ink:#17201c; --muted:#59645f; --accent:#11694a; --on-accent:#fff; --field:#e6eae8;
+  --bg:#fff; --surface:#fff; --tint:#f5f6f8; --line:#e1e4ea;
+  --ink:#161c28; --muted:#566072; --accent:#1d4a9e; --on-accent:#fff; --field:#e4e8ef;
   --maxw:1080px;
   --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#121614; --surface:#1a1f1d; --tint:#1f2523; --line:#313936;
-  --ink:#edf1ef; --muted:#a3aeaa; --accent:#7fd4ae; --on-accent:#0d1f17; --field:#232a27;
+  --bg:#11141a; --surface:#191d25; --tint:#1e232c; --line:#303642;
+  --ink:#edf0f5; --muted:#a3abba; --accent:#93b5f5; --on-accent:#0f1b33; --field:#232936;
   color-scheme:dark;
 }
 
@@ -132,7 +132,7 @@ footer{padding:2rem 0 2.5rem;color:var(--muted)}
 
 /* ========== Janelas ========== */
 .modal{width:min(1160px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;border-radius:12px;background:var(--surface);color:var(--ink);overflow:auto}
-.modal::backdrop{background:rgba(10,16,13,.6)}
+.modal::backdrop{background:rgba(10,13,20,.6)}
 .modal[open]{animation:abrir .25s cubic-bezier(.22,1,.36,1)}
 @keyframes abrir{from{opacity:0;transform:translateY(14px)}}
 .modal-inner{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);position:relative}
