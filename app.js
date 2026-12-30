@@ -69,69 +69,59 @@
   };
   if (langBtn) langBtn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'pt' : 'en'); });
 
-  // --- Fundo: traços que se viram para o cursor. Só se mexe em resposta à pessoa, depois para ---
+  // --- Fundo interativo: manchas de luz que passeiam devagar, e uma acompanha o cursor ---
   var field = document.getElementById('field'), ctx = field && field.getContext && field.getContext('2d');
   if (ctx) {
-    var GAP = 36, REACH = 190, REST = -Math.PI / 4;
-    var strokes = [], waves = [], pointer = null, frame = 0, colors = {}, W = 0, H = 0;
-    var readColors = function(){
-      var s = getComputedStyle(root);
-      colors = { base: s.getPropertyValue('--field').trim(), accent: s.getPropertyValue('--accent').trim() };
+    var W = 0, H = 0, color = '', pointer = { x: 0, y: 0, on: 0, target: 0, tx: 0, ty: 0 }, last = 0;
+    // x e y em fração da tela, raio em fração do lado maior
+    var LIGHTS = [[.82, .18, .34, .16, 0], [.12, .72, .3, .14, 2.1], [.62, .95, .28, .12, 4.2]];
+    var setup = function(){};
+    var light = function(x, y, r, alpha){
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, color); g.addColorStop(1, color + '00');
+      ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1;
     };
-    var paint = function(){
+    var draw = function(t){
+      var side = Math.max(W, H);
+      LIGHTS.forEach(function(l){
+        var a = t / 5200 + l[4];
+        light(l[0] * W + Math.cos(a) * side * .07, l[1] * H + Math.sin(a * 1.3) * side * .06, l[2] * side, l[3]);
+      });
+      if (pointer.on > .01) light(pointer.x, pointer.y, 260, .17 * pointer.on);
+    };
+    var frame = function(t){
+      var dt = Math.min(t - last, 50) / 16.7; last = t;
+      var ease = 1 - Math.pow(.92, dt);
+      pointer.x += (pointer.tx - pointer.x) * ease;
+      pointer.y += (pointer.ty - pointer.y) * ease;
+      pointer.on += (pointer.target - pointer.on) * ease;
       ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1.5; ctx.lineCap = 'round';
-      var line = function(s){
-        var l = 4 + 4 * s.glow, dx = Math.cos(s.angle) * l, dy = Math.sin(s.angle) * l;
-        ctx.moveTo(s.x - dx, s.y - dy); ctx.lineTo(s.x + dx, s.y + dy);
-      };
-      ctx.strokeStyle = colors.base; ctx.beginPath(); strokes.forEach(line); ctx.stroke();
-      ctx.strokeStyle = colors.accent;
-      strokes.forEach(function(s){
-        if (s.glow < .02) return;
-        ctx.globalAlpha = s.glow * .8; ctx.beginPath(); line(s); ctx.stroke();
-      });
-      ctx.globalAlpha = 1;
+      draw(t, dt);
+      if (!reduceMotion) requestAnimationFrame(frame);
     };
-    var tick = function(t){
-      var moving = false;
-      waves = waves.filter(function(w){ return (t - w.t) * .9 < Math.max(W, H) * 1.3; });
-      strokes.forEach(function(s){
-        var target = REST, glow = 0;
-        var pull = function(x, y, f){ if (f > glow) { glow = f; target = Math.atan2(y - s.y, x - s.x); } };
-        if (pointer) pull(pointer.x, pointer.y, Math.max(0, 1 - Math.hypot(pointer.x - s.x, pointer.y - s.y) / REACH));
-        waves.forEach(function(w){
-          var ring = Math.abs(Math.hypot(w.x - s.x, w.y - s.y) - (t - w.t) * .9);
-          pull(w.x, w.y, Math.max(0, 1 - ring / 110) * .5);
-        });
-        // O traço não tem frente nem verso: gira sempre pelo lado mais curto
-        var turn = target - s.angle; turn -= Math.PI * Math.round(turn / Math.PI);
-        s.angle += turn * .14; s.glow += (glow - s.glow) * .14;
-        if (Math.abs(turn) > .01 || Math.abs(glow - s.glow) > .01) moving = true;
-      });
-      paint();
-      frame = moving || waves.length ? requestAnimationFrame(tick) : 0;
-    };
-    var wake = function(){ if (!frame && !reduceMotion) frame = requestAnimationFrame(tick); };
+    var redraw = function(){ if (reduceMotion) frame(0); };
+    var readColor = function(){ color = getComputedStyle(root).getPropertyValue('--accent').trim(); redraw(); };
     var layout = function(){
       var d = Math.min(window.devicePixelRatio || 1, 2);
       W = field.clientWidth; H = field.clientHeight;
       field.width = W * d; field.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      strokes = [];
-      for (var y = GAP / 2; y < H + GAP; y += GAP) for (var x = GAP / 2; x < W + GAP; x += GAP) strokes.push({ x: x, y: y, angle: REST, glow: 0 });
-      readColors(); paint(); wake();
+      setup(); redraw();
     };
-    var ripple = function(x, y){ if (!reduceMotion) { waves = waves.slice(-2); waves.push({ x: x, y: y, t: performance.now() }); wake(); } };
-    window.addEventListener('pointermove', function(e){ pointer = { x: e.clientX, y: e.clientY }; wake(); }, { passive: true });
-    window.addEventListener('pointerdown', function(e){ ripple(e.clientX, e.clientY); }, { passive: true });
-    var leave = function(e){ if (e.type === 'mouseleave' || e.pointerType !== 'mouse') { pointer = null; wake(); } };
-    root.addEventListener('mouseleave', leave);
+    var follow = function(e){
+      pointer.tx = e.clientX; pointer.ty = e.clientY;
+      if (pointer.on < .02) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
+      pointer.target = 1;
+    };
+    var leave = function(e){ if (e.type === 'mouseleave' || e.pointerType !== 'mouse') pointer.target = 0; };
+    window.addEventListener('pointermove', follow, { passive: true });
+    window.addEventListener('pointerdown', follow, { passive: true });
     window.addEventListener('pointerup', leave);
     window.addEventListener('pointercancel', leave);
+    root.addEventListener('mouseleave', leave);
     window.addEventListener('resize', function(){ if (field.clientWidth !== W || field.clientHeight !== H) layout(); });
-    new MutationObserver(function(){ readColors(); paint(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    layout();
-    ripple(W * .75, H * .3);
+    new MutationObserver(readColor).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    readColor(); layout();
+    if (!reduceMotion) requestAnimationFrame(frame);
   }
 
   // --- Menu no celular ---

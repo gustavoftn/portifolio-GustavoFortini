@@ -1,14 +1,14 @@
 /* ========== Cores e tipografia ========== */
 :root{
   --bg:#fff; --surface:#fff; --tint:#f5f6f8; --line:#e1e4ea;
-  --ink:#161c28; --muted:#566072; --accent:#1d4a9e; --on-accent:#fff; --field:#e4e8ef;
+  --ink:#161c28; --muted:#566072; --accent:#1d4a9e; --on-accent:#fff;
   --maxw:1080px;
   --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
   --bg:#11141a; --surface:#191d25; --tint:#1e232c; --line:#303642;
-  --ink:#edf0f5; --muted:#a3abba; --accent:#93b5f5; --on-accent:#0f1b33; --field:#232936;
+  --ink:#edf0f5; --muted:#a3abba; --accent:#93b5f5; --on-accent:#0f1b33;
   color-scheme:dark;
 }
 
@@ -43,8 +43,8 @@ section{padding:4.5rem 0}
 .tech{display:flex;flex-wrap:wrap;gap:.1rem 1rem;list-style:none;margin:0;padding:0;color:var(--muted)}
 
 /* ========== Cabeçalho ========== */
-header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent}
-header.top.scrolled{border-color:var(--line)}
+header.top{position:sticky;top:0;z-index:20;border-bottom:1px solid transparent}
+header.top.scrolled{background:var(--bg);border-color:var(--line)}
 header.top nav{max-width:calc(var(--maxw) + 3rem);margin:0 auto;padding:.75rem 1.5rem;display:flex;align-items:center;gap:.25rem}
 .logo{margin-right:auto;font-weight:600;text-decoration:none}
 nav ul{display:flex;gap:1.75rem;list-style:none;margin:0 1rem 0 0;padding:0}
