@@ -23,7 +23,7 @@ window.I18N_EN = {
     'Vespasiano, Brazil · Belo Horizonte area · remote · 3+ years in support and networking',
   'Ver projetos': 'View projects',
   'Destaques': 'Highlights',
-  'Chamados de TI — painel do gestor': 'IT Help Desk — manager dashboard',
+  'Chamados de TI — fila de chamados': 'IT Help Desk — ticket queue',
   'Painel do gestor do sistema de Chamados de TI': 'Manager dashboard of the IT Help Desk system',
   '3+ anos': '3+ years',
   'suporte e redes': 'support and networking',
