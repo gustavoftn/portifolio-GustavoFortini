@@ -18,6 +18,23 @@ window.I18N_EN = {
   'Crio sistemas e dou suporte a quem usa. Sou técnico de informática, estudo Sistemas de Informação na PUC Minas e desenvolvo aplicações web.':
     "I build systems and support the people who use them. I'm an IT technician, I study Information Systems at PUC Minas, in Brazil, and I develop web apps.",
   'Falar comigo': 'Get in touch',
+  'Suporte Técnico de TI | Desenvolvedor Web Júnior': 'IT Support Technician | Junior Web Developer',
+  'Vespasiano, MG · acesso a BH e região · remoto · mais de 3 anos em suporte e redes':
+    'Vespasiano, Brazil · Belo Horizonte area · remote · 3+ years in support and networking',
+  'Ver projetos': 'View projects',
+  'Destaques': 'Highlights',
+  'Chamados de TI — painel do gestor': 'IT Help Desk — manager dashboard',
+  'Painel do gestor do sistema de Chamados de TI': 'Manager dashboard of the IT Help Desk system',
+  '3+ anos': '3+ years',
+  'suporte e redes': 'support and networking',
+  'N1 e N2': 'Tier 1 and 2',
+  'fluxo com SLA por prioridade': 'workflow with priority-based SLAs',
+  '30 testes': '30 tests',
+  'automatizados no help desk': 'automated in the help desk',
+  'TypeScript, Node.js e SQL': 'TypeScript, Node.js and SQL',
+  '30 testes automatizados': '30 automated tests',
+  'Fluxo N1 → N2': 'Tier 1 → tier 2 workflow',
+  'SLA por prioridade': 'Priority-based SLA',
 
   // Projetos
   'Agenda do Atlético-MG': 'Atlético-MG schedule',
@@ -46,6 +63,8 @@ window.I18N_EN = {
     'Atlético-MG schedule with a calendar, lineups, squad, round simulator and match alerts on your phone.',
   'Rede social para quem acompanha futebol, com jogos, tabela, notas para as partidas e comentários.':
     'Social network for football fans, with matches, standings, match ratings and comments.',
+  'Site de uma academia em Vespasiano, com depoimentos de alunos e agendamento de aula experimental pelo WhatsApp.':
+    'Website for a gym in Vespasiano, Brazil, with student testimonials and trial-class booking via WhatsApp.',
   'Ver detalhes': 'View details',
   'Abrir site': 'Open site',
   'Ver código': 'View code',
@@ -74,6 +93,10 @@ window.I18N_EN = {
   'Diagnóstico de rede': 'Network troubleshooting',
   'Suporte e ferramentas': 'Support and tools',
   'Suporte N1 e N2': 'Tier 1 and 2 support',
+  'Roteadores e switches': 'Routers and switches',
+  'Certificação': 'Certification',
+  'Certificação da Cisco em hardware de computadores, manutenção e diagnóstico de equipamentos.':
+    'Cisco certification in computer hardware, maintenance and equipment troubleshooting.',
   'Git e GitHub': 'Git and GitHub',
   'Pacote Office': 'Microsoft Office',
   'Manutenção de PCs': 'PC maintenance',

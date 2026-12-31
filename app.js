@@ -77,22 +77,22 @@
     var setup = function(){ cells = {}; };
     var hit = function(cx, cy, v){ var k = cx + ',' + cy; cells[k] = Math.max(cells[k] || 0, v); };
     var draw = function(t, dt){
-      ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.globalAlpha = .07; ctx.beginPath();
+      ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.globalAlpha = .05; ctx.beginPath();
       for (var x = .5; x < W; x += CELL) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
       for (var y = .5; y < H; y += CELL) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
       ctx.stroke();
       var cx = Math.floor(pointer.x / CELL), cy = Math.floor(pointer.y / CELL);
       if (pointer.on > .1) {
         hit(cx, cy, 1);
-        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function(n){ hit(cx + n[0], cy + n[1], .4); });
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function(n){ hit(cx + n[0], cy + n[1], .25); });
       }
       // De vez em quando um quadrado acende sozinho
-      if (t > spark) { spark = t + 420; hit(Math.floor(Math.random() * W / CELL), Math.floor(Math.random() * H / CELL), .3); }
+      if (t > spark) { spark = t + 420; hit(Math.floor(Math.random() * W / CELL), Math.floor(Math.random() * H / CELL), .16); }
       ctx.fillStyle = color;
       var cool = Math.pow(.968, dt);
       Object.keys(cells).forEach(function(k){
         var p = k.split(',');
-        ctx.globalAlpha = cells[k] * .42;
+        ctx.globalAlpha = cells[k] * .2;
         ctx.fillRect(p[0] * CELL + 1, p[1] * CELL + 1, CELL - 1, CELL - 1);
         cells[k] *= cool;
         if (cells[k] < .01) delete cells[k];
@@ -218,7 +218,10 @@
         'Aproveitamento geral, em casa, fora e por competição, tema claro e escuro, avisos dos jogos no celular e app instalável (PWA).'
       ],
       tech: ['JavaScript', 'API REST', 'Serverless', 'Supabase', 'PWA', 'Vercel'],
-      links: [{ label: 'Abrir site', label_en: 'Open site', href: 'https://galoday.vercel.app/', primary: true }],
+      links: [
+        { label: 'Abrir site', label_en: 'Open site', href: 'https://galoday.vercel.app/', primary: true },
+        { label: 'Ver código', label_en: 'View code', href: 'https://github.com/gustavoftn/Galoday' }
+      ],
       en: {
         title: 'Galoday',
         desc: 'Full schedule for Atlético-MG: every match of the season (Brazilian league, Brazilian Cup, Copa Sudamericana and the state championship) in a monthly calendar, with results, lineups and performance in each competition. It can be installed as an app on your phone.',
